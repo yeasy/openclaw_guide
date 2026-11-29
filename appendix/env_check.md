@@ -45,7 +45,7 @@ if [ -n "${OPENAI_API_KEY:-}" ]; then
 else
   curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models
 fi
-echo "提示: 200 表示鉴权通过；401/403 多为无 Key/无权限但网络可达。"
+echo "提示: 200 表示鉴权通过。401 表示认证失败，403 表示访问被拒。"
 echo "如果启用了 OpenClaw 托管代理，shell curl 不会验证运行时代理路径；请检查 proxy.enabled / proxy.proxyUrl 或 OPENCLAW_PROXY_URL，并运行 openclaw proxy validate。"
 echo "自检完成"
 ```
@@ -61,7 +61,7 @@ Docker version 27.3.1, build ce1223035a
 install script: 200
 测试运行期网络（模型供应商 API，以 OpenAI 为例，可替换为你的供应商）...
 llm provider: 200
-提示: 200 表示鉴权通过；401/403 多为无 Key/无权限但网络可达。
+提示: 200 表示鉴权通过。401 表示认证失败，403 表示访问被拒。
 如果启用了 OpenClaw 托管代理，shell curl 不会验证运行时代理路径；请检查 proxy.enabled / proxy.proxyUrl 或 OPENCLAW_PROXY_URL，并运行 openclaw proxy validate。
 自检完成
 ```
@@ -75,4 +75,4 @@ llm provider: 200
 | `提示: 建议升级到安全补丁版本` | Node 受支持，但低于官方建议的安全补丁线 | 升级到 Node 24.22.1+ 或 26.12.1+；Gateway 服务若用另一个 Node，需单独升级并重启 |
 | `install script: 000` | 无法连接 openclaw.ai | 检查网络/代理/DNS 设置 |
 | `llm provider: 401` | API Key 无效或未设置 | 检查 `$OPENAI_API_KEY` 环境变量 |
-| `llm provider: 403` | API Key 无权限 | 确认 API Key 对应账户有可用额度 |
+| `llm provider: 403` | 访问被拒，例如请求来自不受支持的地区 | 根据 [OpenAI 错误码](https://developers.openai.com/api/docs/guides/error-codes)核对请求权限与服务支持地区 |
