@@ -2,7 +2,7 @@
 
 本附录汇总 OpenClaw 的终端 CLI 命令与聊天斜杠命令，供日常操作时快速查阅。命令参数可能随版本演进，建议以 `openclaw <命令> --help` 的实际输出为准。
 
-> 本表覆盖正文各章用到的 CLI 命令。两类入口刻意不收录：一是正文已明确标注为**尚不稳定**的命令（如 `openclaw invoke`，见 [12.3](../12_extension_engineering/12.3_testing_debugging.md)）；二是 `/subagents`、`/codex` 这类正文只在特定语境提到、其子命令形态需以官方文档和本地 `--help` 为准的入口。另需区分：[3.1](../03_minimal_loop/3.1_control_ui_webchat.md) 里的 `/chat`、`/overview`、`/sessions`、`/cron`、`/agents` 等是 Control UI 的**页面路由**，不是聊天斜杠命令。
+> 本表覆盖正文各章用到的 CLI 命令。两类入口刻意不收录：一是正文已明确标注为**尚不稳定**的命令（如 `openclaw invoke`，见 [12.3](../12_extension_engineering/12.3_testing_debugging.md)）；二是 `/subagents`、`/codex` 这类正文只在特定语境提到、其子命令形态需以官方文档和本地 `--help` 为准的入口。另需区分：[3.1](../03_minimal_loop/3.1_control_ui_webchat.md) 里的 `/chat`、`/sessions`、`/automations`、`/settings/agents/<id>` 等是 Control UI 的**页面路由**，不是聊天斜杠命令。
 
 ### E.1 基础操作与服务管理
 
