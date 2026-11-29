@@ -55,12 +55,7 @@
 - [Dify](https://github.com/langgenius/dify)：功能强大的开源 LLM 应用开发与编排平台。
 - [DSPy](https://github.com/stanfordnlp/dspy)：斯坦福大学开源的基于编程而非提示词的模型调用框架。
 
-### [第五章](../05_tools_skills/README.md)参考资料
-
-- 内置工具：https://docs.openclaw.ai/tools
-- 工具配置：https://docs.openclaw.ai/gateway/config-tools
-
-### [第三章](../03_minimal_loop/README.md)参考资料
+### G.4 [第三章](../03_minimal_loop/README.md)参考资料
 
 - Dashboard 命令：https://docs.openclaw.ai/cli/dashboard
 - Health 命令：https://docs.openclaw.ai/cli/health
@@ -75,7 +70,12 @@
 - pairing 命令：https://docs.openclaw.ai/cli/pairing
 - Gateway 配置：https://docs.openclaw.ai/gateway/configuration
 
-### [第六章](../06_context_memory/README.md)参考资料
+### G.5 [第五章](../05_tools_skills/README.md)参考资料
+
+- 内置工具：https://docs.openclaw.ai/tools
+- 工具配置：https://docs.openclaw.ai/gateway/config-tools
+
+### G.6 [第六章](../06_context_memory/README.md)参考资料
 
 - 会话机制：https://docs.openclaw.ai/concepts/session
 - 配置参考：https://docs.openclaw.ai/gateway/config-agents
@@ -84,13 +84,13 @@
 - 记忆机制：https://docs.openclaw.ai/concepts/memory
 - 压缩与记忆刷新：https://docs.openclaw.ai/reference/memory-config
 
-### [第九章](../09_gateway_protocol/README.md)参考资料
+### G.7 [第九章](../09_gateway_protocol/README.md)参考资料
 
 - Gateway：https://docs.openclaw.ai/gateway
 - Health 命令：https://docs.openclaw.ai/cli/health
 - Status 命令：https://docs.openclaw.ai/cli/status
 
-### [第十一章](../11_reliability_security/README.md)参考资料
+### G.8 [第十一章](../11_reliability_security/README.md)参考资料
 
 - 配置 models: https://docs.openclaw.ai/gateway/configuration-reference#models
 - Multi-agent sandbox tools: https://docs.openclaw.ai/tools/multi-agent-sandbox-tools

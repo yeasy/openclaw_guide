@@ -18,7 +18,7 @@
 ```javascript
 {
   // 如果你已通过 openclaw onboard 完成内置供应商认证，
-  // 以下 models.providers 段可省略——认证信息已在 auth-profiles 中。
+  // 本例省略了 models.providers 段——认证信息已在认证档案中。
   // 仅当需要覆盖 baseURL、headers 或接入自定义供应商时才需要显式声明。
 
   agents: {

@@ -2,7 +2,7 @@
 
 本章通过决策树的形式，提供系统化的故障排查流程，帮助快速定位和解决 OpenClaw 运行中的常见问题。
 
-> 快速参考：[附录 C 排障检查清单](../appendix/troubleshooting_checklist.md)提供按故障类型分类的速查表，[附录 E 命令速查表](../appendix/command_cheatsheet.md)列出所有诊断命令的完整语法。
+> 快速参考：[附录 C 故障排查检查单](../appendix/troubleshooting_checklist.md)提供按故障类型分类的速查表，[附录 E 命令速查手册](../appendix/command_cheatsheet.md)列出所有诊断命令的完整语法。
 
 ## 本章内容导读
 

@@ -25,7 +25,8 @@
 
 | 命令 | 说明 | 关联章节 |
 |---|---|---|
-| `openclaw setup` | 初始化配置文件、工作区与会话目录 | [2.3](../02_setup/2.3_onboarding.md) |
+| `openclaw setup` | 全新系统进入引导流程，已配置系统打开交互式 OpenClaw 对话 | [2.3](../02_setup/2.3_onboarding.md) |
+| `openclaw setup --baseline` | 只创建配置文件、工作区与会话目录，不进入向导 | [2.3](../02_setup/2.3_onboarding.md) |
 | `openclaw onboard` | 启动交互式配置向导 | [2.3](../02_setup/2.3_onboarding.md) |
 | `openclaw setup --wizard` | 从 `setup` 入口进入交互式向导 | [2.3](../02_setup/2.3_onboarding.md) |
 | `openclaw onboard --install-daemon` | 配置向导 + 安装为系统后台服务 | [2.3](../02_setup/2.3_onboarding.md) |
