@@ -316,11 +316,10 @@ class WorkflowSecurityTests(unittest.TestCase):
                 text = workflow.read_text(encoding="utf-8")
                 self.assertIn("npm ci", text)
                 self.assertNotRegex(text, r"npm install\s+--global\s+@mermaid-js/mermaid-cli")
-                self.assertIn("checksums.txt", text)
+                self.assertIn("tools/install-mdpress-ci.sh", text)
                 self.assertIn("PANDOC_SHA256", text)
                 self.assertIn("curl -fsSL --retry 3", text)
                 self.assertIn("sha256sum -c -", text)
-                self.assertIn('extract_dir="$(mktemp -d)"', text)
                 self.assertIn("node_modules/.bin", text)
 
     def test_all_builds_reuse_bounded_pdf_builder_and_verify_pdf_html_sha(self):
@@ -332,6 +331,7 @@ class WorkflowSecurityTests(unittest.TestCase):
             with self.subTest(workflow=workflow.name):
                 text = workflow.read_text(encoding="utf-8")
                 self.assertIn("python3 tools/build_pdf.py", text)
+                self.assertIn('--mdpress "$RUNNER_TEMP/mdpress-bin/mdpress"', text)
                 self.assertNotRegex(text, r"(?m)^\s*mdpress build\b")
                 self.assertIn("--log-dir dist/build-logs", text)
                 self.assertNotIn("pkill", text)
