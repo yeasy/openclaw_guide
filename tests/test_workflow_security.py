@@ -27,6 +27,11 @@ ALLOWED_ACTIONS = frozenset(
     }
 )
 
+VERIFIED_DEPENDENCY_COMPOSITE = (
+    "yeasy/AgentGo/.github/actions/dependency-automerge"
+    "@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44 # commit 7e264b1"
+)
+
 TEST_REPOSITORY = "owner/repo"
 TEST_SHA = "a" * 40
 GET_REF_COMMAND = [
@@ -218,7 +223,11 @@ class WorkflowSecurityTests(unittest.TestCase):
                 self.assertRegex(text.split("\njobs:", 1)[0], r"(?m)^permissions: \{\}$")
                 uses_lines = [line.strip() for line in text.splitlines() if "uses:" in line]
                 self.assertGreater(len(uses_lines), 0)
+                if workflow.name == "dependabot-automerge.yml":
+                    self.assertEqual(uses_lines, [f"- uses: {VERIFIED_DEPENDENCY_COMPOSITE}"])
                 for line in uses_lines:
+                    if workflow.name == "dependabot-automerge.yml":
+                        continue
                     match = re.search(
                         r"uses:\s+(?P<action>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@"
                         r"(?P<sha>[0-9a-f]{40})\s+#\s+(?P<version>v\d+\.\d+\.\d+)\s*$",
@@ -281,9 +290,26 @@ class WorkflowSecurityTests(unittest.TestCase):
         for forbidden in ("actions/checkout@", "mdpress", "npm ", "curl ", "sudo ", "python3 ", "tools/"):
             self.assertNotIn(forbidden, preview_publish)
 
-        dependabot_job = job_block(dependabot, "dependabot")
-        self.assertIn("contents: write", dependabot_job)
-        self.assertIn("pull-requests: write", dependabot_job)
+        dependabot_job = job_block(dependabot, "merge")
+        permissions = re.search(r"(?m)^    permissions:\n((?:      [^\n]+\n)+)", dependabot_job)
+        self.assertIsNotNone(permissions)
+        self.assertEqual(
+            set(permissions[1].splitlines()),
+            {"      actions: write", "      checks: read", "      contents: write",
+             "      pull-requests: write"},
+        )
+        for guard in (
+            "github.repository_owner == 'yeasy'",
+            "github.event.workflow_run.event == 'pull_request'",
+            "github.event.workflow_run.conclusion == 'success'",
+            """required-checks: '["check-commit-identity","Test, build, and verify editions"]'""",
+            """post-merge-workflows: '["preview-pdf.yml"]'""",
+        ):
+            self.assertIn(guard, dependabot_job)
+        self.assertIn("default: true", dependabot)
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.dry_run", dependabot_job)
+        self.assertNotIn("actions/checkout@", dependabot_job)
+        self.assertNotRegex(dependabot_job, r"(?m)^\s*(?:- )?run:")
 
     def test_dependencies_are_checksum_verified_and_mermaid_is_lockfile_backed(self):
         package_path = ROOT / "package.json"
