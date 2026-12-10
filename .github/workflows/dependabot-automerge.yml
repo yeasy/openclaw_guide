@@ -1,31 +1,43 @@
-name: Dependabot auto-merge
+name: Dependency auto-merge
 
-on: pull_request
+on:
+  schedule:
+    - cron: '47 11 * * *'
+  workflow_run:
+    workflows: ["CI","Identity Guard"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report eligibility without merging
+        type: boolean
+        default: true
 
 permissions: {}
 
+concurrency:
+  group: dependency-automerge
+  cancel-in-progress: false
+
 jobs:
-  dependabot:
-    if: github.actor == 'dependabot[bot]'
-    permissions:
-      contents: write
-      pull-requests: write
+  merge:
+    if: >-
+      github.repository_owner == 'yeasy' &&
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' ||
+       (github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      actions: write
+      checks: read
+      contents: write
+      pull-requests: write
     steps:
-      - name: Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Enable auto-merge for patch Dependabot PRs
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
+      - uses: yeasy/AgentGo/.github/actions/dependency-automerge@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge --auto --merge "$PR_URL"
-
-      - name: Leave non-patch updates for review
-        if: steps.metadata.outputs.update-type != 'version-update:semver-patch'
-        run: echo "Skipping auto-merge for ${{ steps.metadata.outputs.update-type }}"
+        with:
+          required-checks: '["check-commit-identity","Test, build, and verify editions"]'
+          post-merge-workflows: '["preview-pdf.yml"]'
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
