@@ -2,7 +2,7 @@
 
 This page is an English overview. The full book is in Chinese.
 
-**[Read Chapter 1 in Chinese on GitBook](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)**
+**[Read online (Chinese)](https://baohua.ai/books/openclaw_guide/)** · [Read on GitBook](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)
 
 [中文首页](README.md) · [Contents in Chinese (GitHub)](https://github.com/yeasy/openclaw_guide/blob/main/SUMMARY.md) · [Chinese PDF (releases)](https://github.com/yeasy/openclaw_guide/releases/latest)
 

@@ -2,7 +2,7 @@
 
 从安装 OpenClaw 和完成首次对话开始，理解运行机制，掌握运维方法。
 
-**[在 GitBook 阅读第一章 · 认识 OpenClaw](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)**
+**[在线阅读](https://baohua.ai/books/openclaw_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)
 
 [全书目录（GitHub）](https://github.com/yeasy/openclaw_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/openclaw_guide/releases/latest) · [English overview](README_en.md)
 
