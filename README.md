@@ -100,8 +100,8 @@ graph LR
 安装 mdPress 后，在仓库根目录启动预览。
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 </details>

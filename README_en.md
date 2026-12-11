@@ -36,8 +36,8 @@ This page is an English overview. The full book is in Chinese.
 This repository uses mdPress for building. For local preview:
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 Other Markdown previewers can be used as auxiliary tools, but they are not the standard build chain for this repository.
