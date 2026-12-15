@@ -6,7 +6,7 @@ How to install OpenClaw, start a conversation, and maintain a running system.
 
 [Contents on GitHub](https://github.com/yeasy/openclaw_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/openclaw_guide/releases/latest)
 
-<img src="../cover.jpg" width="210" alt="OpenClaw Guide cover">
+<img src="cover.png" width="210" alt="OpenClaw Guide cover">
 
 ## About This Book
 

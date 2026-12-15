@@ -6,7 +6,7 @@ A short guide to installing, using, and maintaining OpenClaw. The full book is a
 
 [中文首页](README.md) · [English contents](https://github.com/yeasy/openclaw_guide/blob/main/en/SUMMARY.md) · [Chinese PDF (releases)](https://github.com/yeasy/openclaw_guide/releases/latest)
 
-<img src="cover.jpg" width="210" alt="OpenClaw guide cover">
+<img src="en/cover.png" width="210" alt="OpenClaw guide cover">
 
 ## Highlights
 
