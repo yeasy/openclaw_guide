@@ -71,6 +71,13 @@ jobs:
             --log-dir dist/build-logs \
             --attempts 2 \
             --timeout 600
+          (
+            cd en
+            python3 ../tools/build_pdf.py \
+              --mdpress "$RUNNER_TEMP/mdpress-bin/mdpress" \
+              --output "$GITHUB_WORKSPACE/dist/oc_guide-en.pdf" \
+              --log-dir "$GITHUB_WORKSPACE/dist/build-logs/en"
+          )
           if ! timeout --signal=TERM 8m env PATH="$GITHUB_WORKSPACE/node_modules/.bin:$PATH" \
             python3 tools/render_mermaid.py --book-dir . --svg-out "$RUNNER_TEMP/mmsvg" --strict; then
             echo "::error::Mermaid rendering failed — refusing to publish an edition with raw diagram source."
@@ -99,6 +106,17 @@ jobs:
             --pdf dist/oc_guide.pdf \
             --html dist/oc_guide.html \
             --checksums dist/SHA256SUMS
+          test -s dist/oc_guide-en.pdf
+          en_title=$(sed -n 's/^# //p' en/README.md | sed -n '1p')
+          pdf_title=$(pdfinfo dist/oc_guide-en.pdf | sed -n 's/^Title:[[:space:]]*//p')
+          if [ -z "$en_title" ] || [ "$pdf_title" != "$en_title" ]; then
+            echo "::error::English PDF title does not match en/README.md"
+            exit 1
+          fi
+          pdftotext -f 2 -l 20 dist/oc_guide-en.pdf "$RUNNER_TEMP/english.txt"
+          grep -Fq 'Chapter 1' "$RUNNER_TEMP/english.txt"
+          cp dist/oc_guide.pdf dist/latest.pdf
+          (cd dist && sha256sum oc_guide-en.pdf latest.pdf >> SHA256SUMS)
           (cd dist && sha256sum -c SHA256SUMS)
 
       - name: Transfer verified preview editions
@@ -107,6 +125,8 @@ jobs:
           name: oc-guide-preview-editions
           path: |
             dist/oc_guide.pdf
+            dist/oc_guide-en.pdf
+            dist/latest.pdf
             dist/oc_guide.html
             dist/SHA256SUMS
           if-no-files-found: error
@@ -217,6 +237,8 @@ jobs:
         run: |
           gh release upload preview-pdf \
             dist/oc_guide.pdf \
+            dist/oc_guide-en.pdf \
+            dist/latest.pdf \
             dist/oc_guide.html \
             dist/SHA256SUMS \
             --clobber
