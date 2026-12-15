@@ -1,10 +1,10 @@
 # OpenClaw: Beginner to Expert
 
-This page is an English overview. The full book is in Chinese.
+A short guide to installing, using, and maintaining OpenClaw. The full book is available in English and Chinese.
 
-**[Read online (Chinese)](https://baohua.ai/books/openclaw_guide/)** · [Read on GitBook](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)
+**[Read online](https://baohua.ai/books/openclaw_guide/en/)** · [GitBook (Chinese)](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)
 
-[中文首页](README.md) · [Contents in Chinese (GitHub)](https://github.com/yeasy/openclaw_guide/blob/main/SUMMARY.md) · [Chinese PDF (releases)](https://github.com/yeasy/openclaw_guide/releases/latest)
+[中文首页](README.md) · [English contents](https://github.com/yeasy/openclaw_guide/blob/main/en/SUMMARY.md) · [Chinese PDF (releases)](https://github.com/yeasy/openclaw_guide/releases/latest)
 
 <img src="cover.jpg" width="210" alt="OpenClaw guide cover">
 
