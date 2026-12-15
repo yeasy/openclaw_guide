@@ -4,7 +4,7 @@ How to install OpenClaw, start a conversation, and maintain a running system.
 
 **[Read online](https://baohua.ai/books/openclaw_guide/en/)** · [Chinese edition](https://baohua.ai/books/openclaw_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)
 
-[Contents on GitHub](https://github.com/yeasy/openclaw_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/openclaw_guide/releases/latest)
+[Contents on GitHub](https://github.com/yeasy/openclaw_guide/blob/main/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/openclaw_guide/releases/download/preview-pdf/oc_guide-en.pdf)
 
 <img src="cover.png" width="210" alt="OpenClaw Guide cover">
 
