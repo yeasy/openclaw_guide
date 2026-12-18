@@ -19,7 +19,7 @@ A short guide to installing, using, and maintaining OpenClaw. The full book is a
 ## Target Audience & Prerequisites
 
 - **Target Audience**: Individual users interested in AI agents, AI application developers, LLM engineers, system architects, etc.
-- **Prerequisites**: Basic backend development familiarity is expected, such as Node.js or Python fundamentals. If you are new to LLMs and AI agents, see [AI Beginner Guide](https://github.com/yeasy/ai_beginner_guide) and [Agentic AI Guide](https://github.com/yeasy/agentic_ai_guide).
+- **Prerequisites**: Basic backend development familiarity is expected, such as Node.js or Python fundamentals. If you are new to LLMs and AI agents, see [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) and [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/).
 
 ## Book Structure
 
@@ -69,13 +69,13 @@ This book is part of an AI technology series:
 
 | Book | Relationship |
 |------|-------------|
-| [AI Beginner Guide](https://github.com/yeasy/ai_beginner_guide) | Zero-to-one AI introduction |
-| [Prompt Engineering Guide](https://github.com/yeasy/prompt_engineering_guide) | Agent prompt design fundamentals |
-| [Context Engineering Guide](https://github.com/yeasy/context_engineering_guide) | Context management & memory architecture |
-| [Claude Guide](https://github.com/yeasy/claude_guide) | Claude MCP protocol, tools & Agentic Coding |
-| [Agentic AI Guide](https://github.com/yeasy/agentic_ai_guide) | General agent architecture & multi-agent patterns |
-| [AI Security Guide](https://github.com/yeasy/ai_security_guide) | Agent security design & attack/defense practices |
-| [LLM Internals](https://github.com/yeasy/llm_internals) | Deep dive into LLM architecture |
+| [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) | Zero-to-one AI introduction |
+| [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/) | Agent prompt design fundamentals |
+| [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/) | Context management & memory architecture |
+| [Claude Technical Guide](https://baohua.ai/books/claude_guide/en/) | Claude MCP protocol, tools & Agentic Coding |
+| [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) | General agent architecture & multi-agent patterns |
+| [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) | Agent security design & attack/defense practices |
+| [LLM Internals](https://baohua.ai/books/llm_internals/en/) | Deep dive into LLM architecture |
 
 ## Contributing
 

@@ -41,12 +41,12 @@ The following foundational studies and surveys explain the core mechanisms of ag
 
 Other open source guides and reference projects cover AI fundamentals, prompt engineering, and the development of agent systems:
 
-- [AI Beginner’s Guide](https://github.com/yeasy/ai_beginner_guide): A hands-on introduction to AI fundamentals.
-- [Agentic AI Guide](https://github.com/yeasy/agentic_ai_guide): A survey of recent advances in theory and applications.
-- [Prompt Engineering Guide](https://github.com/yeasy/prompt_engineering_guide): Systematic techniques for optimizing prompts.
-- [Context Engineering Guide](https://github.com/yeasy/context_engineering_guide): Context management and memory optimization.
-- [Claude Guide](https://github.com/yeasy/claude_guide): A guide to the Claude ecosystem.
-- [AI Security Guide](https://github.com/yeasy/ai_security_guide): Securing language model applications.
+- [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/): A hands-on introduction to AI fundamentals.
+- [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/): A survey of recent advances in theory and applications.
+- [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/): Systematic techniques for optimizing prompts.
+- [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/): Context management and memory optimization.
+- [Claude Technical Guide](https://baohua.ai/books/claude_guide/en/): A guide to the Claude ecosystem.
+- [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/): Securing language model applications.
 
 **Other well-known open source agent frameworks and platforms**:
 - [LangChain](https://github.com/langchain-ai/langchain): A development framework for building context-aware reasoning applications.

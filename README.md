@@ -19,7 +19,7 @@
 ## 目标读者与前置要求
 
 - **目标读者**：对 AI 智能体感兴趣的个人用户、AI 应用开发者、大模型落地工程师、系统架构师等。
-- **前置基础**：阅读本书需要了解基本的后端开发常识（如 Node.js 或 Python 基础），并对大语言模型 (LLM) 和 AI 智能体有初步概念。可参考 [《零基础学 AI》](https://yeasy.gitbook.io/ai_beginner_guide) 和 [《智能体 AI 权威指南》](https://yeasy.gitbook.io/agentic_ai_guide) 建立基础。
+- **前置基础**：阅读本书需要了解基本的后端开发常识（如 Node.js 或 Python 基础），并对大语言模型 (LLM) 和 AI 智能体有初步概念。可参考 [《零基础学 AI》](https://baohua.ai/books/ai_beginner_guide/) 和 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) 建立基础。
 
 ## 从哪里开始
 
@@ -81,13 +81,13 @@ graph LR
 
 | 书名 | 与本书的关系 |
 |------|------------|
-| [《零基础学 AI》](https://yeasy.gitbook.io/ai_beginner_guide) | AI 零基础入门，适合缺乏 AI 背景的读者 |
-| [《大模型提示词工程指南》](https://yeasy.gitbook.io/prompt_engineering_guide) | 智能体提示词设计的理论基础 |
-| [《大模型上下文工程权威指南》](https://yeasy.gitbook.io/context_engineering_guide) | 智能体的上下文管理与记忆架构设计 |
-| [《Claude 技术指南》](https://yeasy.gitbook.io/claude_guide) | Claude 的 MCP 协议、工具使用与 Agentic Coding |
-| [《智能体 AI 权威指南》](https://yeasy.gitbook.io/agentic_ai_guide) | 智能体的通用架构与多智能体协作模式 |
-| [《大模型安全权威指南》](https://yeasy.gitbook.io/ai_security_guide) | 智能体系统的安全设计与攻防实践 |
-| [《大模型原理与架构》](https://yeasy.gitbook.io/llm_internals) | 大语言模型的原理与架构 |
+| [《零基础学 AI》](https://baohua.ai/books/ai_beginner_guide/) | AI 零基础入门，适合缺乏 AI 背景的读者 |
+| [《大模型提示词工程指南》](https://baohua.ai/books/prompt_engineering_guide/) | 智能体提示词设计的理论基础 |
+| [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/) | 智能体的上下文管理与记忆架构设计 |
+| [《Claude 技术指南》](https://baohua.ai/books/claude_guide/) | Claude 的 MCP 协议、工具使用与 Agentic Coding |
+| [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) | 智能体的通用架构与多智能体协作模式 |
+| [《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) | 智能体系统的安全设计与攻防实践 |
+| [《大模型原理与架构》](https://baohua.ai/books/llm_internals/) | 大语言模型的原理与架构 |
 
 ## 贡献与反馈
 

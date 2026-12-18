@@ -19,7 +19,7 @@ How to install OpenClaw, start a conversation, and maintain a running system.
 ## Audience and Prerequisites
 
 - **Audience**: Individual users interested in AI agents, AI application developers, engineers who deploy language models, system architects, and others.
-- **Prerequisites**: You should know the basics of backend development, such as the fundamentals of Node.js or Python, and have a basic understanding of large language models (LLMs) and AI agents. For an introduction, see [AI Beginner Guide](https://yeasy.gitbook.io/ai_beginner_guide) and [Agentic AI Guide](https://yeasy.gitbook.io/agentic_ai_guide).
+- **Prerequisites**: You should know the basics of backend development, such as the fundamentals of Node.js or Python, and have a basic understanding of large language models (LLMs) and AI agents. For an introduction, see [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) and [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/).
 
 ## Where to Start
 
@@ -81,13 +81,13 @@ This book is part of a series on AI technology. The following books complement i
 
 | Book | How It Complements This Guide |
 |------|------------|
-| [AI Beginner Guide](https://yeasy.gitbook.io/ai_beginner_guide) | An introduction for readers with no prior AI experience |
-| [Prompt Engineering Guide](https://yeasy.gitbook.io/prompt_engineering_guide) | The theoretical foundations of prompt design for agents |
-| [Context Engineering Guide](https://yeasy.gitbook.io/context_engineering_guide) | Context management and memory architecture design for agents |
-| [Claude Guide](https://yeasy.gitbook.io/claude_guide) | MCP, tool use, and agentic coding with Claude |
-| [Agentic AI Guide](https://yeasy.gitbook.io/agentic_ai_guide) | General agent architectures and patterns for multi-agent collaboration |
-| [AI Security Guide](https://yeasy.gitbook.io/ai_security_guide) | Security design and offensive and defensive practices for agent systems |
-| [LLM Internals](https://yeasy.gitbook.io/llm_internals) | The principles and architecture of large language models |
+| [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) | An introduction for readers with no prior AI experience |
+| [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/) | The theoretical foundations of prompt design for agents |
+| [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/) | Context management and memory architecture design for agents |
+| [Claude Technical Guide](https://baohua.ai/books/claude_guide/en/) | MCP, tool use, and agentic coding with Claude |
+| [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) | General agent architectures and patterns for multi-agent collaboration |
+| [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) | Security design and offensive and defensive practices for agent systems |
+| [LLM Internals](https://baohua.ai/books/llm_internals/en/) | The principles and architecture of large language models |
 
 ## Contributions and Feedback
 

@@ -41,12 +41,12 @@
 
 关于 AI 基础、提示工程与 Agent 体系建设的其他开源指南与参考项目：
 
-- [AI 入门指南](https://github.com/yeasy/ai_beginner_guide)：基础人工智能入门实战。
-- [Agentic AI 指南](https://github.com/yeasy/agentic_ai_guide)：前沿理论与应用综述。
-- [Prompt 工程指南](https://github.com/yeasy/prompt_engineering_guide)：系统化提示词优化技巧。
-- [Context 工程指南](https://github.com/yeasy/context_engineering_guide)：上下文管理与记忆优化。
-- [Claude 指南](https://github.com/yeasy/claude_guide)：Claude 体系专项指导。
-- [AI 安全指南](https://github.com/yeasy/ai_security_guide)：大模型应用层面的安全建设。
+- [《零基础学 AI》](https://baohua.ai/books/ai_beginner_guide/)：基础人工智能入门实战。
+- [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/)：前沿理论与应用综述。
+- [《大模型提示词工程指南》](https://baohua.ai/books/prompt_engineering_guide/)：系统化提示词优化技巧。
+- [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/)：上下文管理与记忆优化。
+- [《Claude 技术指南》](https://baohua.ai/books/claude_guide/)：Claude 体系专项指导。
+- [《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/)：大模型应用层面的安全建设。
 
 **其他知名 Agent 开源框架与平台**：
 - [LangChain](https://github.com/langchain-ai/langchain)：用于构建上下文感知推理应用的开发框架。
