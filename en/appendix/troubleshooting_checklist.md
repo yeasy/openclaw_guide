@@ -82,6 +82,21 @@ Related reading:
 - [5.2 Tool Policies: Allow, Deny, and Layered Policies](../05_tools_skills/5.2_tool_policy.md)
 - [10.5 Tool Execution and Returning Results to Context](../10_agent_loop/10.5_tool_execution.md)
 
+#### Worked example: two configurations show different MCP servers
+
+The terminal shows a video-task lookup server, while the review session cannot find it. Compare the terminal's configuration with the configuration used to start the Gateway before inspecting tool policy.
+
+```bash
+openclaw config file
+openclaw mcp list --json | jq -r 'keys[]'
+```
+
+The first command shows the file read by the current CLI process. The second lists MCP server names configured in that file. Run both in the Gateway's launch context with the same service account, flags and environment. If the paths differ, check `--profile`, `OPENCLAW_STATE_DIR` and `OPENCLAW_CONFIG_PATH`. For an already running Gateway, use the service launch definition to verify those settings. Record only relevant paths and server names.
+
+For example, `cli.json` lists a Maestro MCP server named `maestro-review`, while a separate `service.json` with no MCP entries lists none. Point the service at the intended configuration and check the path and server name again. When operating an existing Gateway, reload through the deployment's change process and open a new review session.
+
+This behavior was reproduced with two isolated OpenClaw `2026.6.8` configurations. The server reappeared after aligning the config path. That verifies config discovery. To check tool availability, probe the selected server with `openclaw mcp probe maestro-review --json`. [Maestro MCP setup guide](https://docs.acedata.cloud/en/mcp/maestro)
+
 ### C.4 Model Issues
 
 Checklist:

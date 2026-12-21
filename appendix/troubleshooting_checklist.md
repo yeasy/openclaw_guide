@@ -82,6 +82,21 @@ openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjso
 - [5.2 工具策略：允许、拒绝与分层策略](../05_tools_skills/5.2_tool_policy.md)
 - [10.5 工具执行与结果回注](../10_agent_loop/10.5_tool_execution.md)
 
+#### 实操：两个配置下看到的 MCP 服务器不同
+
+在终端添加了一个视频查回服务器，验收会话却找不到它。先比对终端与 Gateway 启动时使用的配置文件，再检查工具策略。
+
+```bash
+openclaw config file
+openclaw mcp list --json | jq -r 'keys[]'
+```
+
+第一条显示当前命令读取的路径，第二条列出该文件配置的 MCP 服务器名称。用与 Gateway 相同的运行用户、启动参数和环境复查这两条命令。遇到不同路径时，核对 `--profile`、`OPENCLAW_STATE_DIR` 和 `OPENCLAW_CONFIG_PATH`。对于已运行的服务，从服务启动定义核对这些设置，只记录相关路径和服务器名。
+
+以 Maestro MCP 为例，配置正确的 `cli.json` 列出 `maestro-review`，另一个尚未配置 MCP 的 `service.json` 列表为空。让服务使用已确认的目标配置，再比对路径与服务器名。操作现有 Gateway 时，按该部署的变更流程重新加载配置并新开验收会话。
+
+在 OpenClaw `2026.6.8` 的两个隔离配置中复现了以上结果，并验证了对齐路径后列表恢复。复验覆盖配置发现；需要验证工具可用性时，再对选定服务器执行 `openclaw mcp probe maestro-review --json`。 [Maestro MCP 连接文档](https://docs.acedata.cloud/en/mcp/maestro)
+
 ### C.4 模型异常检查
 
 检查项：
