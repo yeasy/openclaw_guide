@@ -36,9 +36,9 @@ lsof -nP -iTCP -sTCP:LISTEN | head
 检查项：
 
 1. 渠道令牌与权限是否有效。
-   - **典型报错**: `[Telegram] Polling error: 401 Unauthorized`
+   - **典型报错**: `401 Unauthorized`
 2. 配对关系是否正确，是否存在未审批的配对请求，或 Control UI 设备身份尚未建立。
-   - **典型报错**: `[Gateway] Connection rejected: device 9f8a not paired`
+   - **典型报错**: `pairing required`
 3. 路由是否命中目标 Agent，会话归属是否稳定。
 4. 渠道状态与日志是否一致。
 
@@ -59,12 +59,12 @@ openclaw logs --limit 200
 检查项：
 
 1. 是否触发工具治理策略拒绝，或权限不足被拦截。
-   - **典型报错**: `ToolError: exec denied by default policy`
+   - **典型报错**: `exec denied: host=gateway security=deny`
 2. 参数格式是否符合预期，是否缺字段或类型不匹配。
-   - **典型报错**: `SchemaValidationError: missing required property 'amount'`
+   - **典型报错**: `Validation failed for tool "create_ticket"`
 3. 执行环境是否具备权限与网络访问条件（沙箱策略是否收紧）。
 4. 工具回执是否成功结构化回注，是否因上下文裁剪而丢失关键信息。
-   - **典型表现**: 日志提示 `Max context window exceeded, discarding output of tool 'web_search'`
+   - **典型表现**: 工具结果中出现 `[... 12000 chars truncated; ...]` 形式的截断说明
 
 常用命令示例：
 
@@ -87,9 +87,9 @@ openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjso
 检查项：
 
 1. 主模型是否限流、超时或认证失败。
-   - **典型报错**: `ProviderError: 429 Too Many Requests (OpenAI)` 或 `401 Invalid API Key`
+   - **典型报错**: 供应商返回 HTTP 429（限流）或 401（认证失败）
 2. 是否触发回退链路，回退是否有证据链。
-   - **典型表现**: `[WARN] Model openai/gpt-6.1-sol timed out. Falling back to anthropic/claude-sonnet-5-5`
+   - **典型表现**: 日志出现 `model_fallback_decision` 事件，查询命令见 [10.6.2](../10_agent_loop/10.6_streaming_retry.md)
 3. 冷却或禁用状态是否生效，是否出现重试放大。
 4. 认证档案与密钥是否过期或被吊销。
 
@@ -99,7 +99,7 @@ openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjso
 
 # 统计错误分类占比
 
-openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate"; "i")) | (.error // .message)' | sort | uniq -c | sort -nr | head
+openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate"; "i")) | .message' | sort | uniq -c | sort -nr | head
 ```
 
 > **注**：直接读取 `logging.file` 指向的 JSONL 文件时，把 jq 前半段改成 `select((.message // "") | test(...))`，不要使用 CLI JSON 包装字段。
@@ -128,7 +128,7 @@ openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjso
 ```bash
 openclaw status --deep
 openclaw logs --limit 500 --json
-openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select((.session_id // "")!="") | {ts:(.time // .ts), traceId, session_id, message, error}' | tail
+openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select((.session_id // "")!="") | {time, traceId, session_id, message}' | tail
 ```
 
 > **注**：`--follow` 适合最后持续观察；排查清单中的快照证据优先用 `--limit`，避免阻塞后续命令。

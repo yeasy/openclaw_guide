@@ -36,9 +36,9 @@ Related reading:
 Checklist:
 
 1. Is the channel token valid, and are the required permissions in effect?
-   - **Typical error**: `[Telegram] Polling error: 401 Unauthorized`
+   - **Typical error**: `401 Unauthorized`
 2. Is pairing set up correctly? Are any pairing requests awaiting approval? Has the Control UI established its device identity?
-   - **Typical error**: `[Gateway] Connection rejected: device 9f8a not paired`
+   - **Typical error**: `pairing required`
 3. Does routing select the intended agent? Do messages consistently go to the same session?
 4. Does the reported channel status match the logs?
 
@@ -59,12 +59,12 @@ Related reading:
 Checklist:
 
 1. Did a tool policy deny the operation, or did insufficient permissions block it?
-   - **Typical error**: `ToolError: exec denied by default policy`
+   - **Typical error**: `exec denied: host=gateway security=deny`
 2. Do the arguments match the expected format? Are any fields missing or types incorrect?
-   - **Typical error**: `SchemaValidationError: missing required property 'amount'`
+   - **Typical error**: `Validation failed for tool "create_ticket"`
 3. Does the execution environment have the required permissions and network access? Has the sandbox policy become more restrictive?
 4. Did the system return the tool result to the context as structured data? Did context pruning discard any critical information?
-   - **Typical symptom**: The logs show `Max context window exceeded, discarding output of tool 'web_search'`
+   - **Typical symptom**: The tool result contains a truncation notice such as `[... 12000 chars truncated; ...]`
 
 Common commands:
 
@@ -87,9 +87,9 @@ Related reading:
 Checklist:
 
 1. Is the primary model hitting rate limits, timing out, or failing authentication?
-   - **Typical error**: `ProviderError: 429 Too Many Requests (OpenAI)` or `401 Invalid API Key`
+   - **Typical error**: The provider returns HTTP 429 (rate limit) or 401 (authentication failure)
 2. Did the fallback chain activate? Can you trace each fallback in the logs?
-   - **Typical symptom**: `[WARN] Model openai/gpt-6.1-sol timed out. Falling back to anthropic/claude-sonnet-5-5`
+   - **Typical symptom**: The logs contain a `model_fallback_decision` event. See [Section 10.6.2](../10_agent_loop/10.6_streaming_retry.md) for the query
 3. Are cooldowns or temporary disablements taking effect? Are retries amplifying the load?
 4. Have any authentication profiles or keys expired or been revoked?
 
@@ -99,7 +99,7 @@ Common commands:
 
 # Count errors by category to see their relative frequency
 
-openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate"; "i")) | (.error // .message)' | sort | uniq -c | sort -nr | head
+openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate"; "i")) | .message' | sort | uniq -c | sort -nr | head
 ```
 
 > **Note**: When reading the JSONL file specified by `logging.file` directly, replace the first part of the jq expression with `select((.message // "") | test(...))`. Omit the CLI’s JSON wrapper fields.
@@ -128,7 +128,7 @@ Common commands:
 ```bash
 openclaw status --deep
 openclaw logs --limit 500 --json
-openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select((.session_id // "")!="") | {ts:(.time // .ts), traceId, session_id, message, error}' | tail
+openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select((.session_id // "")!="") | {time, traceId, session_id, message}' | tail
 ```
 
 > **Note**: Use `--follow` for continuous monitoring at the end of the investigation. Use `--limit` to capture snapshots for this checklist so that subsequent commands can run without waiting.

@@ -15,7 +15,7 @@ OpenClaw combines the embedded pi runtime, separate queue lanes, structured prom
 - Can you describe the four key interfaces OpenClaw uses to embed the pi runtime (session management, tool injection, event subscriptions, and the model registry)?
 - Can you explain how each of the three Command Queue lane types (session, global, and background) handles concurrency?
 - Does prompt assembly isolate content by layer and wrap untrusted external content in structured tags?
-- Do you understand the full lifecycle of a tool call, from proposal through policy filtering to feeding the result back into the context?
+- Do you understand the full lifecycle of a tool call, from policy filtering through proposal to feeding the result back into the context?
 
 ### 10.7.3 Coming Up Next
 
