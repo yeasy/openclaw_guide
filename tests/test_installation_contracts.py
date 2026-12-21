@@ -11,6 +11,17 @@ class InstallationContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.text = INSTALLATION.read_text(encoding="utf-8")
 
+    def test_rollback_and_opt_in_monitor_in_both_editions(self):
+        for root in (ROOT, ROOT / "en"):
+            setup = (root / "02_setup/2.2_installation.md").read_text(encoding="utf-8")
+            monitor = (root / "08_automation_ops/8.3_heartbeat.md").read_text(encoding="utf-8")
+            with self.subTest(edition=root.name):
+                self.assertIn("openclaw backup create --verify", setup)
+                self.assertIn("openclaw update --tag <known-good-version> --dry-run", setup)
+                intro = monitor.split("### 8.3.2")[0]
+                self.assertIn("openclaw automations list --all", intro)
+                self.assertIn("openclaw automations enable <job-id>", intro)
+
     def test_posix_diagnostics_cover_runtime_prefix_path_and_doctor(self):
         required = (
             "node --version",

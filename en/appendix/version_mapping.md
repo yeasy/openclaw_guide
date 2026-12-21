@@ -113,9 +113,12 @@ For configuration upgrades, follow this sequence: **back up → run doctor → v
 #### Quick Steps
 
 ```bash
-# 1. Back up the current configuration directory
-cp -r ~/.openclaw ~/.openclaw.backup.$(date +%Y%m%d_%H%M%S)
+# 1. Record the version and verify the backup before continuing
+openclaw --version
+openclaw backup create --verify
+```
 
+```bash
 # 2. Run doctor first to handle migrations OpenClaw currently recognizes
 openclaw doctor
 
@@ -135,13 +138,9 @@ openclaw doctor --deep
 
 #### Rollback Steps
 
-```bash
-mv ~/.openclaw ~/.openclaw.rollback.$(date +%Y%m%d_%H%M%S)
-mv ~/.openclaw.backup.YYYYMMDD_HHMMSS ~/.openclaw
-openclaw gateway restart
-```
+A package downgrade does not reverse migrations. If the earlier version supports the current state, follow [Section 2.2](../02_setup/2.2_installation.md) to preview the downgrade.
 
-Delete the temporary `~/.openclaw.rollback.*` directory only after you confirm that the restore succeeded and complete the audit. Never delete the active directory before verifying that the backup is usable.
+Otherwise, follow the [restore instructions](https://docs.openclaw.ai/cli/backup) to restore the verified pre-upgrade backup into a separate state directory. Retain the current state. Stop the Gateway before switching to the restored directory and the matching release. Run `openclaw doctor` and repeat the checks below. Do not lower schema version markers.
 
 ### F.7 Priority Checks After an Upgrade
 

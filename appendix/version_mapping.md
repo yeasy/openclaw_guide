@@ -113,9 +113,12 @@ openclaw secrets reload
 #### 快速步骤
 
 ```bash
-# 1. 备份当前配置目录
-cp -r ~/.openclaw ~/.openclaw.backup.$(date +%Y%m%d_%H%M%S)
+# 1. 记录当前版本，确认备份校验通过后再继续
+openclaw --version
+openclaw backup create --verify
+```
 
+```bash
 # 2. 先运行 doctor，处理当前官方已知迁移
 openclaw doctor
 
@@ -135,13 +138,9 @@ openclaw doctor --deep
 
 #### 回滚步骤
 
-```bash
-mv ~/.openclaw ~/.openclaw.rollback.$(date +%Y%m%d_%H%M%S)
-mv ~/.openclaw.backup.YYYYMMDD_HHMMSS ~/.openclaw
-openclaw gateway restart
-```
+降级软件包不会撤销迁移。如果旧版能读取当前状态，按[第 2.2 节](../02_setup/2.2_installation.md)预览降级方案。
 
-确认恢复成功并完成审计后，再删除临时保留的 `~/.openclaw.rollback.*` 目录；不要在未验证备份可用前直接删除现有运行目录。
+若不兼容，按[官方恢复说明](https://docs.openclaw.ai/cli/backup)将已校验的升级前备份恢复到独立的状态目录，保留当前状态。停掉 Gateway 后，切换到恢复的目录和备份时的版本。运行 `openclaw doctor`，再按下节逐项复验。不要手动降低数据库版本号。
 
 ### F.7 升级时最值得优先复验的项
 
