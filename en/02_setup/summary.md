@@ -1,23 +1,24 @@
 ## 2.5 Chapter Summary
 
-A repeatable installation and verification procedure makes it easier to isolate problems with the environment or its dependencies.
+**Installation is complete only when the model replies normally in the Dashboard. A working command, a running service, and clean diagnostics are no substitute.**
 
 ### 2.5.1 Key Takeaways
 
-- Use a prerequisite checklist. Before you start, make sure Node.js LTS, network connectivity, time synchronization, and credentials are in place.
-- Choose an installation method that supports rollback. A package manager works for evaluation and development. In production, prefer containers and pin versions.
-- Know where the wizard stores the configuration and workspace, how it supplies credentials, and which policies limit access.
-- Set a pass criterion for each check. Run `doctor` and `health/status`, test a conversation in the Dashboard, and inspect the logs.
+- **System requirements**: Node 24.16+ or 26.1+, preferably a security-patched Node 26. OpenClaw needs little memory to run, but building the Docker image locally takes at least 6 GB.
+- **Installation**: Use the official script the first time, and pin a specific version in testing and production. Create and verify a backup before upgrading, because downgrading the package does not undo data migrations.
+- **Wizard**: `openclaw onboard` without options is the guided flow. `--install-daemon` or `--classic` opens the full wizard. Skip channels, search, and skills the first time.
+- **Verification**: Check `coreReady`, not `ok`. Then confirm the model with a real conversation.
 
 ### 2.5.2 Self-Check
 
-- [ ] Can you follow the checklist to reproduce a consistent, working environment?
-- [ ] Do you inject sensitive credentials only through environment variables or a secrets manager, keeping them out of repositories, images, and troubleshooting output?
-- [ ] Have you recorded the version number, a redacted configuration summary, and the verification results as a baseline for future upgrades and rollbacks?
+- [ ] Can you say which Node and which global npm directory you are using, and whether the Gateway service uses the same Node?
+- [ ] Are provider credentials in `~/.openclaw/.env` or a password manager rather than in scripts or a `.env` file in the current directory?
+- [ ] Does the Gateway keep running after you close the terminal? If not, which two commands fix that?
+- [ ] Have you recorded the version number, and do you have a verified backup outside the state directory?
 
 ### 2.5.3 Coming Up Next
 
-[Chapter 3](../03_minimal_loop/README.md) covers how to establish a local baseline in the Dashboard's Control UI Chat, including how to configure initial agent instructions and group chat policies. [Chapter 7](../07_multi_agent/README.md) covers multichannel integration.
+[Chapter 3](../03_minimal_loop/README.md) runs a first conversation in the Dashboard and configures initial agent instructions and group chat policies.
 
 ---
 

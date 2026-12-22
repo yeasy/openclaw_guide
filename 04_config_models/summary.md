@@ -1,59 +1,36 @@
 ## 4.5 本章小结
 
-第四章把“模型能调用”升级为“模型可控”。做法是把配置、认证、选择与故障转移做成可解释的系统能力，而不是单纯换用更强的模型。
+**模型能调用只是起点；能说清每项配置从哪里生效，并亲自演练过故障转移，模型接入才算可靠。**
 
 ### 4.5.1 关键结论
 
-- 配置决定行为：先分清作用域，再谈优先级与生效证据。
-- 供应商接入要可替换：密钥注入、环境隔离与轮换是底线。
-- 模型选择要工程化：质量/成本/延迟/可靠性四维，依赖固定用例库回归。
-- 故障转移要可验证：重试、轮换、回退、冷却必须能在演练中触发并被解释。
+- 配置：先确认写对了作用域，再查优先级。端口以命令行参数为先，Gateway 令牌却以配置文件为先，不能一概而论。
+- 接入：使用供应商插件的默认设置时，不需要写 `models.providers`。已保存的认证档案优先于环境变量，轮换密钥要更新档案。
+- 选型：用固定用例比较质量、成本、延迟和可靠性，回退模型也要通过同一组用例。
+- 故障转移：先重试，再轮换档案，最后回退到其他模型。智能体有自己的主模型却没有写 `fallbacks` 时，不会回退。
 
 ### 4.5.2 最小闭环（可复制）
 
-下面给出一份“只做本章关键事”的最小配置：设定默认主模型、配置一条回退链路，并用命令验收。
-
-1) 配置片段（把它合并进你的 `~/.openclaw/openclaw.json`）：
-
-```javascript
-{
-  // 如果你已通过 openclaw onboard 完成内置供应商认证，
-  // 本例省略了 models.providers 段——认证信息已在认证档案中。
-  // 仅当需要覆盖 baseURL、headers 或接入自定义供应商时才需要显式声明。
-
-  agents: {
-    defaults: {
-      model: {
-        primary: "openai/gpt-6.1-sol",
-        fallbacks: ["anthropic/claude-sonnet-5-5"],
-      },
-    },
-  },
-}
-```
-
-如果你走的是 ChatGPT/Codex 订阅 OAuth，模型引用仍使用 `openai/*`，订阅认证由 Codex/OpenAI auth profile 与运行时表达；历史 `openai-codex/*` 模型引用应通过 `openclaw doctor --fix` 迁移。直接 OpenAI API Key 路径也使用 `openai/*`，但选择不同的认证 profile。两者都要以当前模型目录和运行时策略为准。
-
-2) 验收命令（只看结果，不靠感觉）：
+按 [4.4.2](4.4_failover.md) 配置一个主模型和一个其他供应商的回退模型，再用下面的命令验收：
 
 ```bash
-openclaw doctor
-openclaw models status
-openclaw models status --probe
-openclaw status --deep
+openclaw config validate
+openclaw models status --check
+openclaw gateway call models.probe --json --timeout 60000 --params '{"agentId":"main","provider":"openai"}'
+openclaw gateway call models.probe --json --timeout 60000 --params '{"agentId":"main","provider":"anthropic"}'
 ```
 
-达到的目标：认证状态可解释、provider live auth 可验证、默认模型可解释、回退链路存在且可演练。
+两次探测的 `status` 都为 `ok` 后，再按 [4.4.5](4.4_failover.md) 演练一次回退。
 
 ### 4.5.3 读者自检
 
-- 能否说明“某个配置字段最终生效值”的证据链（配置路径、体检、日志）？
-- 是否具备至少一主一备两条模型链路，并完成最小验收？
-- 当出现 401/429/超时/5xx 时，系统分别应该采取什么动作？
+- 能否用路径、内容、日志和行为四类证据，说明某个配置字段的最终生效值？
+- 出现 401、429、超时或 5xx 时，OpenClaw 分别会怎样处理？
+- 哪些情况下，配置了默认回退链也不会回退？
 
 ### 4.5.4 下一章预告
 
-[第五章](../05_tools_skills/README.md)进入工具系统、技能与插件：把“会回答”升级为“会行动”，并把行动能力收敛在最小权限与可审计边界内。
+[第五章](../05_tools_skills/README.md)介绍工具系统、技能与插件，说明怎样让智能体执行操作，并把权限限制在必要范围内。
 
 ---
 

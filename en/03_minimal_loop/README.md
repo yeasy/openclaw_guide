@@ -1,28 +1,20 @@
 # Chapter 3 Quick Start and Your First Conversation
 
-Before using OpenClaw in production, test a local conversation and answer three questions.
+A successful installation only shows that the program starts. Before you rely on OpenClaw for real work, answer three questions.
 
 - How does a request reach the agent and produce a reply?
 - If a request fails, how can you locate the cause before restarting anything?
 - How do you specify the agent’s role and limits in a way you can test?
 
-Start by testing the Dashboard’s Chat page locally. Then use diagnostic commands to trace the request, define the agent’s initial instructions, and check which devices can connect. Repeat the same test after each change.
+Start by testing the Dashboard’s Chat page locally. Then learn the diagnostic commands and a fixed troubleshooting order, write the agent’s initial instructions, and check which devices can reach the Gateway. Repeat the same tests after each change.
 
 ## Chapter Overview
 
-- **[3.1 Getting Started with the Console and Chat](3.1_control_ui_webchat.md)**: Verify the local conversation baseline on the Dashboard's Chat page and learn to use logs to explain what happened at each step.
-- **[3.2 Common Diagnostic Commands and Troubleshooting with Logs](3.2_diagnostics.md)**: Follow a consistent four-layer diagnostic sequence and build a chain of evidence so you can avoid changing configurations or prompts based on guesswork.
-- **[3.3 Initial Instructions and Agent Persona Configuration](3.3_agent_persona.md)**: Write actionable initial instructions with focused goals, explicit boundaries, and a defined output structure.
-- **[3.4 Local Access Boundaries and Device Approval](3.4_pairing_groups.md)**: Understand device approval and default security policies in preparation for connecting channels.
+- **[3.1 Getting Started with the Console and Chat](3.1_control_ui_webchat.md)**: Test a local conversation on the Dashboard's Chat page and find the matching log records.
+- **[3.2 Common Diagnostic Commands and Troubleshooting with Logs](3.2_diagnostics.md)**: Locate failures in a fixed order: process and Gateway, channels, models, then logs.
+- **[3.3 Initial Instructions and Agent Persona Configuration](3.3_agent_persona.md)**: Write goals, boundaries, and output structure as requirements you can check.
+- **[3.4 Local Access Boundaries and Device Approval](3.4_pairing_groups.md)**: Distinguish device approval from channel-side sender controls, and learn the defaults for each.
 - **[3.5 Chapter Summary](summary.md)**: Key takeaways and self-check questions.
-
-## Learning Objectives
-
-This chapter covers four practical skills.
-1. **Test local conversations** in the Dashboard’s Chat view.
-2. **Diagnose problems independently**: Apply the four-layer diagnostic sequence and use common troubleshooting commands.
-3. **Write instructions**: Design clear, actionable initial instructions and role definitions.
-4. **Understand access boundaries**: Explain device approval and default access control policies.
 
 ## Prerequisites
 

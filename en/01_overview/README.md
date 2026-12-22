@@ -1,34 +1,27 @@
 # Chapter 1 Introducing OpenClaw
 
-A language model can summarize an email. To check an inbox automatically, organize the results, and send them to a Feishu group, it needs a way to use those applications.
+A language model can understand an email, but it cannot open your inbox, organize the results, and post them to a Feishu group on its own. Connecting a model to real software, and controlling what it may do there, takes another layer.
 
-**[OpenClaw](https://openclaw.ai/) connects language models to applications and controls which actions an agent can perform on your behalf.**
+**[OpenClaw](https://openclaw.ai/) is an open-source agent system that runs on your own device. It connects language models to chat apps and local tools and carries out multistep tasks for you.**
 
-This chapter explains who can benefit from OpenClaw, how it compares with other tools, and how its five main components work together. Later chapters cover the technical details.
+This chapter explains what OpenClaw is good for and how it differs from existing tools, then introduces the core concepts with one diagram and one table. Later chapters cover the technical details.
 
 ## Chapter Overview
 
 - **[1.1 What Is OpenClaw?](1.1_what_is_openclaw.md)**
-  The example of a new intern illustrates three problems OpenClaw solves and the tasks it handles best.
+  The three problems OpenClaw addresses, and what you must configure before it actually constrains an agent.
 
 - **[1.2 Comparing Alternatives and Choosing a Platform](1.2_scenarios_comparison.md)**
-  A table highlights the key differences between OpenClaw, ChatGPT, Cursor, Zapier, and Dify. This section also covers principles for controlling token costs.
+  How OpenClaw differs from tools such as ChatGPT, Zapier, and Dify, and principles for controlling token costs.
 
 - **[1.3 Core Concepts at a Glance](1.3_concepts.md)**
-  Follow a message through the system to see how the Gateway, Agent, Tool, Session, and Node work together.
+  The Gateway, Agent, Tool, Session, and Node, and how a message is processed.
 
 - **[1.4 Common Use Cases](1.4_use_cases.md)**
-  Four examples illustrate where OpenClaw works well and where it falls short in personal ChatOps, home automation, knowledge management, and security testing.
+  Good and poor fits, with four illustrative scenarios: personal ChatOps, home automation, knowledge management, and security testing.
 
 - **[1.5 Chapter Summary](summary.md)**
-  Review the key points and check your understanding before installing OpenClaw.
-
-## Learning Objectives
-
-The chapter has three learning objectives.
-1. Explain the problems OpenClaw solves and identify suitable tasks.
-2. Decide when to use OpenClaw, ChatGPT, or Zapier.
-3. Describe the roles of the Gateway, Agent, Tool, Session, and Node.
+  Key points and a self-check.
 
 ---
 
