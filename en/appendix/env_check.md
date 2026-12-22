@@ -24,10 +24,10 @@ if command -v node >/dev/null 2>&1; then
   elif [ "$node_major" -lt 26 ]; then
     echo "Note: This version is supported. Node 26 is recommended for new installations (official CI and the Linux installation script use Node 24)."
   fi
-  # Recommended security patch levels: 24.22.1+ / 26.12.1+ (earlier versions can still run, but security audit reports runtime.node_security_patch)
+  # Recommended security patch levels: 24.24.0+ / 26.15.1+ (earlier versions can still run, but security audit reports runtime.node_security_patch)
   node_level=$(( node_minor * 1000 + ${node_patch:-0} ))
-  if [ "$node_supported" -eq 1 ] && { { [ "$node_major" -eq 24 ] && [ "$node_level" -lt 22001 ]; } || { [ "$node_major" -eq 26 ] && [ "$node_level" -lt 12001 ]; }; }; then
-    echo "Note: Upgrade to a recommended security patch release of Node 24.22.1+ or 26.12.1+."
+  if [ "$node_supported" -eq 1 ] && { { [ "$node_major" -eq 24 ] && [ "$node_level" -lt 24000 ]; } || { [ "$node_major" -eq 26 ] && [ "$node_level" -lt 15001 ]; }; }; then
+    echo "Note: Upgrade to a recommended security patch release of Node 24.24.0+ or 26.15.1+."
   fi
 else
   echo "Warning: Node.js is not installed (Node 26 is recommended. Officially supported versions are 24.16+ / 26.1+)."
@@ -54,7 +54,7 @@ echo "Environment check complete"
 
 ```text
 === OpenClaw Environment Check ===
-Node.js: v26.12.1
+Node.js: v26.15.1
 11.20.0
 Docker version 27.3.1, build ce1223035a
 Testing network connectivity (official installation script)...
@@ -72,7 +72,7 @@ Environment check complete
 |------|------|---------|
 | `Warning: Node.js is not installed` | Node.js is missing or not on PATH. | Run `nvm install 26` (recommended) or `nvm install 24`. |
 | `Warning: This Node version is not officially supported` | The Node version is too old, or you’re running an unsupported release of Node 22, 23, or 25. | Upgrade to Node 26 (26.1+) or at least 24.16+. |
-| `Note: Upgrade to a recommended security patch release` | The Node version is supported but falls below the officially recommended security patch level. | Upgrade to Node 24.22.1+ or 26.12.1+. If the Gateway service uses a different Node installation, upgrade it separately and restart the service. |
+| `Note: Upgrade to a recommended security patch release` | The Node version is supported but falls below the officially recommended security patch level. | Upgrade to Node 24.24.0+ or 26.15.1+. If the Gateway service uses a different Node installation, upgrade it separately and restart the service. |
 | `install script: 000` | Unable to connect to openclaw.ai. | Check your network, proxy, and DNS settings. |
 | `llm provider: 401` | The API key is invalid or unset. | Check the `$OPENAI_API_KEY` environment variable. |
 | `llm provider: 403` | Access was denied, for example, because the request came from an unsupported region. | Consult [OpenAI Error Codes](https://developers.openai.com/api/docs/guides/error-codes) to verify request permissions and check which regions the service supports. |
