@@ -115,7 +115,7 @@ Checklist:
 2. Has the context budget been exhausted, causing recent information to be pruned?
    - **Diagnostic method**: Check how often pruning and compaction events and placeholders appear in the logs.
 3. Is the session store readable and writable? Have any writes failed?
-   - **Diagnostic method**: Check the modification time and permissions of `~/.openclaw/agents/<agentId>/agent/openclaw-agent.sqlite`. If startup reports a legacy session store, first run `openclaw doctor --fix` as prompted to import it.
+   - **Diagnostic method**: Check the modification time and permissions of `~/.openclaw/agents/<agentId>/agent/openclaw-agent.sqlite`. The database uses WAL mode, so new writes go first to `openclaw-agent.sqlite-wal` in the same directory. Check the modification times of both files. If startup reports a legacy session store, first run `openclaw doctor --fix` as prompted to import it.
 
 Common commands:
 

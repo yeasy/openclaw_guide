@@ -18,7 +18,7 @@ OpenClaw Gateway 的主配置文件默认路径为 `~/.openclaw/openclaw.json`�
 > [!WARNING]
 > OpenClaw 对配置会有严格的 Schema 校验。配置未知键会导致 Gateway 拒绝启动。
 
-```json5
+```jsonc
 {
   gateway: {
     mode: "local",
@@ -30,7 +30,7 @@ OpenClaw Gateway 的主配置文件默认路径为 `~/.openclaw/openclaw.json`�
     consoleStyle: "pretty",
     // 日志默认写入 ~/.openclaw/logs/，文件保存未脱敏的原始记录，应限制访问
     // 控制台、日志查询、诊断导出与 OTLP 的脱敏固定开启（redactSensitive 已在 v2026.8.1 移除）
-    // redactPatterns 可替换默认的字符串规则；工具参数、工具结果与会话 transcript 不脱敏
+    // 自定义 redactPatterns 会替换控制台与 OTLP 的默认字符串规则；工具参数、工具结果与会话 transcript 不脱敏
   },
 
   agents: {
@@ -56,10 +56,10 @@ openclaw dashboard
 该示例把触发面收敛到可控范围。
 
 - 私聊：默认配对，陌生私聊必须审批。
-- 白名单：只允许明确号码触发。
+- 白名单：`allowFrom` 中的号码私聊无须配对；群内只有 `groupAllowFrom` 中的号码能触发。
 - 群聊：默认要求提及，并建议配合群组允许列表。
 
-```json5
+```jsonc
 {
   channels: {
     whatsapp: {
@@ -92,7 +92,7 @@ openclaw dashboard
 
 Telegram 只需一个机器人令牌，适合快速验证。该示例展示最小结构与建议的访问控制。
 
-```json5
+```jsonc
 {
   channels: {
     telegram: {
@@ -112,9 +112,9 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
 
 ### B.5 工具治理模板
 
-`tools.profile` 给出基础允许集合，`tools.allow` 与 `tools.deny` 在此之上调整，deny 优先于 allow。渠道还可按群组、房间或发送者叠加限制；匹配到的 `toolsBySender` 条目会取代同一群组的 `tools`，但不能绕过全局 deny。参考：[Tools](https://docs.openclaw.ai/tools) 与 [Group tool restrictions](https://docs.openclaw.ai/channels/groups#group/channel-tool-restrictions-optional)。
+`tools.profile` 给出基础允许集合，`tools.allow` 与 `tools.deny` 只能进一步收窄，deny 优先于 allow；要追加 profile 之外的工具，用 `tools.alsoAllow`。渠道还可按群组、房间或发送者叠加限制；匹配到的 `toolsBySender` 条目会取代同一群组的 `tools`，但不能绕过全局 deny。参考：[Tools](https://docs.openclaw.ai/tools) 与 [Group tool restrictions](https://docs.openclaw.ai/channels/groups#group/channel-tool-restrictions-optional)。
 
-```json5
+```jsonc
 {
   tools: {
     profile: 'coding',
@@ -149,7 +149,7 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
 
 下面示例展示了常见的“会话与压缩”配置骨架。重点是把会话行为与压缩策略显式化，便于验收与排障。它不是可直接粘贴运行的完整配置：保留空对象或占位注释前，应先用 `openclaw config schema` 确认目标版本支持的字段，再用 `openclaw config validate` 验证。
 
-```json5
+```jsonc
 {
   session: {
     // 会话的重置、作用域与清理策略

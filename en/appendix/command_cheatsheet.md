@@ -263,7 +263,7 @@ Use the following commands in OpenClaw chat windows, including Control UI chat, 
 
 | Command | Description | Related Section |
 |---|---|---|
-| `/new` | Archive the current session and start a new one | [6.1](../06_context_memory/6.1_sessions.md) |
+| `/new` | Start a fresh conversation. Channel sessions reset in place and keep earlier content in the transcript. The Control UI usually creates a separate session | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/new [model\|default\|first message]` | Also specify a model or first message. OpenClaw first tries to interpret the argument as a model. `default` restores the default model | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/reset [soft]` | Reset the current session in place. `soft` keeps the transcript and reruns startup. Memory files on disk remain unchanged | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/compact` | Compact the current context to retain key points while reducing token use | [6.4](../06_context_memory/6.4_compaction_pruning.md) |

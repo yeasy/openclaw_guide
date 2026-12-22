@@ -263,7 +263,7 @@
 
 | 命令 | 说明 | 关联章节 |
 |---|---|---|
-| `/new` | 归档当前会话并开始新会话 | [6.1](../06_context_memory/6.1_sessions.md) |
+| `/new` | 开始新的对话。渠道会话就地重置，此前内容留在 transcript 中；Control UI 通常另建会话 | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/new [模型\|default\|首条消息]` | 同时指定模型或首条消息；参数优先按模型解析，`default` 恢复默认模型 | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/reset [soft]` | 就地重置当前会话；`soft` 保留 transcript 并重新执行启动流程。磁盘上的记忆文件不受影响 | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/compact` | 压缩当前上下文（保留要点，减少 Token） | [6.4](../06_context_memory/6.4_compaction_pruning.md) |

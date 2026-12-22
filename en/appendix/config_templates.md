@@ -18,7 +18,7 @@ Use this example to get started locally. It enables local mode and keeps the def
 > [!WARNING]
 > OpenClaw strictly validates the configuration against its schema. The Gateway refuses to start if the configuration contains unknown keys.
 
-```json5
+```jsonc
 {
   gateway: {
     mode: "local",
@@ -30,7 +30,7 @@ Use this example to get started locally. It enables local mode and keeps the def
     consoleStyle: "pretty",
     // Logs go to ~/.openclaw/logs/ by default. The files store raw, unredacted records, so restrict access to them.
     // Redaction is always on for console output, log queries, diagnostic exports, and OTLP (v2026.8.1 removed redactSensitive).
-    // redactPatterns replaces the default string rules. Tool arguments, tool results, and session transcripts are not redacted.
+    // Custom redactPatterns replace the default string rules for console output and OTLP. Tool arguments, tool results, and session transcripts are not redacted.
   },
 
   agents: {
@@ -56,10 +56,10 @@ openclaw dashboard
 This example limits who can trigger the agent and under what conditions.
 
 - Direct messages: Pairing is the default. Direct messages from unknown senders require approval.
-- Allowlist: Only explicitly listed numbers can trigger the agent.
+- Allowlist: Numbers in `allowFrom` can send direct messages without pairing. In groups, only numbers in `groupAllowFrom` can trigger the agent.
 - Group chats: Require a mention by default. A group allowlist is also recommended.
 
-```json5
+```jsonc
 {
   channels: {
     whatsapp: {
@@ -92,7 +92,7 @@ References for channel login and pairing approval:
 
 Telegram needs only a bot token, making it convenient for quick verification. This example shows the minimal structure and recommended access controls.
 
-```json5
+```jsonc
 {
   channels: {
     telegram: {
@@ -112,9 +112,9 @@ Telegram channel reference: [Telegram](https://docs.openclaw.ai/channels/telegra
 
 ### B.5 Tool Policy Template
 
-`tools.profile` provides the baseline set of allowed tools, which `tools.allow` and `tools.deny` then adjust. A deny overrides an allow. Channels can add restrictions by group, room, or sender. A matching `toolsBySender` entry replaces `tools` for the same group but cannot bypass a global deny. See [Tools](https://docs.openclaw.ai/tools) and [Group tool restrictions](https://docs.openclaw.ai/channels/groups#group/channel-tool-restrictions-optional).
+`tools.profile` provides the baseline set of allowed tools. `tools.allow` and `tools.deny` can only narrow it, and a deny overrides an allow. To add tools outside the profile, use `tools.alsoAllow`. Channels can add restrictions by group, room, or sender. A matching `toolsBySender` entry replaces `tools` for the same group but cannot bypass a global deny. See [Tools](https://docs.openclaw.ai/tools) and [Group tool restrictions](https://docs.openclaw.ai/channels/groups#group/channel-tool-restrictions-optional).
 
-```json5
+```jsonc
 {
   tools: {
     profile: 'coding',
@@ -149,7 +149,7 @@ Persistence and memory generally cover two areas: session state and long-term me
 
 The following example outlines a typical session and compaction configuration. It makes session behavior and compaction policies explicit to simplify acceptance testing and troubleshooting. This is an incomplete configuration that you cannot run as written. Before leaving empty objects or placeholder comments in place, use `openclaw config schema` to confirm which fields the target version supports. Then run `openclaw config validate`.
 
-```json5
+```jsonc
 {
   session: {
     // Session reset, scope, and cleanup policies
