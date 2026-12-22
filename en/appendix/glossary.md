@@ -6,7 +6,7 @@ This glossary groups terms into three categories for quick reference while readi
 
 - **Agent Loop** is the complete decision cycle from task input to the final result. It includes interpreting intent, planning tool use, executing the plan, verifying results, and incorporating feedback.
 - **Agent Runtime** is the core execution engine. It receives normalized tasks, assembles prompts, calls models, and intercepts and dispatches tool calls.
-- **auth-profile** is an authentication profile for a model provider. It typically combines `auth.profiles` metadata with credentials in each agent's `openclaw-agent.sqlite`. The `openclaw doctor --fix` command imports legacy `auth-profiles.json` files. Profiles support API key and OAuth authentication, rotation, cooldowns, and failover.
+- **auth-profile** is an authentication profile for a model provider. It typically combines `auth.profiles` metadata with credentials stored either in the shared `state/openclaw.sqlite` or in the agent’s own `openclaw-agent.sqlite`. The `openclaw doctor --fix` command imports legacy `auth-profiles.json` files. Profiles support API key and OAuth authentication, rotation, cooldowns, and failover.
 - **CalVer** numbers releases by year and month. OpenClaw uses the format `vYYYY.M.PATCH`. For example, `v2026.11.6` is patch number 6 for November 2026. The final component is a sequence number, not a day of the month.
 - **Compaction** condenses earlier turns in a session into an information-rich summary to free up space in the context window.
 - **Context Window** is the maximum number of input and output tokens a language model can process in a single inference pass. It limits how much conversation history and retrieved context the model can use.

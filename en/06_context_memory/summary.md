@@ -17,7 +17,7 @@ The following example traces one message through the mechanisms in this chapter.
 2. **Context assembly (6.2)**: The Gateway injects workspace files such as `AGENTS.md`, `USER.md`, and `MEMORY.md`, then adds the session’s history.
 3. **Memory (6.3)**: `MEMORY.md` says that operations work on `prod-cluster-us` must use the designated service account, so the model picks that account. It finds older details in the daily logs with `memory_search`.
 4. **Tool call**: The model runs `kubectl get pods` through `exec`. The output exceeds the limit for a single result, so the session keeps only the truncated content and the path to a file with the full output.
-5. **Pruning (6.4)**: A few turns later, the result is no longer within the last three assistant turns, the cache has expired, and usage is above about 30% of the window. The result is cut to its first and last 1,500 characters. If the model needs the details, it can read the file again.
+5. **Pruning (6.4)**: Assume that OpenClaw prunes locally in this deployment. A few turns later, the result is no longer within the last three assistant turns, the cache has expired, and usage is above about 30% of the window. The result is cut to its first and last 1,500 characters. If the model needs the details, it can read the file again.
 6. **Memory flush and compaction (6.4)**: As usage nears the threshold, a background turn appends the findings to the day’s log. Once the threshold is reached, a checkpoint replaces the earlier conversation, and the cluster and Pod names are kept character for character in its “Exact identifiers” section.
 
 ### 6.5.3 Self-Check

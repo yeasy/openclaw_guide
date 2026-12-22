@@ -6,7 +6,7 @@
 
 - **Agent Loop（智能体循环）**：指从任务输入到最终执行结果的完整决策闭环，包括意图理解、工具规划、执行、验证与反馈阶段。
 - **Agent Runtime（运行时内核）**：执行的核心引擎，负责接收归一化任务、组装提示词、发起模型调用以及截获并调度工具。
-- **auth-profile（认证配置）**：模型供应商认证档案，通常由 `auth.profiles` 元数据与每个智能体 `openclaw-agent.sqlite` 中的凭据共同组成（旧版 `auth-profiles.json` 由 `openclaw doctor --fix` 导入），用于 API Key/OAuth、轮换、冷却与故障转移。
+- **auth-profile（认证配置）**：模型供应商认证档案，通常由 `auth.profiles` 元数据与 SQLite 中的凭据共同组成。凭据存放在共享库 `state/openclaw.sqlite` 或智能体自己的 `openclaw-agent.sqlite` 中，旧版 `auth-profiles.json` 由 `openclaw doctor --fix` 导入，用于 API Key/OAuth、轮换、冷却与故障转移。
 - **CalVer（日历版本）**：以发布年月编号的版本方案。OpenClaw 的格式为 `vYYYY.M.PATCH`，例如 `v2026.11.6` 是 2026 年 11 月补丁号为 6 的版本（末位是序号而非日期）。
 - **Compaction（上下文压缩）**：将会话中早期的对话记录总结为高密度摘要，以释放窗口空间。
 - **Context Window（上下文窗口）**：大模型在单次推理中能处理的最大输入输出 Token 数量，决定了历史记录与检索上下文的容量上限。

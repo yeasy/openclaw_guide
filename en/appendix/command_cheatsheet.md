@@ -327,7 +327,7 @@ The following table uses the default workspace path, `~/.openclaw/workspace/`. I
 | `~/.openclaw/skills/` | Managed directory for shared skills (where `openclaw skills install --global` installs them) | [5.3](../05_tools_skills/5.3_skills_plugins.md) |
 | `~/.agents/skills/` | User-level directory for shared agent skills | [5.3](../05_tools_skills/5.3_skills_plugins.md) |
 | `~/.openclaw/agents/` | Agent data directory | — |
-| `~/.openclaw/state/openclaw.sqlite` | Shared state database for scheduled jobs, execution approvals, and other data. The legacy `cron/jobs.json` file has been retired | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
+| `~/.openclaw/state/openclaw.sqlite` | Shared state database for shared auth profiles, scheduled jobs, execution approvals, and other data. The legacy `cron/jobs.json` file has been retired | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `~/.openclaw/agents/<ID>/agent/openclaw-agent.sqlite` | Session records and authentication storage. The `sessions/` directory holds only archived transcripts | [6.1](../06_context_memory/6.1_sessions.md) |
 
 > On Windows, `~` corresponds to `%USERPROFILE%`, or `C:\Users\<your-username>`.
