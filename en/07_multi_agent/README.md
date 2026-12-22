@@ -1,25 +1,19 @@
 # Chapter 7 Multichannel Delivery and Multi-Agent Collaboration
 
-The earlier chapters covered local installation and a first conversation in the Dashboard. This chapter extends that setup to production, where OpenClaw can serve Telegram, WhatsApp, and Feishu groups and divide work among specialist agents.
+The earlier chapters covered installation, configuration, and conversations in the Dashboard. This chapter connects OpenClaw to Telegram, WhatsApp, and Feishu and divides message handling among several agents.
 
-As the number of channels, groups, and peers grows, unclear responsibilities can cause problems. Who can trigger the system? Which agent handles a request? What risks do its tools introduce? How can you retrace an incident?
+As channels, groups, and agents multiply, most failures come from unclear boundaries. This chapter covers three of them:
 
-Three controls help answer these questions.
+- Channel policies determine who can trigger an agent.
+- Routing bindings determine which agent handles a message.
+- Tool policies and sandboxing determine what an agent can do.
 
-- Channel policies limit who can trigger the system and in which groups.
-- Routing bindings determine which agent handles each entry point.
-- Tool policies and sandbox restrictions define which operations agents may perform.
-
-**Learning Objectives**
-
-- Connect OpenClaw to Telegram, WhatsApp, or Feishu and explain how the integration works.
-- Design a channel isolation policy, for example by using separate accounts for customer support and internal operations.
-- Configure specialist agents for different domains or user groups and route requests to them automatically.
+By the end of the chapter, you should be able to explain why any given message was accepted, which agent handled it, and where to look when something goes wrong.
 
 ## Chapter Overview
 
-- **[7.1 Connecting Channels and Managing Entry Points](7.1_telegram_whatsapp.md)**: Walk through the Telegram and WhatsApp integration process, direct and group chat policies, and isolation across multiple accounts.
-- **[7.2 Feishu Integration Guide](7.2_lark_integration.md)**: Follow the end-to-end integration process for the Feishu Open Platform and learn how to avoid common pitfalls.
-- **[7.3 Routing Basics: From One Agent to Many](7.3_routing_basics.md)**: Explore routing bindings, precedence in the decision chain, and memory storage isolation.
-- **[7.4 Collaboration Patterns: Subagents and Broadcast Groups](7.4_collaboration_patterns.md)**: Learn how to divide work among parallel subagents, deliver messages to broadcast groups, queue messages, and report results back.
-- **[7.5 Chapter Summary](summary.md)**: Review the key takeaways and check your understanding.
+- **[7.1 Connecting Channels and Managing Entry Points](7.1_telegram_whatsapp.md)**: Setup steps for Telegram and WhatsApp, direct and group chat policies, and isolation across multiple accounts.
+- **[7.2 Feishu Integration Guide](7.2_lark_integration.md)**: The order of configuration across the Feishu Open Platform and OpenClaw, and common failure points.
+- **[7.3 Routing Basics: From One Agent to Many](7.3_routing_basics.md)**: How to write bindings, the order in which they match, and how agent state is separated.
+- **[7.4 Collaboration Patterns: Subagents and Broadcast Groups](7.4_collaboration_patterns.md)**: Delegation, concurrency and depth limits, broadcast groups, message queuing, and result delivery.
+- **[7.5 Chapter Summary](summary.md)**: Key takeaways and a self-assessment.

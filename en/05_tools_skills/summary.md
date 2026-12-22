@@ -1,30 +1,23 @@
 ## 5.5 Chapter Summary
 
-Control which actions an agent may take through tools and extensions. Each policy needs a test that verifies its effect and a way to diagnose failures.
+**Tool policy, not the prompt, decides what an agent can do. Choose a base tool set with a profile, narrow it with deny rules and the group and subagent layers, then confirm with real calls and logs that the policy works.**
 
 ### 5.5.1 Key Takeaways
 
-1. Runtime policies must enforce security boundaries for tool calls. Prompt instructions alone are insufficient.
-2. Apply least privilege by default. Combine allow and deny rules at each policy layer so that only authorized requests can change external state.
-3. Plugins provide extensions you can distribute. Use allowlists and explicit controls to enable or disable them. Skills capture repeatable procedures and methods. They should not enforce runtime security boundaries.
-4. Browser tools are high-risk capabilities. Include them in tool policies and use status commands and structured logs to diagnose problems and verify fixes.
+- **Tool inventory (5.1)**: Record where each tool comes from and how risky it is. For tools with side effects, build failure semantics and rollback into the tool itself.
+- **Tool policy (5.2)**: `deny` always wins, and later layers can only narrow access. Tools outside the profile can be added only at the profile stage with `alsoAllow`. A global `deny` removes a tool before the model call. Group and sender rules refuse it when it is called.
+- **Plugins and skills (5.3)**: Plugins add capabilities, and `plugins.allow` limits which ones load. Skills capture methods and are not a permission boundary. Review third-party skills as untrusted code.
+- **Browser (5.4)**: Do not start a browser if search and fetching are enough. Use the isolated profile, and leave sign-ins and CAPTCHAs to a person.
 
 ### 5.5.2 Self-Assessment
 
-- Can you use `status --deep` and replay logs to explain why a tool call was denied or failed?
-- Do you have a minimal set of test cases to verify that permitted actions succeed and prohibited actions are denied?
-- Can you quickly disable extensions and roll back to a safe state when something goes wrong?
+- When a tool is unavailable in a session, can you use `/tools` and the `agents/tool-policy` debug logs to show which rule removed it?
+- Do you have a minimal set of test cases that verify both what should be allowed and what should be denied, including group and sender rules?
+- If a plugin or skill misbehaves, can you disable it at once and confirm that it is off?
 
-### 5.5.3 Practical Ideas from the Community
+### 5.5.3 Coming Up Next
 
-Beyond technical testing, you can try using tools in these everyday scenarios:
-- **Daily news summaries**. Use browser automation to visit selected technology news sites or video platforms on a schedule, identify trending topics, and summarize them.
-- **Personal health tracking**. Package structured logging instructions into a dedicated skill so the agent can organize your diet and exercise logs.
-- **Automated market benchmarking**. Create a sequence of web interactions to search for comparable products, collect public data, and support preliminary market research and analysis.
-
-### 5.5.4 Coming Up Next
-
-[Chapter 6](../06_context_memory/README.md) covers sessions, context, and memory. The goal is to control how tasks carry over across interactions by understanding what the system remembers, why it remembers it, and how it compacts and prunes context.
+[Chapter 6](../06_context_memory/README.md) covers sessions, context, and memory: what the system remembers, when a session resets, and how OpenClaw prunes and compacts long sessions.
 
 ---
 
