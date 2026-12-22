@@ -1,21 +1,15 @@
 # Chapter 10 Inside the Agent Loop Runtime
 
-To diagnose failures and improve performance, trace a request through the agent loop. This chapter follows it from entry through context assembly and tool scheduling to the streamed response.
+After the Gateway accepts a message, the message still has to wait its turn, become part of a prompt, and pass through the model and tools before a reply reaches the channel. This chapter follows that path. It explains what OpenClaw does at each step, which limits apply by default, and what happens when something fails.
 
-**OpenClaw embeds the execution core of the π (pi) runtime in its own process.** It adds channel adapters, tool policies, and separate queue lanes to support enterprise workflows.
+By the end of the chapter, you should be able to use logs and audit records to tell where a run failed, and whether OpenClaw will retry, switch models, or stop.
 
-## Learning Objectives
+## Chapter Overview
 
-This chapter covers the core mechanisms behind queue management, prompt engineering, tool scheduling, and streaming output.
-
-- **[10.1 Request Flow and Troubleshooting by Layer](10.1_request_lifecycle.md)**: Trace the full lifecycle of a message and learn to troubleshoot from the outside in.
-- **[10.2 The π Runtime and Embedded Integration](10.2_pi_framework.md)**: Learn how OpenClaw implements an event-driven inference loop by embedding a runtime based on pi's design.
-- **[10.3 Entry Points, Queuing, and Concurrency Control](10.3_entry_queue.md)**: Understand how the Command Queue, written entirely in TypeScript, separates work into queue lanes.
-- **[10.4 Prompt Assembly and Structured Defenses Against Injection](10.4_prompt_assembly.md)**: Learn how OpenClaw assembles structured prompts and trims them to fit a token budget.
-- **[10.5 Executing Tools and Feeding Results Back into the Loop](10.5_tool_execution.md)**: Examine policy filtering, hook interception, and result trimming for tool calls.
-- **[10.6 Streaming Output, Retries, and Early Termination](10.6_streaming_retry.md)**: Get an overview of how the Block Chunker splits output, how bounded retries work, and how the runtime handles model failover.
-- **[10.7 Chapter Summary](summary.md)**: Review the core runtime mechanisms and see how they relate to the upcoming chapters on reliability and security.
-
-## Reading Suggestions
-
-Compare this design with familiar middleware architectures. To see why agent state needs careful management, run a minimal example locally with structured logging enabled and follow one request.
+- **[10.1 Request Flow and Troubleshooting by Layer](10.1_request_lifecycle.md)**: Follow a message from end to end, then troubleshoot by entry, control, execution, and capability layer.
+- **[10.2 The Built-in Runtime and Embedded Integration](10.2_pi_framework.md)**: See how the built-in runtime relates to the Pi project and how a run starts, executes, and ends.
+- **[10.3 Entry Points, Queuing, and Concurrency Control](10.3_entry_queue.md)**: Learn about inbound deduplication, serial execution within a session, concurrency limits, and the four queue modes.
+- **[10.4 Prompt Assembly and Structured Defenses Against Injection](10.4_prompt_assembly.md)**: See what the model actually receives, what happens when it exceeds the context window, and how external content is marked.
+- **[10.5 Executing Tools and Feeding Results Back into the Loop](10.5_tool_execution.md)**: Learn which checks a tool call passes, how repeated calls are handled, and how long a result can be.
+- **[10.6 Streaming Output, Retries, and Early Termination](10.6_streaming_retry.md)**: Learn about chunked delivery, retry defaults for channels and models, failover, and stopping a run.
+- **[10.7 Chapter Summary](summary.md)**: Review the key takeaways and check your understanding.

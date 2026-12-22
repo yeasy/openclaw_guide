@@ -1,23 +1,24 @@
 ## 9.6 Chapter Summary
 
-The control plane manages access through connection handling and authentication. Idempotency protects against duplicate effects, while pairing establishes which local devices to trust.
+**The Gateway verifies identity and decides routing and permissions. After a disconnect, a retry, or a change of device, authenticate again and reload state instead of relying on earlier assumptions.**
 
 ### 9.6.1 Key Takeaways
 
-- The Gateway's primary role is to make decisions. Three invariants determine what the system can guarantee: ownership, permissions, and auditing.
-- Long-lived WebSocket connections require lifecycle management, including heartbeats, reconnection, recovery, backpressure, and close reasons.
-- The system must handle duplicates, losses, and unknown states. `idempotencyKey` makes it safe to retry operations with side effects. A gap in `seq` tells the client to refresh its snapshot.
-- Pairing bootstraps trust. It requires a defined authorization scope and lifecycle, along with support for revocation and rotation.
+- The five planes divide responsibilities, not processes. One Gateway forms a single trust boundary.
+- The control plane selects an agent and session from the host configuration. Tool policy and approvals affect individual calls and cannot replace authentication at the entry point.
+- A client receives `connect.challenge` before sending a signed `connect`. Its actual permissions are listed in `hello-ok.auth.scopes`.
+- When an outcome is unknown, retry with the original `idempotencyKey`. When `seq` has a gap, reload state.
+- Device pairing and channel pairing approve different things. Revoking a token does not delete the pairing record.
 
 ### 9.6.2 Self-Check
 
-- Can you trace the evidence that shows how a message enters through a channel, gets assigned to a session, and is routed?
-- Can you explain how to prevent duplicate subscriptions and duplicate execution after reconnection?
-- Do you have procedures for practicing revocation and rotation, and can you complete them within the allotted time?
+- How does OpenClaw decide which agent and session handle a channel message?
+- What must a client resubscribe to after reconnecting? How can it resend a request with an unknown outcome without starting a second run?
+- If a paired phone is lost, which steps should you take, and in what order?
 
 ### 9.6.3 Coming Up Next
 
-[Chapter 10](../10_agent_loop/README.md) examines the Agent Loop runtime core and explains how it implements queuing, prompt assembly, tool execution, and streaming output.
+[Chapter 10](../10_agent_loop/README.md) covers the Agent Loop: queuing, prompt assembly, tool execution, and streaming output.
 
 ---
 
