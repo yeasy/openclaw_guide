@@ -115,6 +115,36 @@ class ShellExampleTests(unittest.TestCase):
                     self.assertNotIn("placeholder-key", log.read_text(encoding="utf-8") + result.stdout)
                     self.assertIn("placeholder-key", Path(f"{log}.stdin").read_text(encoding="utf-8"))
 
+    @unittest.skipUnless(shutil.which("node"), "node is required")
+    def test_support_transform_masks_contacts_without_blocking(self):
+        probe = """
+const { default: transform } = await import(process.argv[1]);
+const text = (message) => transform({ payload: { message } })?.message ?? null;
+const started = Date.now();
+text("a".repeat(200000));
+console.log(JSON.stringify({
+  masked: text("a.b@example.com 13812345678 +8613812345678"),
+  order: text("订单 202613812345678"),
+  empty: [text("  "), text(undefined)],
+  ms: Date.now() - started,
+}));
+"""
+        for edition in EDITIONS:
+            with self.subTest(edition=edition.name):
+                text = (edition / "13_practical_cases/13.2_customer_support_agent.md").read_text(encoding="utf-8")
+                blocks = [b for b in re.findall(r"```javascript\n(.*?)```", text, re.S) if "[EMAIL_MASKED]" in b]
+                self.assertEqual(len(blocks), 1)
+                module = self.bin / f"support-{edition.name}.mjs"
+                module.write_text(blocks[0], encoding="utf-8")
+                result = subprocess.run(
+                    ["node", "--input-type=module", "-e", probe, str(module)],
+                    capture_output=True, text=True, timeout=60, check=True,
+                )
+                out = json.loads(result.stdout)
+                self.assertIn("[EMAIL_MASKED] [PHONE_MASKED] [PHONE_MASKED]", out["masked"])
+                self.assertIn("202613812345678", out["order"])
+                self.assertEqual(out["empty"], [None, None])
+                self.assertLess(out["ms"], 5000)
 
 if __name__ == "__main__":
     unittest.main()
