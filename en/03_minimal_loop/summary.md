@@ -18,3 +18,8 @@
 ### 3.5.3 Coming Up Next
 
 [Chapter 4](../04_config_models/README.md) covers configuration and model access, then builds a model selection and failover setup that you can verify.
+
+---
+
+> [!NOTE]
+> Found an error or have a suggestion? Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).

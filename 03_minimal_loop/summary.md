@@ -18,3 +18,8 @@
 ### 3.5.3 下一章预告
 
 [第四章](../04_config_models/README.md)介绍配置体系与模型接入，并建立可验证的模型选择与故障转移方案。
+
+---
+
+> [!NOTE]
+> 发现错误或有改进建议？欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)。

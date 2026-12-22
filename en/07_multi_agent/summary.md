@@ -18,3 +18,8 @@
 ### 7.5.3 Coming Up Next
 
 [Chapter 8](../08_automation_ops/README.md) covers automation and operations, including self-checks, scheduled jobs, remote access, and security baselines.
+
+---
+
+> [!NOTE]
+> Found an error or have a suggestion? Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).
