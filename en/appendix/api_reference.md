@@ -1,6 +1,6 @@
 ## Appendix D: API and SDK Reference
 
-Use this appendix to find the right starting point quickly. It does not replace the API documentation. Fields and interfaces change between versions. If a field or command differs from what you expect, first check the CLI’s `--help` output and verify actual behavior with `status --deep` or structured logs. Then cross-check the results with the minimal troubleshooting commands in Section D.2.
+Use this appendix to find the right starting point quickly. It does not replace the API documentation. Fields and interfaces change between versions. If they differ from this book, rely on the CLI’s `--help` output, `openclaw config schema`, and the official documentation for your version.
 
 ### D.1 Control Plane Entry Points (Official Documentation)
 
@@ -14,18 +14,18 @@ Confirm that the configuration and status commands work before testing the inter
 
 ### D.2 CLI Command Quick Reference (Recommended First Step for Troubleshooting)
 
-Use this minimal set of troubleshooting commands to check the environment and reconstruct traces.
+Use the following commands to check the environment and locate problems. You can run them while the Gateway is running:
+
 ```bash
-openclaw doctor
+openclaw doctor --lint
 openclaw health --json
 openclaw status --deep
-openclaw channels capabilities
+openclaw channels status --probe
 openclaw models status
-openclaw models status --probe
-openclaw logs --follow --json
+openclaw logs --limit 200 --json
 ```
 
-These commands form a minimal, repeatable set of checks covering dependencies, runtime status, channel probes, model authentication status, live provider probes, and trace reconstruction.
+In order, they check configuration and dependencies, Gateway health, overall status, channel connectivity, model authentication status, and recent logs. To test provider credentials live, use `openclaw gateway call models.probe` while the Gateway is running (see Path 2 in [15.2](../15_troubleshooting_trees/15.2_high_concurrency_diagnosis.md)), or stop the Gateway and run `openclaw models status --probe`. Both send real requests.
 
 ### D.3 WebSocket and Event Stream Reference
 
@@ -37,18 +37,16 @@ For persistent connections and event streams, start with the following resources
 
 Follow three principles when implementing the interfaces:
 
-1. Support connection recovery with heartbeats, reconnection, and recovery points.
-2. Make it possible to reconcile events using event IDs, `seq`, `stateVersion`, idempotency keys, and error categories. Retain `traceId` only when the logs or payload explicitly provide it.
+1. Support connection recovery with heartbeats and reconnection. Events are not replayed. If there is a gap in `seq`, refresh `health` and `system-presence` before continuing.
+2. Make it possible to reconcile events using `seq`, `stateVersion`, idempotency keys, and error categories. Retain `traceId` when the logs or payload provide it.
 3. Restrict execution privileges through tool policies and sandbox constraints.
 
 ### D.4 SDK and Integration Recommendations
 
-To embed OpenClaw capabilities in an application, verify the workflow with the CLI before integrating through the SDK or HTTP.
+External applications connect through the Gateway protocol. For client packages and RPC methods, see the official guide to [Gateway integrations for external apps](https://docs.openclaw.ai/gateway/external-apps). Verify the workflow with the CLI before writing integration code:
 
 1. Run the full workflow with the CLI and record the commands for repeatable acceptance testing.
-2. Wrap the calls in the application layer. Retain the request ID / idempotency key, event ID / seq / stateVersion, and error category. If the logs or payload expose `traceId`, save it as an additional field to help reconstruct traces.
+2. Wrap the calls in the application layer. Retain the request ID and the reconciliation fields listed in Section D.3.
 3. Finally, incorporate fallback, retry, timeout, and audit procedures into a single operations runbook.
 
-Verify configuration and sandbox behavior directly, even if you remember what the documentation says. Use `openclaw config schema` / `openclaw config validate` to check the schema and `openclaw sandbox explain --json` to confirm the effective sandbox and tool restrictions for the current agent / session.
-
-This helps prevent misdiagnosing configuration problems as defects in the SDK or application code.
+Verify configuration and sandbox behavior directly, even if you remember what the documentation says. Use `openclaw config schema` / `openclaw config validate` to check the schema and `openclaw sandbox explain --json` to confirm the effective sandbox and tool restrictions for the current agent or session. This helps you avoid mistaking configuration problems for defects in the application code.

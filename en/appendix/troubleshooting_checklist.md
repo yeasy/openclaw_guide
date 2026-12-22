@@ -7,23 +7,23 @@ Use this checklist to identify the affected layer with as few commands as possib
 Checklist:
 
 1. Do the runtime and dependencies meet the requirements (Node, Docker, and so on)?
-2. Are the configuration file path and syntax correct? Pay particular attention to JSON5 comments and trailing commas.
+2. Are the configuration file path and syntax correct? JSON5 allows comments and trailing commas. Missing commas, quotation marks, or values are common mistakes.
    - **Typical error**: `SyntaxError: JSON5: invalid character '}' at 12:4`
 3. Is the port already in use?
-   - **Typical error**: `EADDRINUSE: address already in use :::18789`
+   - **Typical error**: `another gateway instance is already listening` or `EADDRINUSE`
 4. Have the keys and tokens been supplied, and are they valid?
 
 Common commands:
 
 ```bash
-# Health checks and diagnostics (check your installed CLI for details)
-openclaw doctor
+# Read-only health check
+openclaw doctor --lint
 
 # View recent logs
 openclaw logs --limit 200
 
-# Check which ports are in use
-lsof -nP -iTCP -sTCP:LISTEN | head
+# Check whether the port is in use (default: 18789)
+lsof -nP -iTCP:18789 -sTCP:LISTEN
 ```
 
 Related reading:
@@ -63,19 +63,17 @@ Checklist:
 2. Do the arguments match the expected format? Are any fields missing or types incorrect?
    - **Typical error**: `Validation failed for tool "create_ticket"`
 3. Does the execution environment have the required permissions and network access? Has the sandbox policy become more restrictive?
-4. Did the system return the tool result to the context as structured data? Did context pruning discard any critical information?
-   - **Typical symptom**: The tool result contains a truncation notice such as `[... 12000 chars truncated; ...]`
+4. Did the system return the tool result to the context as structured data? Did truncation or context pruning discard any critical information?
+   - **Typical symptom**: The tool result contains a truncation notice such as `[... 12000 chars truncated; narrow args]`
 
 Common commands:
 
 ```bash
-
-# Reconstruct the tool execution trace by traceId
-
-openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select(.traceId=="t-...") | {ts:(.time // .ts), traceId, message, agent_id, session_id, channel}'
+# Extract the logs for one request by traceId
+openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select(.traceId=="t-...") | {time, traceId, message, agent_id, session_id, channel}'
 ```
 
-> **Note**: `openclaw logs --json` emits wrapper events with `type=="log"`. The original structured JSON is usually in `.raw`. When you read the JSONL file specified by `logging.file` directly, each line is usually a log object. Do not filter on `.type=="log"` or parse `.raw` again.
+> **Note**: `openclaw logs --json` emits wrapper events with `type=="log"`. The original structured JSON is in `.raw`. When you read a log file directly, each line is a log object, so omit the `.type=="log"` filter and the `.raw` parsing. Log files are not redacted. Do not share them as they are.
 
 Related reading:
 
@@ -96,13 +94,9 @@ Checklist:
 Common commands:
 
 ```bash
-
-# Count errors by category to see their relative frequency
-
-openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate"; "i")) | .message' | sort | uniq -c | sort -nr | head
+# Count how often each model-related log message appears
+openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate.?limit"; "i")) | .message' | sort | uniq -c | sort -nr | head
 ```
-
-> **Note**: When reading the JSONL file specified by `logging.file` directly, replace the first part of the jq expression with `select((.message // "") | test(...))`. Omit the CLI’s JSON wrapper fields.
 
 Related reading:
 
@@ -127,19 +121,18 @@ Common commands:
 
 ```bash
 openclaw status --deep
-openclaw logs --limit 500 --json
 openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select((.session_id // "")!="") | {time, traceId, session_id, message}' | tail
 ```
 
 > **Note**: Use `--follow` for continuous monitoring at the end of the investigation. Use `--limit` to capture snapshots for this checklist so that subsequent commands can run without waiting.
 
-When filing an issue or escalating a problem to the maintainers, export a diagnostic bundle with controlled contents instead of pasting full logs in multiple places.
+When filing an issue or escalating a problem to the maintainers, export a diagnostic bundle instead of pasting full logs in multiple places.
 
 ```bash
 openclaw gateway diagnostics export --json
-# Or use the following in the chat window:
-/diagnostics [additional notes]
 ```
+
+Owners can also send `/diagnostics [additional notes]` in a chat. Each request requires an exec approval. The bundle is redacted but still contains local log summaries and runtime state, so review it before sharing. If the session uses the Codex harness, approval also uploads feedback to OpenAI. See [Diagnostics export](https://docs.openclaw.ai/gateway/diagnostics).
 
 ### C.6 Retesting and Process Review
 

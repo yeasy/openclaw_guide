@@ -32,10 +32,10 @@
 
 - [ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
 - [Toolformer: Language Models Can Teach Themselves to Use Tools (arXiv:2302.04761)](https://arxiv.org/abs/2302.04761)
-- [A survey on LLM-based autonomous agents (Front. Comput. Sci., 2024)](https://doi.org/10.1007/s11704-024-40231-1)
-- [LLM Multi-agents Survey (IJCAI 2024)](https://www.ijcai.org/proceedings/2024/890)
+- [A survey on large language model based autonomous agents (Front. Comput. Sci., 2024)](https://doi.org/10.1007/s11704-024-40231-1)
+- [Large Language Model Based Multi-agents: A Survey of Progress and Challenges (IJCAI 2024)](https://www.ijcai.org/proceedings/2024/890)
 - [Survey on Evaluation of LLM-based Agents (arXiv:2503.16416)](https://arxiv.org/abs/2503.16416)
-- [Feedback Mechanism Survey (IJCAI 2025)](https://www.ijcai.org/proceedings/2025/1175)
+- [A Survey on the Feedback Mechanism of LLM-based AI Agents (IJCAI 2025)](https://www.ijcai.org/proceedings/2025/1175)
 
 ### G.3 相关图书与入门项目
 
@@ -51,7 +51,7 @@
 **其他知名 Agent 开源框架与平台**：
 - [LangChain](https://github.com/langchain-ai/langchain)：用于构建上下文感知推理应用的开发框架。
 - [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)：早期知名的实验性自主智能体框架。
-- [MetaGPT](https://github.com/geekan/MetaGPT)：引入标准化操作程序（SOP）的多智能体协作框架。
+- [MetaGPT](https://github.com/FoundationAgents/MetaGPT)：引入标准化操作程序（SOP）的多智能体协作框架。
 - [Dify](https://github.com/langgenius/dify)：功能强大的开源 LLM 应用开发与编排平台。
 - [DSPy](https://github.com/stanfordnlp/dspy)：斯坦福大学开源的基于编程而非提示词的模型调用框架。
 
@@ -66,7 +66,7 @@
 - Status 命令：https://docs.openclaw.ai/cli/status
 - Doctor 命令：https://docs.openclaw.ai/cli/doctor
 - 群组说明：https://docs.openclaw.ai/channels/groups
-- 群组消息：https://docs.openclaw.ai/channels/group-messages
+- WhatsApp 群组消息：https://docs.openclaw.ai/channels/group-messages
 - pairing 命令：https://docs.openclaw.ai/cli/pairing
 - Gateway 配置：https://docs.openclaw.ai/gateway/configuration
 
@@ -78,11 +78,12 @@
 ### G.6 [第六章](../06_context_memory/README.md)参考资料
 
 - 会话机制：https://docs.openclaw.ai/concepts/session
-- 配置参考：https://docs.openclaw.ai/gateway/config-agents
-- 工具结果裁剪：https://docs.openclaw.ai/gateway/config-agents
+- 智能体配置参考：https://docs.openclaw.ai/gateway/config-agents
+- 工具结果裁剪配置：https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming
 - Session 裁剪概念：https://docs.openclaw.ai/concepts/session-pruning
 - 记忆机制：https://docs.openclaw.ai/concepts/memory
-- 压缩与记忆刷新：https://docs.openclaw.ai/reference/memory-config
+- 压缩与记忆刷新：https://docs.openclaw.ai/concepts/compaction
+- 记忆配置参考：https://docs.openclaw.ai/reference/memory-config
 
 ### G.7 [第九章](../09_gateway_protocol/README.md)参考资料
 

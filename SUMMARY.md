@@ -69,7 +69,7 @@
   * [9.6 本章小结](09_gateway_protocol/summary.md)
 * [第十章 Agent Loop 运行内核剖析](10_agent_loop/README.md)
   * [10.1 请求流转与分层排障](10_agent_loop/10.1_request_lifecycle.md)
-  * [10.2 π 运行底座与嵌入式集成](10_agent_loop/10.2_pi_framework.md)
+  * [10.2 内置运行时与嵌入式集成](10_agent_loop/10.2_pi_framework.md)
   * [10.3 入口、排队与并发控制](10_agent_loop/10.3_entry_queue.md)
   * [10.4 提示词装配与结构化注入防护](10_agent_loop/10.4_prompt_assembly.md)
   * [10.5 工具执行与结果回注](10_agent_loop/10.5_tool_execution.md)

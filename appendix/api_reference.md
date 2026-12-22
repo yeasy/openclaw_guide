@@ -1,6 +1,6 @@
 ## 附录 D：API 与 SDK 参考
 
-本附录提供“快速定位入口”的参考，不替代 API 文档。字段与接口会随版本变化：若发现字段或命令不同，优先用 CLI 的 `--help` 与 `status --deep`/结构化日志自证，再回到 D.2 的最小排障集核对结果。
+本附录提供“快速定位入口”的参考，不替代 API 文档。字段与接口会随版本变化；若与本书不同，以 CLI 的 `--help`、`openclaw config schema` 与对应版本的官方文档为准。
 
 ### D.1 控制面入口（官方文档）
 
@@ -14,18 +14,18 @@
 
 ### D.2 CLI 命令速查（建议作为一线排障入口）
 
-下面一组最小排障命令组合可直接用于环境体检与链路回放。
+下面一组命令用于环境体检与链路定位，可在 Gateway 运行时执行：
+
 ```bash
-openclaw doctor
+openclaw doctor --lint
 openclaw health --json
 openclaw status --deep
-openclaw channels capabilities
+openclaw channels status --probe
 openclaw models status
-openclaw models status --probe
-openclaw logs --follow --json
+openclaw logs --limit 200 --json
 ```
 
-这些命令覆盖了依赖自检、运行状态、渠道探针、模型认证状态、live provider 探针和链路回放，是最小可复验集。
+它们依次检查配置与依赖、Gateway 健康、整体状态、渠道连通性、模型认证状态与近期日志。需要实测供应商凭据时，在 Gateway 运行期间使用 `openclaw gateway call models.probe`（见 [15.2](../15_troubleshooting_trees/15.2_high_concurrency_diagnosis.md) 的路径 2），或先停止 Gateway 再运行 `openclaw models status --probe`；两者都会发出真实请求。
 
 ### D.3 WebSocket 与事件流参考
 
@@ -37,18 +37,16 @@ openclaw logs --follow --json
 
 接口实现建议遵循三条原则：
 
-1. 连接层可恢复（心跳、重连、恢复点）。
-2. 事件层可对账（event id、`seq`、`stateVersion`、幂等键、错误分类；`traceId` 只在日志或 payload 明确提供时保留）。
+1. 连接层可恢复（心跳、重连）。事件不会重放，`seq` 出现断档时须先重新拉取 `health` 与 `system-presence`。
+2. 事件层可对账（`seq`、`stateVersion`、幂等键与错误分类；日志或 payload 提供 `traceId` 时一并保留）。
 3. 执行层可限权（工具策略与沙箱约束）。
 
 ### D.4 SDK 与集成建议
 
-如需在应用中嵌入 OpenClaw 能力，建议采用“先 CLI 验证、再 SDK/HTTP 集成”的顺序：
+外部应用通过 Gateway 协议接入，客户端包与 RPC 方法见官方[外部应用集成](https://docs.openclaw.ai/gateway/external-apps)。建议先用 CLI 验证，再编写集成代码：
 
 1. 先用 CLI 跑通完整链路并固化验收命令。
-2. 再在应用层封装调用，并保留 request id / idempotency key、event id / seq / stateVersion 与错误分类；若日志或 payload 暴露 `traceId`，再把它作为链路回放辅助字段保存。
+2. 再在应用层封装调用，并按 D.3 保留请求 id 与对账字段。
 3. 最后把回退、重试、超时和审计接入统一运行手册。
 
-配置与沙箱相关声明不要只靠文档记忆：用 `openclaw config schema` / `openclaw config validate` 证明 schema，用 `openclaw sandbox explain --json` 证明当前 agent / session 的有效沙箱与工具边界。
-
-这样可以避免把“配置问题”误判为“SDK 或业务代码问题”。
+配置与沙箱相关声明不要只靠文档记忆：用 `openclaw config schema` / `openclaw config validate` 证明 schema，用 `openclaw sandbox explain --json` 证明当前智能体或会话的有效沙箱与工具边界，以免把配置问题误判为业务代码问题。

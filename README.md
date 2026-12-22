@@ -10,21 +10,21 @@
 
 ## 关于本书
 
-**[OpenClaw](https://github.com/openclaw/openclaw) 是一款开源本地优先的个人 AI 助手系统**，由 Peter Steinberger 创建。本书结合最佳实践，提供从入门到应用的全流程指南，并深入剖析其运行机制和实现原理。
+**[OpenClaw](https://github.com/openclaw/openclaw) 是一款开源、本地优先的个人 AI 助手系统**，由 Peter Steinberger 创建。本书介绍从安装、日常使用到生产运维的完整流程，并讲解其运行机制与实现原理。
 
 - **实战导向**：从零到一搭建最小闭环，提供可直接复用的配置模板
-- **机制剖析**：深入解析 Gateway、Agent Loop、工具系统、会话与记忆等核心机制
+- **机制剖析**：讲解 Gateway、Agent Loop、工具系统、会话与记忆等核心机制
 - **生产就绪**：聚焦可靠性、安全加固、运行监控与故障排查
 
 ## 目标读者与前置要求
 
 - **目标读者**：对 AI 智能体感兴趣的个人用户、AI 应用开发者、大模型落地工程师、系统架构师等。
-- **前置基础**：阅读本书需要了解基本的后端开发常识（如 Node.js 或 Python 基础），并对大语言模型 (LLM) 和 AI 智能体有初步概念。可参考 [《零基础学 AI》](https://baohua.ai/books/ai_beginner_guide/) 和 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) 建立基础。
+- **前置基础**：阅读本书需要了解基本的后端开发常识（如 Node.js 或 Python 基础），并对大语言模型（LLM）和 AI 智能体有初步概念。可参考 [《零基础学 AI》](https://baohua.ai/books/ai_beginner_guide/) 和 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) 建立基础。
 
 ## 从哪里开始
 
 - **安装并完成首次对话** · 按[第 2 章](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/02_setup)安装和初始化，再按[第 3 章](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/03_minimal_loop)在控制台完成首次对话。
-- **理解运行机制** · 读[第 9 章 Gateway 控制平面与协议机制](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/09_gateway_protocol)和[第 10 章 Agent Loop 运行内核剖析](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/10_agent_loop)，理解 Gateway 如何处理请求、Agent 如何调用工具。
+- **理解运行机制** · 读[第 9 章 Gateway 控制平面与协议机制](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/09_gateway_protocol)和[第 10 章 Agent Loop 运行内核剖析](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/10_agent_loop)，理解 Gateway 如何处理请求、智能体如何调用工具。
 - **部署并运维** · 从[第 8 章 自动化与运维安全实践](https://yeasy.gitbook.io/openclaw_guide/di-er-bu-fen-jin-jie-shi-yong/08_automation_ops)和[第 11 章 可靠性与安全机制实现](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/11_reliability_security)入手，再用[第 15 章的故障排查决策树](https://yeasy.gitbook.io/openclaw_guide/di-si-bu-fen-shi-zhan-yu-you-hua-shen-du-zhi-nan/15_troubleshooting_trees)逐层定位问题。
 
 <details>

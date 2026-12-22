@@ -5,6 +5,7 @@ The following preflight diagnostic script, `check_env.sh`, checks OpenClaw’s c
 ```bash
 #!/bin/bash
 echo "=== OpenClaw Environment Check ==="
+failed=0
 if command -v node >/dev/null 2>&1; then
   node_version="$(node -p 'process.versions.node')"
   node_major="${node_version%%.*}"
@@ -21,6 +22,7 @@ if command -v node >/dev/null 2>&1; then
   esac
   if [ "$node_supported" -eq 0 ]; then
     echo "Warning: This Node version is not officially supported (requires 24.16+ or 26.1+. Node 22, 23, and 25 are unsupported). Upgrade to Node 26 if possible."
+    failed=1
   elif [ "$node_major" -lt 26 ]; then
     echo "Note: This version is supported. Node 26 is recommended for new installations (official CI and the Linux installation script use Node 24)."
   fi
@@ -31,22 +33,28 @@ if command -v node >/dev/null 2>&1; then
   fi
 else
   echo "Warning: Node.js is not installed (Node 26 is recommended. Officially supported versions are 24.16+ / 26.1+)."
+  failed=1
 fi
 npm --version || echo "Note: npm is not installed. It is required if you install without the automated script."
 docker --version || echo "Note: Docker is not installed (required for containerized deployments)."
 
 echo "Testing network connectivity (official installation script)..."
-curl -fsSL -m 5 -o /dev/null -w "install script: %{http_code}\n" https://openclaw.ai/install.sh
+curl -fsSL -m 5 -o /dev/null -w "install script: %{http_code}\n" https://openclaw.ai/install.sh || failed=1
 
 echo "Testing runtime connectivity (model provider API, using OpenAI as an example. Substitute your provider as needed)..."
 if [ -n "${OPENAI_API_KEY:-}" ]; then
-  curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models \
-    -H "Authorization: Bearer $OPENAI_API_KEY"
+  # Pass the header through stdin to keep the key out of the process list
+  printf 'Authorization: Bearer %s\n' "$OPENAI_API_KEY" |
+    curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" -H @- https://api.openai.com/v1/models
 else
   curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models
 fi
 echo "Note: 200 means authentication succeeded. 401 means authentication failed. 403 means access was denied."
 echo "If the OpenClaw-managed proxy is enabled, running curl from the shell does not verify the runtime proxy route. Check proxy.enabled / proxy.proxyUrl or OPENCLAW_PROXY_URL and run openclaw proxy validate."
+if [ "$failed" -ne 0 ]; then
+  echo "Environment check failed. Fix the Node or network problem above first." >&2
+  exit 1
+fi
 echo "Environment check complete"
 ```
 

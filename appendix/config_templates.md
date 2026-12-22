@@ -1,6 +1,6 @@
 ## 附录 B：配置模板与样例
 
-本附录提供与官方配置结构对齐的 JSON5 示例，用于快速搭建最小可用系统，并给出可逐步演进到生产的配置组织方式。字段细节可能随版本演进，建议在变更后用 `doctor`、`status` 做一次验证。
+本附录提供与官方配置结构对齐的 JSON5 示例，用于快速搭建最小可用系统，并给出可逐步演进到生产的配置组织方式。字段可能随版本变化，变更后应运行 `openclaw config validate`。
 
 ### B.1 配置文件位置与格式
 
@@ -13,7 +13,7 @@ OpenClaw Gateway 的主配置文件默认路径为 `~/.openclaw/openclaw.json`�
 
 ### B.2 最小可用配置（本地模式 + Web 验证）
 
-该示例用于本地起步：打开本地模式，启用诊断落盘，并保留默认智能体工作区。启动后用 `health/status` 验证，再用 Dashboard 进入 Control UI Chat 做最小交互。
+该示例用于本地起步：启用本地模式，日志与智能体工作区沿用默认位置。启动后用 `health/status` 验证，再用 Dashboard 进入 Control UI Chat 做最小交互。
 
 > [!WARNING]
 > OpenClaw 对配置会有严格的 Schema 校验。配置未知键会导致 Gateway 拒绝启动。
@@ -25,19 +25,12 @@ OpenClaw Gateway 的主配置文件默认路径为 `~/.openclaw/openclaw.json`�
   },
 
   logging: {
-    file: "/tmp/openclaw/openclaw.log",
     level: "info",
     consoleLevel: "info",
     consoleStyle: "pretty",
-    // 注意：脱敏现已固定开启（redactSensitive 已在 v2026.8.1 退役，写了会被 config validate 拒绝），
-    // 可配置的只剩下面的 redactPatterns（会替换默认字符串规则列表）；它尽力作用于控制台、日志输出、诊断导出与 OTLP，工具参数、结果与会话 transcript 不脱敏
-  },
-
-  diagnostics: {
-    enabled: true,
-    cacheTrace: {
-      enabled: true,
-    },
+    // 日志默认写入 ~/.openclaw/logs/，文件保存未脱敏的原始记录，应限制访问
+    // 控制台、日志查询、诊断导出与 OTLP 的脱敏固定开启（redactSensitive 已在 v2026.8.1 移除）
+    // redactPatterns 可替换默认的字符串规则；工具参数、工具结果与会话 transcript 不脱敏
   },
 
   agents: {
@@ -47,6 +40,8 @@ OpenClaw Gateway 的主配置文件默认路径为 `~/.openclaw/openclaw.json`�
   },
 }
 ```
+
+> 排查缓存问题时才临时启用 `diagnostics.cacheTrace`：它默认把消息、提示词与系统提示词写入 `~/.openclaw/logs/cache-trace.jsonl`。
 
 操作验证命令：
 
@@ -95,7 +90,7 @@ openclaw dashboard
 
 ### B.4 Telegram 最小模板（单账号）
 
-Telegram 以机器人 token 为核心，适合快速验证。该示例展示最小结构与建议的访问控制。
+Telegram 只需一个机器人令牌，适合快速验证。该示例展示最小结构与建议的访问控制。
 
 ```json5
 {
@@ -117,7 +112,7 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
 
 ### B.5 工具治理模板
 
-工具治理的官方配置以 `tools.profile` 作为基础模板，并包含 `tools.allow` 与 `tools.deny`。默认策略是允许该 profile 下的全部工具；显式 deny 会覆盖 allow；具体渠道还可按群组、房间或 peer 维度做分层治理。参考：[Tools](https://docs.openclaw.ai/tools) 与 [Group tool restrictions](https://docs.openclaw.ai/channels/groups#group/channel-tool-restrictions-optional)。
+`tools.profile` 给出基础允许集合，`tools.allow` 与 `tools.deny` 在此之上调整，deny 优先于 allow。渠道还可按群组、房间或发送者叠加限制；匹配到的 `toolsBySender` 条目会取代同一群组的 `tools`，但不能绕过全局 deny。参考：[Tools](https://docs.openclaw.ai/tools) 与 [Group tool restrictions](https://docs.openclaw.ai/channels/groups#group/channel-tool-restrictions-optional)。
 
 ```json5
 {
@@ -136,9 +131,10 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
     telegram: {
       groups: {
         '*': {
-          tools: { deny: ['group:runtime'] },
+          tools: { deny: ['write', 'edit', 'apply_patch'] },
           toolsBySender: {
-            'id:123456789': { alsoAllow: ['write'] },
+            // 命中后整体取代上面的群组 tools，须重新列出仍要禁止的工具；此处只放开 write
+            'id:123456789': { deny: ['edit', 'apply_patch'] },
           },
         },
       },
@@ -149,7 +145,7 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
 
 ### B.6 持久化与记忆模板
 
-持久化与记忆通常分为两部分：会话状态与长期记忆。官方文档对会话与记忆的文件布局、索引方式与裁剪策略有明确描述，建议先通读再落地配置：[会话](https://docs.openclaw.ai/concepts/session)、[记忆](https://docs.openclaw.ai/concepts/memory)、[上下文裁剪](https://docs.openclaw.ai/concepts/session-pruning)、[压缩](https://docs.openclaw.ai/concepts/compaction)。
+持久化与记忆通常分为两部分：会话状态与长期记忆。存储布局、索引方式与裁剪策略见官方文档：[会话](https://docs.openclaw.ai/concepts/session)、[记忆](https://docs.openclaw.ai/concepts/memory)、[上下文裁剪](https://docs.openclaw.ai/concepts/session-pruning)、[压缩](https://docs.openclaw.ai/concepts/compaction)。
 
 下面示例展示了常见的“会话与压缩”配置骨架。重点是把会话行为与压缩策略显式化，便于验收与排障。它不是可直接粘贴运行的完整配置：保留空对象或占位注释前，应先用 `openclaw config schema` 确认目标版本支持的字段，再用 `openclaw config validate` 验证。
 
@@ -177,16 +173,16 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
 }
 ```
 
-验收建议以“可观测”为前提：优先通过 `status --deep` 与日志确认会话与记忆相关配置是否被加载，避免只靠主观对话观察。
+先确认配置通过校验，再从日志核对压缩与裁剪事件，不要只凭对话观感判断。
 
 ```bash
-openclaw status --deep
+openclaw config validate
 openclaw logs --limit 500 --json
 ```
 
 ### B.7 技能文件模板
 
-技能体系用于固化流程方法。当前实际使用中常见的组织方式是把工作区技能放在 `<workspace>/skills/<skill-name>/SKILL.md`；若通过 `openclaw skills install` 安装，默认也会写入当前工作区的 `skills/` 目录。技能的格式与加载方式见官方说明：[技能机制](https://docs.openclaw.ai/tools/skills)、[技能命令](https://docs.openclaw.ai/cli/skills)。
+技能体系用于固化流程方法。工作区技能通常放在 `<workspace>/skills/<skill-name>/SKILL.md`；若通过 `openclaw skills install` 安装，默认也会写入当前工作区的 `skills/` 目录。技能的格式与加载方式见官方说明：[技能机制](https://docs.openclaw.ai/tools/skills)、[技能命令](https://docs.openclaw.ai/cli/skills)。
 
 下面给出一个可直接复用的 `SKILL.md` 模板。
 
@@ -204,9 +200,9 @@ description: 渠道不回消息、配对失败、群聊不触发时的排障流�
 
 ## 步骤
 
-1. 运行 `openclaw doctor`。
-2. 运行 `openclaw channels capabilities` 或 `openclaw channels status --probe`。
-3. 根据日志中的 `traceId` 回放定位。
+1. 运行 `openclaw doctor --lint`。
+2. 运行 `openclaw channels status --probe`。
+3. 用日志中的 `traceId` 关联同一次请求的记录。
 
 ## 输出要求
 
@@ -225,12 +221,15 @@ description: 渠道不回消息、配对失败、群聊不触发时的排障流�
 
 ### B.9 历史版本字段迁移映射表
 
-OpenClaw 采用严格的 Schema 校验机制，旧版本配置文件带入新版本系统后，通常会导致 Gateway 拒绝启动。此时可通过 `openclaw doctor --repair` 尝试自动修复，或参考下表中的常见漂移映射手动修改：
+旧版配置中的已退役字段会使 Gateway 拒绝启动。先运行 `openclaw doctor --fix`，再处理它报告的剩余项。常见字段如下，结构性迁移见[附录 F](version_mapping.md)，完整清单见[官方迁移表](https://docs.openclaw.ai/gateway/doctor/config-migrations)：
 
-| 老配置形态 / 遗留字段 | 对应的新配置形态 / 最佳实践 | 备注 |
+| 旧字段 | 当前写法 | 备注 |
 | --- | --- | --- |
-| `diagnostics.logPath` | `logging.file` | 日志全系迁移至统一 `logging` 命名空间管理。 |
-| `diagnostics.redact` / `maskedEnv` | `logging.redactPatterns` | 旧版中被混在诊断对象中，已剥离到专注脱敏的日志对象层级；其中 `logging.redactSensitive` 在 v2026.8.1 也一并退役，脱敏改为固定开启，只剩 `redactPatterns` 可配。 |
-| 配置中直写加密口令 / API Key | 结合 `${VAR}` 的内联环境变量替换或是 `SecretRef` 对象 | 出于审计与泄漏防护的考量，生产环境已不再建议将值硬编码在 JSON 当中。 |
-| `ENV:` 开头的魔术字符串 | `${VAR_NAME}` 字符串插值形式 | 原先 `ENV:` 为老版本遗留或口头契约，当前标准执行器将依据 `${}` 来挂接运行时环境。 |
-| `routing.allowFrom` / `routing.groupChat.*` | `channels.whatsapp.allowFrom`、`channels.<channel>.groups."*".requireMention`、`messages.groupChat.*` | 迁移不是把整个 `routing.rules` 平移到 `messages.groupChat`：群聊门控属于渠道策略，只有 `historyLimit`、`mentionPatterns` 等通用群聊上下文项进入 `messages.groupChat`。 |
+| `logging.redactSensitive` | 删除该键；自定义规则写入 `logging.redactPatterns` | 由 doctor 删除，v2026.8.1 起外发脱敏固定开启。 |
+| 顶层 `audit` | `logging.audit` | 由 doctor 迁移。 |
+| `agents.defaults.memorySearch` | `memory.search` | 由 doctor 迁移；按智能体覆盖的写法改为 `agents.entries.*.memory.search`。 |
+| `messages.tts` | 顶层 `tts` | 由 doctor 迁移。 |
+| `session.idleMinutes` | `session.reset.idleMinutes` | 由 doctor 迁移。 |
+| `gateway.nodes.allowCommands` / `denyCommands` | `gateway.nodes.commands.allow` / `deny` | 由 doctor 迁移。 |
+| `routing.allowFrom` / `routing.groupChat.*` | `channels.whatsapp.allowFrom`、`channels.<channel>.groups."*".requireMention`、`messages.groupChat.*` | 当前 doctor 不再转换，会保留原配置并停止。须[先升级到 `2026.9.5`](https://docs.openclaw.ai/install/updating#upgrading-very-old-versions) 并运行该版本的 doctor。群聊门控属于渠道策略，只有 `historyLimit`、`mentionPatterns` 等通用项进入 `messages.groupChat`。 |
+| 直接写入的 API Key | `${VAR}` 环境变量替换或 `SecretRef` | 明文仍可用，但不宜用于生产环境。 |

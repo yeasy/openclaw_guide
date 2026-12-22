@@ -32,10 +32,10 @@ The following foundational studies and surveys explain the core mechanisms of ag
 
 - [ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
 - [Toolformer: Language Models Can Teach Themselves to Use Tools (arXiv:2302.04761)](https://arxiv.org/abs/2302.04761)
-- [A survey on LLM-based autonomous agents (Front. Comput. Sci., 2024)](https://doi.org/10.1007/s11704-024-40231-1)
-- [LLM Multi-agents Survey (IJCAI 2024)](https://www.ijcai.org/proceedings/2024/890)
+- [A survey on large language model based autonomous agents (Front. Comput. Sci., 2024)](https://doi.org/10.1007/s11704-024-40231-1)
+- [Large Language Model Based Multi-agents: A Survey of Progress and Challenges (IJCAI 2024)](https://www.ijcai.org/proceedings/2024/890)
 - [Survey on Evaluation of LLM-based Agents (arXiv:2503.16416)](https://arxiv.org/abs/2503.16416)
-- [Feedback Mechanism Survey (IJCAI 2025)](https://www.ijcai.org/proceedings/2025/1175)
+- [A Survey on the Feedback Mechanism of LLM-based AI Agents (IJCAI 2025)](https://www.ijcai.org/proceedings/2025/1175)
 
 ### G.3 Related Books and Introductory Projects
 
@@ -51,7 +51,7 @@ Other open source guides and reference projects cover AI fundamentals, prompt en
 **Other well-known open source agent frameworks and platforms**:
 - [LangChain](https://github.com/langchain-ai/langchain): A development framework for building context-aware reasoning applications.
 - [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT): A prominent early experimental framework for autonomous agents.
-- [MetaGPT](https://github.com/geekan/MetaGPT): A multi-agent collaboration framework that incorporates standard operating procedures (SOPs).
+- [MetaGPT](https://github.com/FoundationAgents/MetaGPT): A multi-agent collaboration framework that incorporates standard operating procedures (SOPs).
 - [Dify](https://github.com/langgenius/dify): A feature-rich open source platform for developing and orchestrating LLM applications.
 - [DSPy](https://github.com/stanfordnlp/dspy): An open source framework from Stanford University for calling models through programming rather than prompting.
 
@@ -66,7 +66,7 @@ Other open source guides and reference projects cover AI fundamentals, prompt en
 - Status command: https://docs.openclaw.ai/cli/status
 - Doctor command: https://docs.openclaw.ai/cli/doctor
 - Groups overview: https://docs.openclaw.ai/channels/groups
-- Group messages: https://docs.openclaw.ai/channels/group-messages
+- WhatsApp group messages: https://docs.openclaw.ai/channels/group-messages
 - pairing command: https://docs.openclaw.ai/cli/pairing
 - Gateway configuration: https://docs.openclaw.ai/gateway/configuration
 
@@ -78,11 +78,12 @@ Other open source guides and reference projects cover AI fundamentals, prompt en
 ### G.6 References for [Chapter 6](../06_context_memory/README.md)
 
 - How sessions work: https://docs.openclaw.ai/concepts/session
-- Configuration reference: https://docs.openclaw.ai/gateway/config-agents
-- Tool result pruning: https://docs.openclaw.ai/gateway/config-agents
+- Agent configuration reference: https://docs.openclaw.ai/gateway/config-agents
+- Tool result pruning settings: https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming
 - Session pruning concepts: https://docs.openclaw.ai/concepts/session-pruning
 - How memory works: https://docs.openclaw.ai/concepts/memory
-- Compaction and memory flushing: https://docs.openclaw.ai/reference/memory-config
+- Compaction and memory flushing: https://docs.openclaw.ai/concepts/compaction
+- Memory configuration reference: https://docs.openclaw.ai/reference/memory-config
 
 ### G.7 References for [Chapter 9](../09_gateway_protocol/README.md)
 

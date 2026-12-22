@@ -5,6 +5,7 @@
 ```bash
 #!/bin/bash
 echo "=== OpenClaw 环境自检 ==="
+failed=0
 if command -v node >/dev/null 2>&1; then
   node_version="$(node -p 'process.versions.node')"
   node_major="${node_version%%.*}"
@@ -21,6 +22,7 @@ if command -v node >/dev/null 2>&1; then
   esac
   if [ "$node_supported" -eq 0 ]; then
     echo "警告: 当前 Node 不在官方支持线内（需 24.16+ 或 26.1+，Node 22、23、25 不受支持）；建议升级到 Node 26。"
+    failed=1
   elif [ "$node_major" -lt 26 ]; then
     echo "提示: 当前版本受支持；新安装推荐 Node 26（官方 CI 与 Linux 安装脚本使用 Node 24）。"
   fi
@@ -31,22 +33,28 @@ if command -v node >/dev/null 2>&1; then
   fi
 else
   echo "警告: 未安装 Node.js（推荐 Node 26；官方支持线为 24.16+ / 26.1+）"
+  failed=1
 fi
 npm --version || echo "提示: 未安装 npm。如果不使用自动化脚本安装，这是必需项"
 docker --version || echo "提示: 未安装 Docker (如使用容器化部署则是必需项)"
 
 echo "测试网络连通（官方安装脚本）..."
-curl -fsSL -m 5 -o /dev/null -w "install script: %{http_code}\n" https://openclaw.ai/install.sh
+curl -fsSL -m 5 -o /dev/null -w "install script: %{http_code}\n" https://openclaw.ai/install.sh || failed=1
 
 echo "测试运行期网络（模型供应商 API，以 OpenAI 为例，可替换为你的供应商）..."
 if [ -n "${OPENAI_API_KEY:-}" ]; then
-  curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models \
-    -H "Authorization: Bearer $OPENAI_API_KEY"
+  # 从标准输入传入请求头，避免密钥出现在进程列表中
+  printf 'Authorization: Bearer %s\n' "$OPENAI_API_KEY" |
+    curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" -H @- https://api.openai.com/v1/models
 else
   curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models
 fi
 echo "提示: 200 表示鉴权通过。401 表示认证失败，403 表示访问被拒。"
 echo "如果启用了 OpenClaw 托管代理，shell curl 不会验证运行时代理路径；请检查 proxy.enabled / proxy.proxyUrl 或 OPENCLAW_PROXY_URL，并运行 openclaw proxy validate。"
+if [ "$failed" -ne 0 ]; then
+  echo "自检未通过，请先处理上面的 Node 或网络问题" >&2
+  exit 1
+fi
 echo "自检完成"
 ```
 

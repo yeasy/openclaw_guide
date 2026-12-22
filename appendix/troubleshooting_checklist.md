@@ -7,23 +7,23 @@
 检查项：
 
 1. 运行时与依赖是否满足要求（Node、Docker 等）。
-2. 配置文件路径与语法是否正确（尤其是 JSON5 注释与尾逗号）。
+2. 配置文件路径与语法是否正确。JSON5 允许注释与尾逗号，常见错误是漏写逗号、引号或值。
    - **典型报错**: `SyntaxError: JSON5: invalid character '}' at 12:4`
 3. 端口是否被占用。
-   - **典型报错**: `EADDRINUSE: address already in use :::18789`
+   - **典型报错**: `another gateway instance is already listening` 或 `EADDRINUSE`
 4. 密钥与令牌是否注入且有效。
 
 常用命令示例：
 
 ```bash
-# 体检与诊断（以实际 CLI 为准）
-openclaw doctor
+# 只读体检
+openclaw doctor --lint
 
 # 查看最近日志
 openclaw logs --limit 200
 
-# 端口占用
-lsof -nP -iTCP -sTCP:LISTEN | head
+# 端口占用（默认端口 18789）
+lsof -nP -iTCP:18789 -sTCP:LISTEN
 ```
 
 关联阅读：
@@ -39,7 +39,7 @@ lsof -nP -iTCP -sTCP:LISTEN | head
    - **典型报错**: `401 Unauthorized`
 2. 配对关系是否正确，是否存在未审批的配对请求，或 Control UI 设备身份尚未建立。
    - **典型报错**: `pairing required`
-3. 路由是否命中目标 Agent，会话归属是否稳定。
+3. 路由是否命中目标智能体，会话归属是否稳定。
 4. 渠道状态与日志是否一致。
 
 常用命令示例：
@@ -63,19 +63,17 @@ openclaw logs --limit 200
 2. 参数格式是否符合预期，是否缺字段或类型不匹配。
    - **典型报错**: `Validation failed for tool "create_ticket"`
 3. 执行环境是否具备权限与网络访问条件（沙箱策略是否收紧）。
-4. 工具回执是否成功结构化回注，是否因上下文裁剪而丢失关键信息。
-   - **典型表现**: 工具结果中出现 `[... 12000 chars truncated; ...]` 形式的截断说明
+4. 工具回执是否成功结构化回注，是否因截断或上下文裁剪丢失关键信息。
+   - **典型表现**: 工具结果中出现 `[... 12000 chars truncated; narrow args]` 形式的截断说明
 
 常用命令示例：
 
 ```bash
-
-# 按 traceId 回放工具链路
-
-openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select(.traceId=="t-...") | {ts:(.time // .ts), traceId, message, agent_id, session_id, channel}'
+# 按 traceId 提取同一次请求的日志
+openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select(.traceId=="t-...") | {time, traceId, message, agent_id, session_id, channel}'
 ```
 
-> **注**：`openclaw logs --json` 会输出 `type=="log"` 的包装事件，原始结构化 JSON 通常在 `.raw` 中；直接读取 `logging.file` 指向的 JSONL 文件时，每行通常就是日志对象，不要再套 `.type=="log"` 或解析 `.raw`。
+> **注**：`openclaw logs --json` 会输出 `type=="log"` 的包装事件，原始结构化 JSON 在 `.raw` 中。直接读取日志文件时，每行就是日志对象，须去掉 `.type=="log"` 过滤与 `.raw` 解析；日志文件未经脱敏，不要直接外发。
 
 关联阅读：
 
@@ -96,13 +94,9 @@ openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjso
 常用命令示例：
 
 ```bash
-
-# 统计错误分类占比
-
-openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate"; "i")) | .message' | sort | uniq -c | sort -nr | head
+# 统计模型相关日志消息的出现次数
+openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjson? // {}) | select((.message // "") | test("model|provider|fallback|rate.?limit"; "i")) | .message' | sort | uniq -c | sort -nr | head
 ```
-
-> **注**：直接读取 `logging.file` 指向的 JSONL 文件时，把 jq 前半段改成 `select((.message // "") | test(...))`，不要使用 CLI JSON 包装字段。
 
 关联阅读：
 
@@ -127,19 +121,18 @@ openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjso
 
 ```bash
 openclaw status --deep
-openclaw logs --limit 500 --json
 openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjson? // {}) | select((.session_id // "")!="") | {time, traceId, session_id, message}' | tail
 ```
 
 > **注**：`--follow` 适合最后持续观察；排查清单中的快照证据优先用 `--limit`，避免阻塞后续命令。
 
-若要提交 Issue 或升级给维护者，优先导出受控诊断包，而不是散贴完整日志：
+若要提交 Issue 或升级给维护者，优先导出诊断包，不要散贴完整日志：
 
 ```bash
 openclaw gateway diagnostics export --json
-# 或在聊天窗口中使用：
-/diagnostics [补充说明]
 ```
+
+所有者也可以在聊天中发送 `/diagnostics [补充说明]`，每次都须批准执行。诊断包已脱敏，但仍含本机日志摘要与运行状态，外发前应先审阅；会话使用 Codex harness 时，批准还会同时向 OpenAI 上传反馈。参见[诊断导出](https://docs.openclaw.ai/gateway/diagnostics)。
 
 ### C.6 复验与完整流程
 

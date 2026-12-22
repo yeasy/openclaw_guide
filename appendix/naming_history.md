@@ -1,10 +1,14 @@
 ## 附录 I：OpenClaw 命名演进史
 
-当前仓库与官方文档并没有提供一份可直接核验的“命名演进史”正式时间线，因此本附录不再把社区流传版本当作已证实事实来陈述。
+官方文档的 [OpenClaw lore](https://docs.openclaw.ai/start/lore) 记录了项目的历次更名：
 
-可以稳定确认的只有两点：
+| 名称 | 时间 | 说明 |
+| --- | --- | --- |
+| Warelay | 早期 | 最初的名称，当时定位为 WhatsApp 网关。 |
+| Clawdbot | 至 2026 年 1 月 27 日 | 其中的助手名为 Clawd。因 Anthropic 提出商标方面的更名请求而停用。 |
+| Moltbot | 2026 年 1 月 27 日 | 由社区在 Discord 上讨论选出，助手同时更名为 Molty。 |
+| OpenClaw | 2026 年 1 月 30 日起 | 现用名称，GitHub 仓库、npm 包与文档域名随之迁移。 |
 
-1. 项目当前官方名称为 **OpenClaw**。
-2. 项目由 Peter Steinberger 发起并持续推动演进。
+项目由 Peter Steinberger 创建。
 
-若后续官方仓库、官网或发布说明公开整理了正式的命名变更记录，再将本附录补充为完整时间线。
+旧名称仍会出现在早期资料与旧版安装中，例如 `~/.clawdbot` 目录、`clawdbot.json` 与 `clawdbot-gateway.service`。前两者由 `openclaw doctor --fix` [迁移](https://docs.openclaw.ai/cli/doctor/state-migrations)，新旧目录并存时须手工处理；`CLAWDBOT_*`、`MOLTBOT_*` 环境变量已不再生效，应改用 `OPENCLAW_*`。

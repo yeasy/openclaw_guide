@@ -24,7 +24,7 @@ How to install OpenClaw, start a conversation, and maintain a running system.
 ## Where to Start
 
 - **Install OpenClaw and have your first conversation** · Follow [Chapter 2](02_setup/README.md) to install and initialize OpenClaw, then follow [Chapter 3](03_minimal_loop/README.md) to have your first conversation in the console.
-- **Understand how OpenClaw works** · Read [Chapter 9, The Gateway Control Plane and Protocol](09_gateway_protocol/README.md), and [Chapter 10, Inside the Agent Loop](10_agent_loop/README.md), to learn how the Gateway handles requests and how agents call tools.
+- **Understand how OpenClaw works** · Read [Chapter 9, The Gateway Control Plane and Protocols](09_gateway_protocol/README.md), and [Chapter 10, Inside the Agent Loop Runtime](10_agent_loop/README.md), to learn how the Gateway handles requests and how agents call tools.
 - **Deploy and operate OpenClaw** · Start with [Chapter 8, Automation and Secure Operations](08_automation_ops/README.md), and [Chapter 11, Implementing Reliability and Security Mechanisms](11_reliability_security/README.md). Then use the [troubleshooting decision trees in Chapter 15](15_troubleshooting_trees/README.md) to isolate problems layer by layer.
 
 <details>

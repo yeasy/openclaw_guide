@@ -12,5 +12,5 @@ The appendices provide practical references for day-to-day development and opera
 - **[Version Mapping and Upgrade Guide](version_mapping.md)** covers version compatibility and upgrade paths.
 - **[Further Reading and References](reading_list.md)** recommends resources for deeper study.
 - **[Environment Check Tool](env_check.md)** quickly checks local runtime dependencies and basic network connectivity.
-- **[OpenClaw Naming History](naming_history.md)** currently covers only verifiable facts about the project's names. A complete timeline will follow once the project publishes one.
+- **[OpenClaw Naming History](naming_history.md)** explains when and why the project changed its name and where the old names still appear.
 - **[Verification Checklist for Frequently Changing Facts](volatile_facts.md)** lists where to verify details that change frequently, including models, Node versions, CLI behavior, pricing, and release workflows.

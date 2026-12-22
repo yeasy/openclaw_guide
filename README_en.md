@@ -1,6 +1,6 @@
 # OpenClaw: Beginner to Expert
 
-A short guide to installing, using, and maintaining OpenClaw. The full book is available in English and Chinese.
+How to install OpenClaw, start a conversation, and maintain a running system. The full book is available in English and Chinese.
 
 **[Read online](https://baohua.ai/books/openclaw_guide/en/)** · [GitBook (Chinese)](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/01_overview)
 
@@ -10,15 +10,15 @@ A short guide to installing, using, and maintaining OpenClaw. The full book is a
 
 ## Highlights
 
-**[OpenClaw](https://github.com/openclaw/openclaw) is an open-source, local-first personal AI assistant**, created by Peter Steinberger. This book provides a comprehensive guide from getting started to production deployment, with deep dives into the underlying mechanisms and implementation principles.
+**[OpenClaw](https://github.com/openclaw/openclaw) is an open-source, local-first personal AI assistant**, created by Peter Steinberger. This book covers installation, everyday use, and production operations, and explains how OpenClaw works internally.
 
 - **Hands-on**: Build a minimal working loop from scratch, with ready-to-use configuration templates
-- **Deep Dives**: Detailed analysis of Gateway, Agent Loop, tool system, sessions and memory
-- **Production-Ready**: Focus on reliability, security hardening, monitoring and troubleshooting
+- **Internals**: How the Gateway, Agent Loop, tools, sessions, and memory work
+- **Operations**: Reliability, security hardening, monitoring, and troubleshooting
 
 ## Target Audience & Prerequisites
 
-- **Target Audience**: Individual users interested in AI agents, AI application developers, LLM engineers, system architects, etc.
+- **Target Audience**: Individual users interested in AI agents, AI application developers, LLM engineers, and system architects.
 - **Prerequisites**: Basic backend development familiarity is expected, such as Node.js or Python fundamentals. If you are new to LLMs and AI agents, see [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) and [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/).
 
 ## Book Structure
@@ -33,35 +33,33 @@ A short guide to installing, using, and maintaining OpenClaw. The full book is a
 
 ## Local Preview
 
-This repository uses mdPress for building. For local preview:
+Install mdPress, then start the preview from the repository root:
 
 ```bash
 brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-Other Markdown previewers can be used as auxiliary tools, but they are not the standard build chain for this repository.
-
 ## 5-Minute Quick Start
 
-New to OpenClaw? Just three steps:
+New to OpenClaw? Follow these three steps:
 
-1. **Install** (1 min): `curl -fsSL https://openclaw.ai/install.sh | bash -s -- --no-onboard` (locked-down environments should download and inspect the script first, or use the official manual/npm path)
+1. **Install** (1 min): `curl -fsSL https://openclaw.ai/install.sh | bash -s -- --no-onboard` (in locked-down environments, download and review the script first or use the [official manual installation method](https://docs.openclaw.ai/install))
 2. **Initialize** (2 min): `openclaw onboard --install-daemon` → follow the wizard to configure your model API key and install the background service
-3. **Chat** (2 min): Run `openclaw dashboard`, type "hello" in the Control UI chat, receive an AI response — you're done! 🎉
+3. **Chat** (2 min): Run `openclaw dashboard`, send a message in the console, and confirm that you receive a reply
 
-See [Chapter 2: Setup](02_setup/README.md) and [Chapter 3: First Conversation](03_minimal_loop/README.md).
+See [Chapter 2: Setup](en/02_setup/README.md) and [Chapter 3: First Conversation](en/03_minimal_loop/README.md).
 
 ## Learning Paths
 
-Different readers can choose their path:
+Choose a path that matches your role:
 
 | Role | Core Chapters | Est. Time | What You'll Achieve |
 |------|--------------|-----------|-------------------|
 | Individual User | 1→2→3→5→7 | 3-4 hours | Build a personal WhatsApp/Telegram AI assistant |
-| App Developer | 1-7→12 | 8-10 hours | Develop custom tools, skills and multi-agent systems |
-| Ops Engineer | 2→3→8→11→14→15 | 6-8 hours | Production deployment, security hardening & troubleshooting |
-| Architect | 1→9→10→12→16 | 6-8 hours | Understand internals, design enterprise-grade agent architecture |
+| App Developer | 1-7→12 | 8-10 hours | Develop custom tools, skills, and multi-agent systems |
+| Ops Engineer | 2→3→8→11→14→15 | 6-8 hours | Deploy to production, harden security, and troubleshoot |
+| Architect | 1→9→10→12→16 | 6-8 hours | Understand the internals and design enterprise agent architectures |
 
 ## Related Books
 
@@ -79,7 +77,7 @@ This book is part of an AI technology series:
 
 ## Contributing
 
-Welcome to submit [Issues](https://github.com/yeasy/openclaw_guide/issues) or [PRs](https://github.com/yeasy/openclaw_guide/pulls). Especially welcome: typo fixes, broken link repairs, case study additions, and reusable templates.
+We welcome [issues](https://github.com/yeasy/openclaw_guide/issues) and [pull requests](https://github.com/yeasy/openclaw_guide/pulls), especially typo fixes, broken link repairs, additional case studies, and reusable templates.
 
 ## License
 

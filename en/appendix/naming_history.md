@@ -1,10 +1,14 @@
 ## Appendix I: OpenClaw Naming History
 
-Neither the current repository nor the official documentation provides a verifiable, official timeline of the project’s name changes. This appendix therefore no longer presents accounts circulating in the community as established facts.
+The official [OpenClaw lore](https://docs.openclaw.ai/start/lore) page records each time the project changed its name:
 
-Only two points can be confirmed with confidence:
+| Name | Date | Notes |
+| --- | --- | --- |
+| Warelay | Early days | The original name, when the project was a WhatsApp gateway. |
+| Clawdbot | Until January 27, 2026 | Its assistant was named Clawd. The project dropped the name after Anthropic requested a change over trademark concerns. |
+| Moltbot | January 27, 2026 | Chosen in a community discussion on Discord. The assistant became Molty at the same time. |
+| OpenClaw | Since January 30, 2026 | The current name. The GitHub repository, npm packages, and documentation domain moved with it. |
 
-1. The project’s current official name is **OpenClaw**.
-2. Peter Steinberger started the project and continues to guide its development.
+Peter Steinberger created the project.
 
-If the official repository, website, or release notes publish a formal record of the name changes, this appendix will be expanded to include a complete timeline.
+The old names still appear in early materials and older installations, such as the `~/.clawdbot` directory, `clawdbot.json`, and `clawdbot-gateway.service`. `openclaw doctor --fix` [migrates](https://docs.openclaw.ai/cli/doctor/state-migrations) the first two. If the old and new directories both exist, reconcile them manually. The `CLAWDBOT_*` and `MOLTBOT_*` environment variables no longer work. Use `OPENCLAW_*` instead.
