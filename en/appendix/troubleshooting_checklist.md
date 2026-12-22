@@ -1,6 +1,6 @@
 ## Appendix C: Troubleshooting Checklist
 
-Use this checklist to identify the affected layer with as few commands as possible, then turn to the corresponding chapter for a closer look. Work from the outside in, starting with processes and configuration, followed by the Gateway and channels, models and tools, and finally sessions and memory.
+Use this checklist to identify the affected layer with as few commands as possible, then turn to the corresponding chapter for a closer look. Work through the layers in this order: processes and configuration, the Gateway and channels, models and tools, and finally sessions and memory.
 
 ### C.1 Startup Failures
 
@@ -28,7 +28,7 @@ lsof -nP -iTCP:18789 -sTCP:LISTEN
 
 Related reading:
 
-- [2.4 The Daemon and Availability Checks](../02_setup/2.4_gateway_service.md)
+- [2.4 Setting Up the Daemon and Verifying Availability](../02_setup/2.4_gateway_service.md)
 - [4.1 openclaw.json Structure and Configuration Precedence](../04_config_models/4.1_config_system.md)
 
 ### C.2 Channel Issues
@@ -51,7 +51,7 @@ openclaw logs --limit 200
 
 Related reading:
 
-- [3.2 Common Diagnostic Commands and Log-Based Troubleshooting](../03_minimal_loop/3.2_diagnostics.md)
+- [3.2 Common Diagnostic Commands and Troubleshooting with Logs](../03_minimal_loop/3.2_diagnostics.md)
 - [9.5 Channel Pairing and Establishing Local Trust](../09_gateway_protocol/9.5_pairing_trust.md)
 
 ### C.3 Tool Issues
@@ -77,8 +77,8 @@ openclaw logs --limit 500 --json | jq -c 'select(.type=="log") | (.raw | fromjso
 
 Related reading:
 
-- [5.2 Tool Policies: Allow, Deny, and Layered Policies](../05_tools_skills/5.2_tool_policy.md)
-- [10.5 Tool Execution and Returning Results to Context](../10_agent_loop/10.5_tool_execution.md)
+- [5.2 Tool Policies: Allow Rules, Deny Rules, and Policy Layers](../05_tools_skills/5.2_tool_policy.md)
+- [10.5 Executing Tools and Feeding Results Back into the Loop](../10_agent_loop/10.5_tool_execution.md)
 
 ### C.4 Model Issues
 
@@ -89,7 +89,7 @@ Checklist:
 2. Did the fallback chain activate? Can you trace each fallback in the logs?
    - **Typical symptom**: The logs contain a `model_fallback_decision` event. See [Section 10.6.2](../10_agent_loop/10.6_streaming_retry.md) for the query
 3. Are cooldowns or temporary disablements taking effect? Are retries amplifying the load?
-4. Have any authentication profiles or keys expired or been revoked?
+4. Have any auth profiles or keys expired or been revoked?
 
 Common commands:
 
@@ -100,8 +100,8 @@ openclaw logs --limit 500 --json | jq -r 'select(.type=="log") | (.raw | fromjso
 
 Related reading:
 
-- [11.1 Managing Multiple Keys: Authentication Profiles, Environment Rotation, and Auth Order](../11_reliability_security/11.1_auth_profiles.md)
-- [11.2 Cooldowns and Disablement: Limiting the Impact of Failures](../11_reliability_security/11.2_rotation_cooldown.md)
+- [11.1 Managing Multiple Keys: Auth Profiles, Environment Rotation, and Auth Order](../11_reliability_security/11.1_auth_profiles.md)
+- [11.2 Cooldowns and Disablement: Containing Failures During an Incident](../11_reliability_security/11.2_rotation_cooldown.md)
 - [11.3 Model Fallback Chains and Error Routing](../11_reliability_security/11.3_fallback_rules.md)
 
 ### C.5 Memory and Context Issues
@@ -138,7 +138,7 @@ Owners can also send `/diagnostics [additional notes]` in a chat. Each request r
 
 Checklist:
 
-1. After applying the fix, did you retest the same scenario and replay key traces to check for regressions?
+1. After applying the fix, did you retest the same scenario and compare key traces from before and after the fix?
 2. Did you update the runbook, alert thresholds, and fallback policies?
 3. Did you record the cause, actions taken, rollback points, and supporting evidence for incident reviews and audits?
 

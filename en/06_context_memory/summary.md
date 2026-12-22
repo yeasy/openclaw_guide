@@ -27,7 +27,7 @@ The following example traces one message through the mechanisms in this chapter.
 - Can you explain what belongs in `MEMORY.md`, `USER.md`, and the daily logs, and verify that newly written content can be found by search?
 - When an agent has lost a piece of information, can you use `/status` and the logs to tell pruning, compaction, and a session reset apart?
 
-### 6.5.4 Next Chapter
+### 6.5.4 Coming Up Next
 
 [Chapter 7](../07_multi_agent/README.md) covers channel setup, routing among agents, and collaboration: which agent handles a request and what it can do.
 

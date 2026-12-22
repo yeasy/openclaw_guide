@@ -11,10 +11,10 @@
 
 ### 2.5.2 Self-Check
 
-- [ ] Can you say which Node and which global npm directory you are using, and whether the Gateway service uses the same Node?
-- [ ] Are provider credentials in `~/.openclaw/.env` or a password manager rather than in scripts or a `.env` file in the current directory?
-- [ ] Does the Gateway keep running after you close the terminal? If not, which two commands fix that?
-- [ ] Have you recorded the version number, and do you have a verified backup outside the state directory?
+- Can you say which Node and which global npm directory you are using, and whether the Gateway service uses the same Node?
+- Are provider credentials in `~/.openclaw/.env` or a password manager rather than in scripts or a `.env` file in the current directory?
+- Does the Gateway keep running after you close the terminal? If not, which two commands fix that?
+- Have you recorded the version number, and do you have a verified backup outside the state directory?
 
 ### 2.5.3 Coming Up Next
 
@@ -22,4 +22,5 @@
 
 ---
 
-> **Found an error or have a suggestion?** Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [pull request](https://github.com/yeasy/openclaw_guide/pulls).
+> [!NOTE]
+> Found an error or have a suggestion? Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).

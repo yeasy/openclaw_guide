@@ -9,7 +9,7 @@
 - **Plugins and skills (5.3)**: Plugins add capabilities, and `plugins.allow` limits which ones load. Skills capture methods and are not a permission boundary. Review third-party skills as untrusted code.
 - **Browser (5.4)**: Do not start a browser if search and fetching are enough. Use the isolated profile, and leave sign-ins and CAPTCHAs to a person.
 
-### 5.5.2 Self-Assessment
+### 5.5.2 Self-Check
 
 - When a tool is unavailable in a session, can you use `/tools` and the `agents/tool-policy` debug logs to show which rule removed it?
 - Do you have a minimal set of test cases that verify both what should be allowed and what should be denied, including group and sender rules?

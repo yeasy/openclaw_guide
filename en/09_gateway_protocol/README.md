@@ -6,7 +6,7 @@ Channel messages, the Control UI, and device nodes all connect through the Gatew
 
 This chapter contains the following sections:
 
-- **[9.1 Architecture Overview and the Five-Plane Framework](9.1_architecture_overview.md)**: Divide the Gateway's responsibilities into five planes: control, data, context, trust, and observability.
+- **[9.1 Architecture Overview and the Five-Plane Framework](9.1_architecture_overview.md)**: Divide the Gateway’s responsibilities into five planes: control, data, context, trust, and observability.
 - **[9.2 Control Plane Responsibilities and Boundaries](9.2_control_plane.md)**: See which mechanisms handle authentication, routing, session management, policy enforcement, and failure recovery, and what falls outside the control plane.
 - **[9.3 Connection Lifecycle: Handshakes, Authentication, and Heartbeats](9.3_ws_handshake.md)**: Follow the order of the WebSocket handshake, the credentials it uses, roles and scopes, keepalives, and reconnection.
 - **[9.4 Event Idempotency and Consistency Guarantees](9.4_event_idempotency.md)**: Retry safely with `idempotencyKey`, and use gaps in `seq` to decide when to reload state.

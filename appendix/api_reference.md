@@ -37,7 +37,7 @@ openclaw logs --limit 200 --json
 
 接口实现建议遵循三条原则：
 
-1. 连接层可恢复（心跳、重连）。事件不会重放，`seq` 出现断档时须先重新拉取 `health` 与 `system-presence`。
+1. 连接层可恢复（心跳、重连）。事件不会重放，`seq` 出现缺口时须先重新拉取 `health` 与 `system-presence`。
 2. 事件层可对账（`seq`、`stateVersion`、幂等键与错误分类；日志或 payload 提供 `traceId` 时一并保留）。
 3. 执行层可限权（工具策略与沙箱约束）。
 
@@ -45,8 +45,8 @@ openclaw logs --limit 200 --json
 
 外部应用通过 Gateway 协议接入，客户端包与 RPC 方法见官方[外部应用集成](https://docs.openclaw.ai/gateway/external-apps)。建议先用 CLI 验证，再编写集成代码：
 
-1. 先用 CLI 跑通完整链路并固化验收命令。
+1. 先用 CLI 跑通完整链路，并记下命令，作为以后的验收步骤。
 2. 再在应用层封装调用，并按 D.3 保留请求 id 与对账字段。
 3. 最后把回退、重试、超时和审计接入统一运行手册。
 
-配置与沙箱相关声明不要只靠文档记忆：用 `openclaw config schema` / `openclaw config validate` 证明 schema，用 `openclaw sandbox explain --json` 证明当前智能体或会话的有效沙箱与工具边界，以免把配置问题误判为业务代码问题。
+不要凭记忆判断配置与沙箱是否生效：用 `openclaw config schema` 和 `openclaw config validate` 核对配置，用 `openclaw sandbox explain --json` 查看当前智能体或会话实际生效的沙箱与工具限制，以免把配置问题误判为业务代码问题。

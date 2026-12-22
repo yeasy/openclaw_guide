@@ -51,12 +51,12 @@ openclaw status --deep
 openclaw dashboard
 ```
 
-### B.3 WhatsApp 安全起步模板（配对 + 白名单 + 群聊门控）
+### B.3 WhatsApp 安全起步模板（配对 + 允许列表 + 群聊门控）
 
-该示例把触发面收敛到可控范围。
+该示例限制谁能触发智能体、在什么条件下触发。
 
 - 私聊：默认配对，陌生私聊必须审批。
-- 白名单：`allowFrom` 中的号码私聊无须配对；群内只有 `groupAllowFrom` 中的号码能触发。
+- 允许列表：`allowFrom` 中的号码私聊无须配对；群内只有 `groupAllowFrom` 中的号码能触发。
 - 群聊：默认要求提及，并建议配合群组允许列表。
 
 ```jsonc
@@ -147,7 +147,7 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
 
 持久化与记忆通常分为两部分：会话状态与长期记忆。存储布局、索引方式与裁剪策略见官方文档：[会话](https://docs.openclaw.ai/concepts/session)、[记忆](https://docs.openclaw.ai/concepts/memory)、[上下文裁剪](https://docs.openclaw.ai/concepts/session-pruning)、[压缩](https://docs.openclaw.ai/concepts/compaction)。
 
-下面示例展示了常见的“会话与压缩”配置骨架。重点是把会话行为与压缩策略显式化，便于验收与排障。它不是可直接粘贴运行的完整配置：保留空对象或占位注释前，应先用 `openclaw config schema` 确认目标版本支持的字段，再用 `openclaw config validate` 验证。
+下面示例展示了常见的“会话与压缩”配置骨架。示例明确写出会话行为与压缩策略，便于验收与排障。它不是可直接粘贴运行的完整配置：保留空对象或占位注释前，应先用 `openclaw config schema` 确认目标版本支持的字段，再用 `openclaw config validate` 验证。
 
 ```jsonc
 {

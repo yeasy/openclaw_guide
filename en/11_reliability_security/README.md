@@ -6,8 +6,6 @@ Keep your configuration file and structured logs open as you read. After each ch
 
 ## Chapter Overview
 
-This chapter includes the following sections:
-
 - **[11.1 Managing Multiple Keys: Auth Profiles, Environment Rotation, and Auth Order](11.1_auth_profiles.md)**: Distinguish candidate credentials, the default order, and the actual selection, then set up key rotation with staged rollout and a way back.
 - **[11.2 Cooldowns and Disablement: Containing Failures During an Incident](11.2_rotation_cooldown.md)**: Learn how long each type of failure keeps a profile out of rotation, and work out why a profile is temporarily unavailable.
 - **[11.3 Model Fallback Chains and Error Routing](11.3_fallback_rules.md)**: Configure a fallback chain, learn which requests never fall back, and check the trigger and path in the logs.

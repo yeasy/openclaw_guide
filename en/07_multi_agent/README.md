@@ -16,4 +16,4 @@ By the end of the chapter, you should be able to explain why any given message w
 - **[7.2 Feishu Integration Guide](7.2_lark_integration.md)**: The order of configuration across the Feishu Open Platform and OpenClaw, and common failure points.
 - **[7.3 Routing Basics: From One Agent to Many](7.3_routing_basics.md)**: How to write bindings, the order in which they match, and how agent state is separated.
 - **[7.4 Collaboration Patterns: Subagents and Broadcast Groups](7.4_collaboration_patterns.md)**: Delegation, concurrency and depth limits, broadcast groups, message queuing, and result delivery.
-- **[7.5 Chapter Summary](summary.md)**: Key takeaways and a self-assessment.
+- **[7.5 Chapter Summary](summary.md)**: Key takeaways and a self-check.

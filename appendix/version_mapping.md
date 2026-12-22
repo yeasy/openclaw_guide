@@ -1,6 +1,6 @@
 ## 附录 F：版本映射与升级指南
 
-本附录给出一套更安全的升级方法，不把某一代旧字段硬写成“当前配置”：先识别当前 schema 家族，再用 `doctor`、`config validate` 和 `config get/set/unset` 做增量迁移。
+本附录说明如何安全升级：先确认当前版本使用哪些配置字段，再用 `doctor`、`config validate` 和 `config get/set/unset` 逐步迁移。
 
 > [!WARNING]
 > OpenClaw 使用日历版本号（CalVer），字段层级与命名可能随版本演进而变化。本附录仅提供迁移思路和本书所用版本中观察到的配置结构，不能替代官方文档、本机 `openclaw --version` 与本地 `config schema`。
@@ -23,11 +23,11 @@ OpenClaw 采用**日历版本号（CalVer）**。稳定版标签为 `vYYYY.M.PAT
 
 CalVer 的价值在于版本号本身带有发布年月。做迁移判断时，先确认你当前运行的具体版本，再去看对应文档与 schema 输出。
 
-### F.2 当前 schema 家族速览
+### F.2 当前版本的主要配置字段
 
-在本书所用版本的实例中，以下 schema 家族最稳定，最值得优先识别。
+下表列出本书所用版本的主要字段，迁移前先核对。
 
-| 家族 | 当前常见结构 | 说明 |
+| 类别 | 当前常见结构 | 说明 |
 |------|-------------|------|
 | 认证 | `auth.profiles` | 认证档案与 provider 绑定，不再把所有密钥都直接写进单层字段 |
 | Agent | `agents.defaults` + `agents.entries.*` | “全局默认 + 按 agent 覆盖”是当前更常见的组织方式 |
@@ -37,7 +37,7 @@ CalVer 的价值在于版本号本身带有发布年月。做迁移判断时，�
 | Hook | `hooks.internal.entries.*` | 控制内部 Hook 的启用与参数；自定义 Hook 仍是含 `HOOK.md` 的目录 |
 | 插件 | `plugins.entries.*` | 用户配置面仍以 `plugins.entries` 为核心；兼容 bundle 只是分发/发现层，不应混同为另一套配置语法 |
 
-先识别出这些家族，迁移时就不会被某个旧字段名误导。
+先认准这些字段，迁移时就不会被旧字段名误导。
 
 ### F.3 从旧结构到当前结构的迁移思路
 
@@ -50,22 +50,22 @@ CalVer 的价值在于版本号本身带有发布年月。做迁移判断时，�
 | `agents.defaults.heartbeat`、`agents.entries.*.heartbeat`、渠道 `heartbeatVisibility` | 普通自动化作业（`openclaw automations`） | 由 `openclaw doctor --fix` 转成巡检作业后移除旧配置，`HEARTBEAT.md` 内容导入作业的 scratch，其中的结构化任务块转为独立作业；之后直接编辑作业，见 [8.3 节](../08_automation_ops/8.3_heartbeat.md) |
 | `tools.exec.security` + `tools.exec.ask` | `tools.exec.mode`（`deny`/`allowlist`/`ask`/`auto`/`full`） | 有精确对应值的组合由 doctor 迁移；`ask: 'always'` 或 `full` + `on-miss` 没有对应值，只能保留两个旧字段，且不能与 `mode` 同时出现 |
 | `agents.*.model` 单字符串 | `agents.defaults.model.primary` + `agents.defaults.model.fallbacks` | 把模型选择与回退链显式化；如仅需单模型，也可继续使用字符串形态 |
-| 渠道单层门控开关 | `dmPolicy` / `groupPolicy` / `groups.*` | 先分清私聊与群聊，再处理提及门控和白名单 |
+| 渠道单层门控开关 | `dmPolicy` / `groupPolicy` / `groups.*` | 先分清私聊与群聊，再处理提及门控和允许列表 |
 | 顶层零散安全字段 | `gateway.auth`、`gateway.controlUi.allowedOrigins`、`tools` 策略 | 把控制面鉴权、来源校验、执行策略分层 |
 | `hooks.internal.handlers` 注册项 | 含 `HOOK.md` 的 Hook 目录 + `hooks.internal.entries.*` | 先手工把各模块改写为 Hook 目录，再运行 `openclaw doctor --fix`；doctor 只删除旧注册，不生成文件 |
 | 明文 key/file key | `auth.profiles` + `${ENV}` / SecretRef | 优先迁向当前 secrets/环境变量体系 |
 
-### F.4 常见“已过时思路”提示
+### F.4 常见的过时用法
 
 升级时最容易出错之处不在字段拼写，而在于**沿用了一整套过时的配置思路**。以下情况需要特别警惕：
 
 - 以为当前版本的 doctor 能修复任何旧配置。它原则上只支持 2026 年 7 月 1 日及之后发布的版本所写的格式；更早的安装应先按[官方说明](https://docs.openclaw.ai/install/updating#upgrading-very-old-versions)升级到中间版本 `2026.9.5`，运行该版本的 `openclaw doctor --fix`，再升级到最新版。个别状态格式要求经由 `2026.9.7`，以 doctor 的提示为准。
-- 把 `agents.defaults.models` 当作模型允许名单。它现在只保存别名与逐模型参数，v2026.8.1 起限制改由 `agents.defaults.modelPolicy.allow` 表达。
+- 把 `agents.defaults.models` 当作模型允许列表。它现在只保存别名与逐模型参数，v2026.8.1 起限制改由 `agents.defaults.modelPolicy.allow` 表达。
 - 沿用 `routing.groupChat`、`channels.telegram.requireMention` 等旧门控路径。群组级的 `channels.<channel>.groups."*".requireMention` 仍是当前写法，字段对照见[附录 B.9](config_templates.md)。
 - 把密钥直接写进配置，而不使用 `auth.profiles` 与 SecretRef。
 - 把旧案例里的“可直接粘贴运行”配置直接当成当前版本模板。
 
-更稳妥的做法是：**先用 schema 看家族，再用示例做映射**，而不是反过来。
+更稳妥的做法是**先用 `config schema` 确认当前字段，再对照示例迁移**。
 
 ### F.5 当前可用的迁移命令
 
@@ -151,7 +151,7 @@ openclaw status --deep
 
 #### 回滚步骤
 
-降级软件包不会撤销迁移。如果旧版能读取当前状态，按[第 2.2 节](../02_setup/2.2_installation.md)预览降级方案。
+降级软件包不会撤销迁移。如果旧版能读取当前状态，按 [2.2 节](../02_setup/2.2_installation.md)预览降级方案。
 
 若不兼容，按[官方恢复说明](https://docs.openclaw.ai/cli/backup)将已校验的升级前备份恢复到独立的状态目录，保留当前状态。停掉 Gateway 后，切换到恢复的目录和备份时的版本。运行 `openclaw doctor`，再按下节逐项复验。不要手动降低数据库版本号。
 
@@ -165,16 +165,4 @@ openclaw status --deep
 4. `dmPolicy` / `groupPolicy` 是否符合当前入口治理策略。
 5. Hook、插件、工具策略是否仍按预期生效。
 
-### F.8 本附录小结
-
-版本迁移的关键在于先抓住当前 schema 家族：
-
-- 认证看 `auth.profiles`
-- Agent 看 `agents.defaults` 与 `agents.entries.*`
-- 模型看 `agents.defaults.model`
-- 渠道看 `dmPolicy / groupPolicy`
-- Gateway 看 `auth + gateway.controlUi.allowedOrigins`
-- Hook 看 `hooks.internal`
-- 插件看 `plugins.entries`
-
-先备份并升级，由 `doctor` 完成官方支持的迁移，再用 `config validate` 和 `config get/set/unset` 精确补差。
+整个升级过程可以概括为：先备份并升级，由 `doctor` 完成官方支持的迁移，再用 `config validate` 和 `config get/set/unset` 精确补差，最后按本节逐项复验。

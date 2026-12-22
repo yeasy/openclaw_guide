@@ -2,12 +2,12 @@
 
 **先判断故障在哪一层，再用命令取证，每次只改一处，最后用真实请求验证。**
 
-### 要点回顾
+### 15.3.1 要点回顾
 
 - **分层诊断**（15.1）：按启动、消息入口、模型调用、工具执行、会话与记忆、性能的顺序检查，前一层没有通过就不进入下一层。症状与原因可能不在同一层。
 - **高并发故障**（15.2）：先用错误码分流。429 要区分速率限制与余额不足；队列堆积时先减负，不要延长超时；修复后观察是否仍有积压。
 
-### 自查问题
+### 15.3.2 读者自检
 
 1. 机器人不回复时，哪条命令能判断消息是否进入了 Gateway？
 2. `openclaw models status` 正常，为什么仍不能说明模型可用？Gateway 运行时怎样实测凭据？
@@ -15,10 +15,11 @@
 4. 两个用户的对话互相串话，应检查哪个会话设置？
 5. 队列持续堆积时，为什么不应先延长超时？
 
-### 下一步
+### 15.3.3 下一章预告
 
 [第十六章](../16_claude_ecosystem/README.md)介绍如何接入 Claude、OpenAI 与本地模型，以及多智能体协作。
 
 ---
 
-> **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)。
+> [!NOTE]
+> 发现错误或有改进建议？欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)。

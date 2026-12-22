@@ -53,7 +53,7 @@
   * [8.1 The Hooks Lifecycle and Event Integration Points](08_automation_ops/8.1_hooks.md)
   * [8.2 Designing and Scheduling Recurring Jobs](08_automation_ops/8.2_cron_jobs.md)
   * [8.3 Periodic Checks: From Heartbeat to Automated Jobs](08_automation_ops/8.3_heartbeat.md)
-  * [8.4 Remote Access: SSH, Tunneling into Private Networks, and Zero Trust](08_automation_ops/8.4_remote_access.md)
+  * [8.4 Remote Access: SSH Tunnels and Tailscale](08_automation_ops/8.4_remote_access.md)
   * [8.5 Security Baseline and Audit Procedures](08_automation_ops/8.5_security_baseline.md)
   * [8.6 Chapter Summary](08_automation_ops/summary.md)
 

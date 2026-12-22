@@ -9,7 +9,7 @@
 - **Routing**: Bindings match from the most specific condition down, and unmatched messages go to the fallback owner. Bindings do not grant access, and workspaces do not enforce isolation.
 - **Collaboration**: Subagents suit delegated tasks, and broadcast groups suit responses from several perspectives. Both increase model calls, so limit which agents can be spawned, as well as concurrency, depth, and run time.
 
-### 7.5.2 Self-Assessment
+### 7.5.2 Self-Check
 
 - For any message, can you identify which agent handled it, explain why, and say where to look if it failed?
 - Have you configured allowlists and mention requirements for group chats and verified that they work?
@@ -17,7 +17,7 @@
 
 ### 7.5.3 Coming Up Next
 
-[Chapter 8](../08_automation_ops/README.md) covers automation and operations, including self-checks, scheduled jobs, remote access, and security baselines.
+[Chapter 8](../08_automation_ops/README.md) covers automation and operations, including hooks, scheduled jobs, periodic checks, remote access, and a security baseline.
 
 ---
 

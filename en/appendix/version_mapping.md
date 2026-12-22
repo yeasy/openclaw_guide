@@ -1,6 +1,6 @@
 ## Appendix F: Version Mapping and Upgrade Guide
 
-This appendix describes a safer way to upgrade without treating fields from an older release as the current configuration. First, identify the schema families your version uses. Then migrate incrementally with `doctor`, `config validate`, and `config get/set/unset`.
+This appendix describes how to upgrade safely. First, confirm which configuration fields your version uses. Then migrate step by step with `doctor`, `config validate`, and `config get/set/unset`.
 
 > [!WARNING]
 > OpenClaw uses Calendar Versioning (CalVer). Field names and nesting may change across releases. This appendix describes migration strategies and configuration structures observed in the versions used in this book. It cannot replace the official documentation or the output of `openclaw --version` and `config schema` on your system.
@@ -23,13 +23,13 @@ Example:
 
 The advantage of CalVer is that the version number tells you the release year and month. Before deciding how to migrate, confirm the exact version you’re running. Then consult the corresponding documentation and schema output.
 
-### F.2 Current Schema Families at a Glance
+### F.2 Main Configuration Fields in the Current Version
 
-Across the installations examined for this book, the following schema families were the most stable. Identify these first.
+The table lists the main configuration fields in the versions used in this book. Check them before you migrate.
 
-| Family | Common Current Structure | Notes |
+| Category | Common Current Structure | Notes |
 |------|-------------|------|
-| Authentication | `auth.profiles` | Authentication profiles are tied to providers. Keys are no longer all stored directly in a flat set of fields. |
+| Authentication | `auth.profiles` | Auth profiles are tied to providers. Keys are no longer all stored directly in a flat set of fields. |
 | Agents | `agents.defaults` + `agents.entries.*` | Global defaults with per-agent overrides are now the more common arrangement. |
 | Models | `agents.defaults.model` (a string or `{ primary, fallbacks }`) | `agents.defaults.model` is the main entry point in the current schema. The object form lets you specify the primary model and fallback chain explicitly. |
 | Channels | `channels.<channel>.dmPolicy` / `groupPolicy` | Separate policies for direct and group messages are central to controlling access through channels. |
@@ -37,7 +37,7 @@ Across the installations examined for this book, the following schema families w
 | Hooks | `hooks.internal.entries.*` | Controls whether internal hooks are enabled and how they are configured. A custom hook is still a directory containing `HOOK.md`. |
 | Plugins | `plugins.entries.*` | `plugins.entries` remains the main interface for user configuration. Compatible bundles handle only distribution and discovery. They do not define a separate configuration syntax. |
 
-Identifying these families first helps you avoid being misled by an old field name during migration.
+Knowing these fields first keeps an old field name from misleading you during migration.
 
 ### F.3 Migrating from Older Structures to Current Ones
 
@@ -65,7 +65,7 @@ The most common source of upgrade errors is **carrying over an entire outdated a
 - Writing keys directly into the configuration instead of using `auth.profiles` and SecretRef.
 - Using a configuration labeled “ready to paste and run” in an old example as a template for the current version.
 
-A safer approach is to **identify the families in the schema first, then use examples to map the fields**, in that order.
+A safer approach is to **confirm the current fields with `config schema` first, then use the examples to map old fields to them**.
 
 ### F.5 Migration Commands Available Today
 
@@ -165,16 +165,4 @@ Passing configuration validation alone is insufficient. After an upgrade, rechec
 4. Do `dmPolicy` and `groupPolicy` match your current channel access policies?
 5. Do hooks, plugins, and tool policies still work as expected?
 
-### F.8 Summary
-
-The key to migrating between versions is to identify the current schema families first:
-
-- Authentication: `auth.profiles`
-- Agents: `agents.defaults` and `agents.entries.*`
-- Models: `agents.defaults.model`
-- Channels: `dmPolicy / groupPolicy`
-- Gateway: `auth + gateway.controlUi.allowedOrigins`
-- Hooks: `hooks.internal`
-- Plugins: `plugins.entries`
-
-Back up and upgrade first, and let `doctor` handle the officially supported migrations. Then use `config validate` and `config get/set/unset` to make any remaining changes.
+In short, back up and upgrade first, and let `doctor` handle the officially supported migrations. Then use `config validate` and `config get/set/unset` to make any remaining changes, and finish with the checks in this section.

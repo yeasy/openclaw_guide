@@ -59,7 +59,7 @@
 | `openclaw proxy validate` | 校验托管代理运行时路径（`proxy.enabled` / `proxy.proxyUrl` / `OPENCLAW_PROXY_URL`） | [附录 H](env_check.md) |
 | `openclaw security audit` | 安全基线审计（谁能对话、在哪执行、能触及什么） | [8.5](../08_automation_ops/8.5_security_baseline.md) |
 | `openclaw security audit --deep` | 深度安全审计，增加对运行中 Gateway 的实时探测和插件提供的检查项 | [8.5](../08_automation_ops/8.5_security_baseline.md) |
-| `openclaw security audit --fix` | 审计并收紧部分设置：群聊策略 `open` 改为允许名单、修正文件权限；不轮换令牌，也不改动绑定与认证 | [8.5](../08_automation_ops/8.5_security_baseline.md) |
+| `openclaw security audit --fix` | 审计并收紧部分设置：群聊策略 `open` 改为允许列表、修正文件权限；不轮换令牌，也不改动绑定与认证 | [8.5](../08_automation_ops/8.5_security_baseline.md) |
 
 > 初查顺序：`status` → `gateway status` → `logs --follow` → `doctor` → `channels status --probe`，见 [15.1](../15_troubleshooting_trees/15.1_diagnostic_decision_trees.md)；按故障类型排查见[附录 C](troubleshooting_checklist.md)。
 
@@ -200,7 +200,7 @@
 
 ### E.10 自动化与运维
 
-**定时任务（Cron）**
+**定时作业（Cron）**
 
 命令注册为 `openclaw cron`，`openclaw automations` 是别名（官方文档按后者编排），下表每条命令两种拼法等价。作业创建需要先区分 payload 类型：主会话任务用 `--system-event`（通常配合 `--session main`），隔离任务用 `--message`（通常配合 `--session isolated`）。不带时区的 `--at` 按 UTC 解释，要按本地墙上时间应显式传 `--tz <IANA 时区>`。
 
@@ -263,9 +263,9 @@
 
 | 命令 | 说明 | 关联章节 |
 |---|---|---|
-| `/new` | 开始新的对话。渠道会话就地重置，此前内容留在 transcript 中；Control UI 通常另建会话 | [6.1](../06_context_memory/6.1_sessions.md) |
+| `/new` | 开始新的对话。渠道会话就地重置，此前内容留在会话记录中；Control UI 通常另建会话 | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/new [模型\|default\|首条消息]` | 同时指定模型或首条消息；参数优先按模型解析，`default` 恢复默认模型 | [6.1](../06_context_memory/6.1_sessions.md) |
-| `/reset [soft]` | 就地重置当前会话；`soft` 保留 transcript 并重新执行启动流程。磁盘上的记忆文件不受影响 | [6.1](../06_context_memory/6.1_sessions.md) |
+| `/reset [soft]` | 就地重置当前会话；`soft` 保留会话记录并重新执行启动流程。磁盘上的记忆文件不受影响 | [6.1](../06_context_memory/6.1_sessions.md) |
 | `/compact` | 压缩当前上下文（保留要点，减少 Token） | [6.4](../06_context_memory/6.4_compaction_pruning.md) |
 | `/btw <问题>` | 针对当前上下文的旁路提问，不影响后续会话上下文 | — |
 | `/status` | 查看当前会话状态（Token 用量、模型等） | [6.1](../06_context_memory/6.1_sessions.md) |
@@ -290,7 +290,7 @@
 | 命令 | 说明 | 关联章节 |
 |---|---|---|
 | `/approve <id> <decision>` | 处理待确认的审批请求 | [5.2](../05_tools_skills/5.2_tool_policy.md) |
-| `/allowlist` | 查看或增删渠道允许名单；增删须启用 `commands.config` | [5.2](../05_tools_skills/5.2_tool_policy.md) |
+| `/allowlist` | 查看或增删渠道允许列表；增删须启用 `commands.config` | [5.2](../05_tools_skills/5.2_tool_policy.md) |
 | `/tools` / `/tools verbose` | 查看当前 session 实际可达的工具（运行时证据，优先于配置推断） | [5.1](../05_tools_skills/5.1_tool_inventory.md) |
 | `/queue collect [debounce:<时长>] [cap:<条数>] [drop:<策略>]` | 按会话临时调整消息合并队列行为 | [7.4](../07_multi_agent/7.4_collaboration_patterns.md) |
 | `/queue reset` | 恢复队列的默认行为 | [7.4](../07_multi_agent/7.4_collaboration_patterns.md) |
@@ -318,16 +318,16 @@
 | `~/.openclaw/workspace/SOUL.md` | 智能体人格定义 | [3.3.2](../03_minimal_loop/3.3_agent_persona.md) |
 | `~/.openclaw/workspace/USER.md` | 用户偏好与画像 | [2.3.3](../02_setup/2.3_onboarding.md) |
 | `~/.openclaw/workspace/IDENTITY.md` | 智能体元数据（名称、形象） | [2.3.3](../02_setup/2.3_onboarding.md) |
-| `~/.openclaw/workspace/BOOT.md` | 非默认创建；仅在文件存在且启用 bundled `boot-md` hook 时执行 | [2.3.3](../02_setup/2.3_onboarding.md) |
+| `~/.openclaw/workspace/BOOT.md` | 非默认创建；仅在文件存在且启用 bundled `boot-md` Hook 时执行 | [2.3.3](../02_setup/2.3_onboarding.md) |
 | `~/.openclaw/workspace/BOOTSTRAP.md` | 首次运行的引导文件，完成后删除 | [2.3.3](../02_setup/2.3_onboarding.md) |
 | `~/.openclaw/workspace/MEMORY.md` | 可选的长期记忆文件 | [6.3](../06_context_memory/6.3_memory_mechanism.md) |
-| `~/.openclaw/workspace/memory/` | 记忆或 hook 写入目录，不等于每轮自动加载 | [6.3](../06_context_memory/6.3_memory_mechanism.md) |
+| `~/.openclaw/workspace/memory/` | 记忆或 Hook 写入目录，不等于每轮自动加载 | [6.3](../06_context_memory/6.3_memory_mechanism.md) |
 | `<workspace>/skills/` | 当前工作区技能目录；`openclaw skills install` 默认写到这里 | [5.3](../05_tools_skills/5.3_skills_plugins.md) |
 | `<workspace>/.agents/skills/` | 工作区私有 Agent skills 目录 | [5.3](../05_tools_skills/5.3_skills_plugins.md) |
 | `~/.openclaw/skills/` | 托管的共享技能目录（`openclaw skills install --global` 的安装位置） | [5.3](../05_tools_skills/5.3_skills_plugins.md) |
 | `~/.agents/skills/` | 用户级共享 Agent skills 目录 | [5.3](../05_tools_skills/5.3_skills_plugins.md) |
 | `~/.openclaw/agents/` | 智能体数据目录 | — |
-| `~/.openclaw/state/openclaw.sqlite` | 共享状态库（共享认证档案、定时任务、执行审批等；旧版 `cron/jobs.json` 已退役） | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
-| `~/.openclaw/agents/<ID>/agent/openclaw-agent.sqlite` | 会话记录与认证存储（`sessions/` 目录只存归档 transcript） | [6.1](../06_context_memory/6.1_sessions.md) |
+| `~/.openclaw/state/openclaw.sqlite` | 共享状态库（共享认证档案、定时作业、执行审批等；旧版 `cron/jobs.json` 已退役） | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
+| `~/.openclaw/agents/<ID>/agent/openclaw-agent.sqlite` | 会话记录与认证存储（`sessions/` 目录只存归档的会话记录） | [6.1](../06_context_memory/6.1_sessions.md) |
 
 > Windows 用户注意：`~` 等于 `%USERPROFILE%`，即 `C:\Users\<你的用户名>`。

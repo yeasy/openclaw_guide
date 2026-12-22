@@ -1,7 +1,7 @@
 # 目录
 
 * [《OpenClaw 入门到精通》](README.md)
-* [OpenClaw: Beginner to Expert](README_en.md)
+* [OpenClaw Guide](README_en.md)
 
 ## 第一部分：基础入门
 
@@ -54,7 +54,7 @@
   * [8.1 Hooks 生命周期与事件切入点](08_automation_ops/8.1_hooks.md)
   * [8.2 定时作业设计与调度策略](08_automation_ops/8.2_cron_jobs.md)
   * [8.3 周期巡检：从 Heartbeat 到自动化作业](08_automation_ops/8.3_heartbeat.md)
-  * [8.4 远程访问：SSH、内网穿透与零信任](08_automation_ops/8.4_remote_access.md)
+  * [8.4 远程访问：SSH 隧道与 Tailscale](08_automation_ops/8.4_remote_access.md)
   * [8.5 安全基线与审计流程](08_automation_ops/8.5_security_baseline.md)
   * [8.6 本章小结](08_automation_ops/summary.md)
 
@@ -102,7 +102,7 @@
   * [14.3 OpenClaw 的用量观测与预算控制](14_performance_cost/14.3_usage_budget.md)
   * [14.4 不同规模部署预算模板](14_performance_cost/14.4_budget_templates.md)
   * [14.5 本章小结](14_performance_cost/summary.md)
-* [第十五章 故障诊断决策](15_troubleshooting_trees/README.md)
+* [第十五章 故障诊断决策树](15_troubleshooting_trees/README.md)
   * [15.1 常见故障的分层诊断](15_troubleshooting_trees/15.1_diagnostic_decision_trees.md)
   * [15.2 高并发故障诊断决策树与优化指南](15_troubleshooting_trees/15.2_high_concurrency_diagnosis.md)
   * [15.3 本章小结](15_troubleshooting_trees/summary.md)

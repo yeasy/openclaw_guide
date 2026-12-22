@@ -4,7 +4,7 @@
 
 ### 10.7.1 Key Takeaways
 
-- The built-in runtime came from Pi. OpenClaw now maintains it and runs it inside the Gateway process. Permission controls, queuing, and failover are OpenClaw's additions.
+- The built-in runtime came from Pi. OpenClaw now maintains it and runs it inside the Gateway process. Permission controls, queuing, and failover are OpenClaw’s additions.
 - Turns within a session run one at a time. Different sessions are limited by the concurrency of their lanes. By default, a message that arrives during a run is sent into that run (`steer`).
 - The system prompt is normally fixed when a session starts, and later changes arrive as appended messages. Neither instructions in the prompt nor markers around external content can replace tool policy, approvals, and sandboxing.
 - When a tool result is too long, the model sees only its beginning and end, and the full content is saved to a file. Twenty identical calls in a row end the turn.
@@ -23,4 +23,4 @@
 ---
 
 > [!NOTE]
-> Found an error or have a suggestion? Open an [Issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).
+> Found an error or have a suggestion? Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).

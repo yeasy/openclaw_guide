@@ -10,7 +10,7 @@ Start by testing the Dashboard’s Chat page locally. Then learn the diagnostic 
 
 ## Chapter Overview
 
-- **[3.1 Getting Started with the Console and Chat](3.1_control_ui_webchat.md)**: Test a local conversation on the Dashboard's Chat page and find the matching log records.
+- **[3.1 Getting Started with the Console and Chat](3.1_control_ui_webchat.md)**: Test a local conversation on the Dashboard’s Chat page and find the matching log records.
 - **[3.2 Common Diagnostic Commands and Troubleshooting with Logs](3.2_diagnostics.md)**: Locate failures in a fixed order: process and Gateway, channels, models, then logs.
 - **[3.3 Initial Instructions and Agent Persona Configuration](3.3_agent_persona.md)**: Write goals, boundaries, and output structure as requirements you can check.
 - **[3.4 Local Access Boundaries and Device Approval](3.4_pairing_groups.md)**: Distinguish device approval from channel-side sender controls, and learn the defaults for each.
@@ -19,4 +19,4 @@ Start by testing the Dashboard’s Chat page locally. Then learn the diagnostic 
 ## Prerequisites
 
 - Complete the installation and first-run checks in [Chapter 2](../02_setup/README.md).
-- You can open the Dashboard's Chat page in a local browser. Remote environments require port forwarding.
+- You can open the Dashboard’s Chat page in a local browser. Remote environments require port forwarding.

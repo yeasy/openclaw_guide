@@ -4,27 +4,29 @@ This glossary groups terms into three categories for quick reference while readi
 
 ### A.1 Core Terms
 
+- **Agent** is the model-driven component that carries out tasks. It has its own workspace, sessions, and authentication store. It calls the model, decides which tool to use, and turns the results into a reply.
 - **Agent Loop** is the complete decision cycle from task input to the final result. It includes interpreting intent, planning tool use, executing the plan, verifying results, and incorporating feedback.
 - **Agent Runtime** is the core execution engine. It receives normalized tasks, assembles prompts, calls models, and intercepts and dispatches tool calls.
-- **auth-profile** is an authentication profile for a model provider. It typically combines `auth.profiles` metadata with credentials stored either in the shared `state/openclaw.sqlite` or in the agent’s own `openclaw-agent.sqlite`. The `openclaw doctor --fix` command imports legacy `auth-profiles.json` files. Profiles support API key and OAuth authentication, rotation, cooldowns, and failover.
+- **Auth Profile** is a set of credentials and metadata for a model provider. It typically combines `auth.profiles` metadata with credentials stored either in the shared `state/openclaw.sqlite` or in the agent’s own `openclaw-agent.sqlite`. The `openclaw doctor --fix` command imports legacy `auth-profiles.json` files. Profiles support API key and OAuth authentication, rotation, cooldowns, and failover.
 - **CalVer** numbers releases by year and month. OpenClaw uses the format `vYYYY.M.PATCH`. For example, `v2026.11.6` is patch number 6 for November 2026. The final component is a sequence number, not a day of the month.
 - **Compaction** condenses earlier turns in a session into an information-rich summary to free up space in the context window.
 - **Context Window** is the maximum number of input and output tokens a language model can process in a single inference pass. It limits how much conversation history and retrieved context the model can use.
-- **Failover** handles calls that fail because of rate limits, timeouts, authentication errors, or similar problems. OpenClaw first rotates authentication profiles for the same provider, then switches to backup models in the fallback chain.
+- **Failover** handles calls that fail because of rate limits, timeouts, authentication errors, or similar problems. OpenClaw first rotates auth profiles for the same provider, then switches to backup models in the fallback chain.
 - **Gateway** is the control plane that manages external connections such as WebSocket and HTTP, authentication, device pairing, message routing, and system-wide state.
-- **HEARTBEAT.md** is the workspace checklist file used by the legacy Heartbeat mechanism. Regular automation jobs now perform periodic checks, and the runtime no longer reads this file. The `openclaw doctor --fix` command imports its contents into the job's scratch space (private context) and archives the original.
+- **HEARTBEAT.md** is the workspace checklist file used by the legacy Heartbeat mechanism. Regular automation jobs now perform periodic checks, and the runtime no longer reads this file. The `openclaw doctor --fix` command imports its contents into the job’s scratch space (private context) and archives the original.
 - **Node** is a device or headless companion process paired with the Gateway over WebSocket. It exposes local capabilities such as screen access, cameras, and system tools.
-- **Pi** is the agent runtime that OpenClaw used in its early releases. The built-in runtime ID is now `openclaw`, implemented by OpenClaw's own `@openclaw/agent-core`. The `pi` value remains in configuration only as a deprecated alias.
-- **Prompt Assembly** dynamically combines the user's task, system instructions, conversation history, retrieved context, and other inputs into a complete prompt for the model.
+- **Pi** is the agent runtime that OpenClaw used in its early releases. The built-in runtime ID is now `openclaw`, implemented by OpenClaw’s own `@openclaw/agent-core`. The `pi` value remains in configuration only as a deprecated alias.
+- **Prompt Assembly** dynamically combines the user’s task, system instructions, conversation history, retrieved context, and other inputs into a complete prompt for the model.
 - **Pruning** trims or clears old tool results from the context before it is sent to the model. It does not rewrite the session history on disk. Configure it with `agents.defaults.contextPruning`. It is off by default, except with Anthropic authentication, where it is enabled automatically.
-- **Session** is the unit that maintains task continuity across turns. A `sessionKey` identifies it, and its records and state are stored in the owning agent's SQLite database.
+- **Session** is the unit that maintains task continuity across turns. A `sessionKey` identifies it, and its records and state are stored in the owning agent’s SQLite database.
 - **Skill** is a text-based specification that captures the steps, constraints, and acceptance criteria for a recurring task as a reusable procedure. Skills work alongside plugins. Plugins extend capabilities, while skills document how to use them.
-- **SOUL.md** is a workspace file that defines an agent's personality, tone, and behavioral boundaries. It is loaded at the start of every session.
-- **Token Budget** is the number of tokens the system allocates to each part of the input, such as history, retrieval results, and instructions, to stay within the model's context window.
+- **SOUL.md** is a workspace file that defines an agent’s personality, tone, and behavioral boundaries. It is loaded at the start of every session.
+- **Token Budget** is the number of tokens the system allocates to each part of the input, such as history, retrieval results, and instructions, to stay within the model’s context window.
 - **Tool** is a unit of execution that lets a language model interact with external systems. Read-only tools do not change external state but can still leak data. Write tools also require attention to idempotency and auditing.
 
 ### A.2 Channel and Operations Terms
 
+- **Channel** is the layer that connects a chat platform such as Feishu, WhatsApp, or Telegram to the Gateway. It adapts the platform’s protocol and sends and receives messages. Channel policies determine who can trigger an agent, and bindings determine which agent handles a message.
 - **Webhook** lets an external system trigger an OpenClaw task through an HTTP callback. Webhooks support asynchronous, event-driven workflows.
 - **Pairing** is the approval process that adds a new device or direct message sender to the trusted set. Device pairing relies on device identity and challenge-response authentication, issues a token after approval, and uses the `devices` command. For channel direct messages, an operator approves a pairing code with the `pairing` command.
 - **Hook** is an extension point that lets developers inject custom logic at different stages of an agent invocation, such as before prompt assembly or after tool execution.

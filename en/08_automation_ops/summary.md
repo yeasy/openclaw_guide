@@ -10,7 +10,7 @@
 - **Remote access**: Prefer SSH tunnels or Tailscale Serve. Treat anyone who can log in to the host over SSH as having local-machine authority.
 - **Security baseline**: Start from a locked-down configuration and relax it one setting at a time. Judge `security audit` by its JSON result, not its exit code.
 
-### 8.6.2 Self-Assessment
+### 8.6.2 Self-Check
 
 - Are all operations that must be blocked handled by plugin hooks, and have you verified what happens when those hooks fail or time out?
 - Do scheduled jobs have idempotency keys and safeguards against overlapping runs? Are there clear procedures for routing and escalating failures?
@@ -25,4 +25,4 @@
 ---
 
 > [!NOTE]
-> Found an error or have a suggestion? Submit an [Issue](https://github.com/yeasy/openclaw_guide/issues) or [PR](https://github.com/yeasy/openclaw_guide/pulls).
+> Found an error or have a suggestion? Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).

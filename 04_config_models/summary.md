@@ -2,16 +2,16 @@
 
 **模型能调用只是起点；能说清每项配置从哪里生效，并亲自演练过故障转移，模型接入才算可靠。**
 
-### 4.5.1 关键结论
+### 4.5.1 要点回顾
 
 - 配置：先确认写对了作用域，再查优先级。端口以命令行参数为先，Gateway 令牌却以配置文件为先，不能一概而论。
 - 接入：使用供应商插件的默认设置时，不需要写 `models.providers`。已保存的认证档案优先于环境变量，轮换密钥要更新档案。
-- 选型：用固定用例比较质量、成本、延迟和可靠性，回退模型也要通过同一组用例。
+- 选型：用固定用例比较质量、成本、延迟和可靠性，备用模型也要通过同一组用例。
 - 故障转移：先重试，再轮换档案，最后回退到其他模型。智能体有自己的主模型却没有写 `fallbacks` 时，不会回退。
 
 ### 4.5.2 最小闭环（可复制）
 
-按 [4.4.2](4.4_failover.md) 配置一个主模型和一个其他供应商的回退模型，再用下面的命令验收：
+按 [4.4.2](4.4_failover.md) 配置一个主模型和一个其他供应商的备用模型，再用下面的命令验收：
 
 ```bash
 openclaw config validate
@@ -34,4 +34,5 @@ openclaw gateway call models.probe --json --timeout 60000 --params '{"agentId":"
 
 ---
 
-> **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)。
+> [!NOTE]
+> 发现错误或有改进建议？欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)。

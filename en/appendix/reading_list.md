@@ -1,6 +1,6 @@
 ## Appendix G: Further Reading and References
 
-This section collects advanced reading on OpenClaw, theoretical papers, and related open source projects for further study.
+This appendix collects advanced reading on OpenClaw, theoretical papers, and related open source projects for further study.
 
 ### G.1 Core Official Resources
 

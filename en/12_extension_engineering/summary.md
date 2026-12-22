@@ -12,10 +12,10 @@
 
 ### 12.6.2 Self-Check
 
-- [ ] Is each plugin on the allowlist, and can you disable it with one command?
-- [ ] Are high-risk tools denied by default, and have you triggered one to confirm that it is blocked?
-- [ ] When a tool call fails, does the audit record show a failure or a success?
-- [ ] Can you reproduce and diagnose an extension-related failure with a fixed set of commands?
+- Is each plugin on the allowlist, and can you disable it with one command?
+- Are high-risk tools denied by default, and have you triggered one to confirm that it is blocked?
+- When a tool call fails, does the audit record show a failure or a success?
+- Can you reproduce and diagnose an extension-related failure with a fixed set of commands?
 
 ### 12.6.3 Coming Up Next
 

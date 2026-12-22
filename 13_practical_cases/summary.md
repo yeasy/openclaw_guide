@@ -2,16 +2,17 @@
 
 **先用一个智能体、一个入口和一个工具跑通并验证，再逐项加入权限、业务工具和自动化；每次只改一处，出了问题才能定位和回退。**
 
-### 要点回顾
+### 13.4.1 要点回顾
 
 - **飞书群助手（13.1）**：用 `tools.allow` 限定可用工具，用 `toolsBySender` 区分工程师与访客，用 Cron 作业定时投递摘要。
 - **客户支持智能体（13.2）**：PII 必须在智能体运行之前脱敏；人工升级不能只靠模型判断；Zendesk 等业务工具需要自行开发插件。
 - **垂直行业（13.3）**：差异主要在合规要求、人工审核环节、数据隔离和领域知识库。强制检查应放在出错时会拒绝执行的环节。
 
-### 下一步
+### 13.4.2 下一章预告
 
 [第十四章](../14_performance_cost/README.md)讨论性能与成本优化。
 
 ---
 
-> **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)。
+> [!NOTE]
+> 发现错误或有改进建议？欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)。

@@ -23,9 +23,9 @@
 
 ## 从哪里开始
 
-- **安装并完成首次对话** · 按[第 2 章](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/02_setup)安装和初始化，再按[第 3 章](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/03_minimal_loop)在控制台完成首次对话。
-- **理解运行机制** · 读[第 9 章 Gateway 控制平面与协议机制](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/09_gateway_protocol)和[第 10 章 Agent Loop 运行内核剖析](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/10_agent_loop)，理解 Gateway 如何处理请求、智能体如何调用工具。
-- **部署并运维** · 从[第 8 章 自动化与运维安全实践](https://yeasy.gitbook.io/openclaw_guide/di-er-bu-fen-jin-jie-shi-yong/08_automation_ops)和[第 11 章 可靠性与安全机制实现](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/11_reliability_security)入手，再用[第 15 章的故障排查决策树](https://yeasy.gitbook.io/openclaw_guide/di-si-bu-fen-shi-zhan-yu-you-hua-shen-du-zhi-nan/15_troubleshooting_trees)逐层定位问题。
+- **安装并完成首次对话** · 按[第二章](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/02_setup)安装和初始化，再按[第三章](https://yeasy.gitbook.io/openclaw_guide/di-yi-bu-fen-ji-chu-ru-men/03_minimal_loop)在控制台完成首次对话。
+- **理解运行机制** · 读[第九章 Gateway 控制平面与协议机制](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/09_gateway_protocol)和[第十章 Agent Loop 运行内核剖析](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/10_agent_loop)，理解 Gateway 如何处理请求、智能体如何调用工具。
+- **部署并运维** · 从[第八章 自动化与运维安全实践](https://yeasy.gitbook.io/openclaw_guide/di-er-bu-fen-jin-jie-shi-yong/08_automation_ops)和[第十一章 可靠性与安全机制实现](https://yeasy.gitbook.io/openclaw_guide/di-san-bu-fen-shi-xian-yuan-li-yu-gong-cheng-luo-di/11_reliability_security)入手，再用[第十五章的故障诊断决策树](https://yeasy.gitbook.io/openclaw_guide/di-si-bu-fen-shi-zhan-yu-you-hua-shen-du-zhi-nan/15_troubleshooting_trees)逐层定位问题。
 
 <details>
 
@@ -42,10 +42,10 @@
 ```mermaid
 graph LR
     START["开始"] --> Q{"你的角色？"}
-    Q -->|"个人玩家<br/>想快速用起来"| P1["第1章 概览<br/>→ 第2-3章 安装与首次会话<br/>→ 第5章 工具与技能<br/>→ 第7章 渠道接入"]
-    Q -->|"应用开发者<br/>想深度定制"| P2["第1-4章 基础<br/>→ 第5-7章 工具/记忆/多智能体<br/>→ 第12章 插件扩展"]
-    Q -->|"企业运维<br/>想生产部署"| P3["第2-3章 快速上手<br/>→ 第8章 自动化运维<br/>→ 第11章 可靠性与安全<br/>→ 第14-15章 优化与排障"]
-    Q -->|"架构师<br/>想理解原理"| P4["第1章 概览<br/>→ 第9-10章 Gateway与Agent Loop<br/>→ 第12章 扩展工程<br/>→ 第16章 AI生态集成"]
+    Q -->|"个人玩家<br/>想快速用起来"| P1["第一章 概览<br/>→ 第二、三章 安装与首次会话<br/>→ 第五章 工具与技能<br/>→ 第七章 渠道接入"]
+    Q -->|"应用开发者<br/>想深度定制"| P2["第一至四章 基础<br/>→ 第五至七章 工具/记忆/多智能体<br/>→ 第十二章 插件扩展"]
+    Q -->|"企业运维<br/>想生产部署"| P3["第二、三章 快速上手<br/>→ 第八章 自动化运维<br/>→ 第十一章 可靠性与安全<br/>→ 第十四、十五章 优化与排障"]
+    Q -->|"架构师<br/>想理解原理"| P4["第一章 概览<br/>→ 第九、十章 Gateway 与 Agent Loop<br/>→ 第十二章 扩展工程<br/>→ 第十六章 AI 生态集成"]
     P1 --> ADV["进阶：按需选读其余章节"]
     P2 --> ADV
     P3 --> ADV
@@ -69,10 +69,10 @@ graph LR
 
 | 部分 | 章节 | 内容概要 |
 |------|------|----------|
-| 第一部分：基础入门 | 第 1–4 章 | 全景概览、环境搭建、首次会话、配置与模型接入 |
-| 第二部分：进阶使用 | 第 5–8 章 | 工具与技能、上下文记忆、多智能体协作、自动化运维 |
-| 第三部分：实现原理与工程落地 | 第 9–12 章 | Gateway 协议、Agent Loop 内核、可靠性机制、插件扩展 |
-| 第四部分：实战与优化深度指南 | 第 13–16 章 | 实战案例、性能与成本优化、故障排查决策树、主流 AI 生态集成 |
+| 第一部分：基础入门 | 第一至四章 | 全景概览、环境搭建、首次会话、配置与模型接入 |
+| 第二部分：进阶使用 | 第五至八章 | 工具与技能、上下文记忆、多智能体协作、自动化运维 |
+| 第三部分：实现原理与工程落地 | 第九至十二章 | Gateway 协议、Agent Loop 内核、可靠性机制、插件扩展 |
+| 第四部分：实战与优化深度指南 | 第十三至十六章 | 实战案例、性能与成本优化、故障诊断决策树、主流 AI 生态集成 |
 | 附录 | — | 术语表、配置模板与样例、故障排查检查单、API 与 SDK 参考、命令速查手册、版本映射与升级指南、延伸阅读与参考资料、环境自检工具、命名演进史、快变事实核验表 |
 
 ## 推荐阅读

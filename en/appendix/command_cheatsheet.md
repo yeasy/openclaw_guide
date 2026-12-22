@@ -13,7 +13,7 @@ This appendix lists OpenClaw terminal CLI commands and chat slash commands for e
 | `openclaw tui` | Open the interactive terminal chat interface | [2.3](../02_setup/2.3_onboarding.md) |
 | `openclaw dashboard` | Open the web dashboard | [3.1](../03_minimal_loop/3.1_control_ui_webchat.md) |
 | `openclaw gateway restart` | Restart the Gateway service. Most configuration changes apply live or trigger an automatic restart, so you rarely need to run this yourself | [4.1](../04_config_models/4.1_config_system.md) |
-| `openclaw gateway stop` | Stop the Gateway service. Add `--force` in scripts and other non-interactive shells. Do not use this as the first step of a restart | — |
+| `openclaw gateway stop` | Stop the Gateway service. Add `--force` in scripts and other noninteractive shells. Do not use this as the first step of a restart | — |
 | `openclaw update` | Update to the latest version | [2.2](../02_setup/2.2_installation.md) |
 | `openclaw update status` | Show the current installation and update status | [2.2](../02_setup/2.2_installation.md) |
 | `openclaw update --dry-run` | Preview the update without installing it | [2.2](../02_setup/2.2_installation.md) |
@@ -71,7 +71,7 @@ This appendix lists OpenClaw terminal CLI commands and chat slash commands for e
 | `openclaw models set <provider/model-name>` | Change the default model | [4.3](../04_config_models/4.3_model_selection.md) |
 | `openclaw models status` | Check model configuration and authentication status | [4.2](../04_config_models/4.2_provider_access.md) |
 | `openclaw models status --probe` | Test provider authentication live. This sends real requests and may consume tokens | [4.2](../04_config_models/4.2_provider_access.md) |
-| `openclaw models auth add` | Add a provider authentication profile interactively | [4.2](../04_config_models/4.2_provider_access.md) |
+| `openclaw models auth add` | Add a provider auth profile interactively | [4.2](../04_config_models/4.2_provider_access.md) |
 | `openclaw models auth setup-token --provider <provider>` | Run the provider’s setup-token flow and save the token (requires an interactive terminal) | [4.2](../04_config_models/4.2_provider_access.md) |
 | `openclaw models auth paste-token --provider <provider>` | Paste a provider token. For API keys, use `models auth paste-api-key --provider <provider>` | [4.2](../04_config_models/4.2_provider_access.md) |
 

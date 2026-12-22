@@ -9,11 +9,11 @@
 - Model fallback has a limited scope. Models that a user selects manually, and agent primary models without `fallbacks`, do not fall back after a failure.
 - Tool policies determine whether a tool can be called, sandboxes determine where it runs, approvals determine whether it needs human confirmation first, and auditing records what was called. No single layer guarantees security.
 
-### 11.5.2 Self-Assessment
+### 11.5.2 Self-Check
 
-- [ ] Can you explain how the system handles an invalid key, a rate limit, and a billing failure, and where to find the evidence?
-- [ ] Can you trigger fallback through fault injection and check the failure reason and the resulting model in the logs?
-- [ ] Are high-risk tools denied by default, enabled only for controlled senders or agents, and quick to disable again?
+- Can you explain how the system handles an invalid key, a rate limit, and a billing failure, and where to find the evidence?
+- Can you trigger fallback through fault injection and check the failure reason and the resulting model in the logs?
+- Are high-risk tools denied by default, enabled only for controlled senders or agents, and quick to disable again?
 
 ### 11.5.3 Coming Up Next
 
@@ -22,4 +22,4 @@
 ---
 
 > [!NOTE]
-> Found an error or have a suggestion? Open an [Issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).
+> Found an error or have a suggestion? Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).

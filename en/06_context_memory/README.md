@@ -14,7 +14,7 @@ Each fails in its own way when misconfigured. Session keys that are too broad le
 - **[6.2 Building Context and Budgeting the Context Window](6.2_context_building.md)**: What makes up the context, what limits apply, and how to check actual usage.
 - **[6.3 How Memory Works: Writing, Retrieval, and Invalidation](6.3_memory_mechanism.md)**: What each memory file is for, how retrieval ranks results, and how to clean up outdated content.
 - **[6.4 Compaction and Pruning: Strategies for Condensing and Discarding Content](6.4_compaction_pruning.md)**: When long sessions prune tool results, when they compact history, and the default values involved.
-- **[6.5 Chapter Summary](summary.md)**: Conclusions, an end-to-end example, and a self-assessment.
+- **[6.5 Chapter Summary](summary.md)**: Key takeaways, an end-to-end example, and a self-check.
 
 ## Learning Objectives
 

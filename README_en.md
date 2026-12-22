@@ -1,4 +1,4 @@
-# OpenClaw: Beginner to Expert
+# OpenClaw Guide
 
 How to install OpenClaw, start a conversation, and maintain a running system. The full book is available in English and Chinese.
 
@@ -54,12 +54,12 @@ See [Chapter 2: Setup](en/02_setup/README.md) and [Chapter 3: First Conversation
 
 Choose a path that matches your role:
 
-| Role | Core Chapters | Est. Time | What You'll Achieve |
+| Role | Core Chapters | Est. Time | What You’ll Achieve |
 |------|--------------|-----------|-------------------|
-| Individual User | 1→2→3→5→7 | 3-4 hours | Build a personal WhatsApp/Telegram AI assistant |
-| App Developer | 1-7→12 | 8-10 hours | Develop custom tools, skills, and multi-agent systems |
-| Ops Engineer | 2→3→8→11→14→15 | 6-8 hours | Deploy to production, harden security, and troubleshoot |
-| Architect | 1→9→10→12→16 | 6-8 hours | Understand the internals and design enterprise agent architectures |
+| Individual User | 1→2→3→5→7 | 3–4 hours | Build a personal WhatsApp/Telegram AI assistant |
+| App Developer | 1–7→12 | 8–10 hours | Develop custom tools, skills, and multi-agent systems |
+| Ops Engineer | 2→3→8→11→14→15 | 6–8 hours | Deploy to production, harden security, and troubleshoot |
+| Architect | 1→9→10→12→16 | 6–8 hours | Understand the internals and design enterprise agent architectures |
 
 ## Related Books
 

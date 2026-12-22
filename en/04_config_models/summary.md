@@ -34,4 +34,5 @@ When both probes return a `status` of `ok`, run the fallback drill in [Section 4
 
 ---
 
-> **Found an error or have a suggestion?** Open an [Issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).
+> [!NOTE]
+> Found an error or have a suggestion? Open an [issue](https://github.com/yeasy/openclaw_guide/issues) or submit a [PR](https://github.com/yeasy/openclaw_guide/pulls).

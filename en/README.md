@@ -56,7 +56,7 @@ graph LR
 
 <summary>Reading Paths by Role</summary>
 
-| Role | Core Chapters | Estimated Time | What You'll Be Able to Do |
+| Role | Core Chapters | Estimated Time | What You’ll Be Able to Do |
 |------|---------|---------|------------|
 | Individual user | 1→2→3→5→7 | 3–4 hours | Build a personal AI assistant for WhatsApp or Telegram |
 | Application developer | 1–7→12 | 8–10 hours | Develop custom tools, skills, and multi-agent systems |

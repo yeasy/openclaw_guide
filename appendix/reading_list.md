@@ -1,6 +1,6 @@
 ## 附录 G：延伸阅读与参考资料
 
-本节整理了 OpenClaw 相关的进阶阅读材料、理论论文以及周边开源项目，供进一步深入学习。
+本附录整理了 OpenClaw 相关的进阶阅读材料、理论论文以及周边开源项目，供进一步深入学习。
 
 ### G.1 官方核心资料
 
@@ -12,8 +12,8 @@
 - 关键模块文档：
   - [快速开始 (Getting Started)](https://docs.openclaw.ai/start/getting-started)
   - [初始化配置 (Onboard)](https://docs.openclaw.ai/start/wizard)
-  - [CLI 命令: Health](https://docs.openclaw.ai/cli/health)
-  - [CLI 命令: Status](https://docs.openclaw.ai/cli/status)
+  - [CLI 命令：Health](https://docs.openclaw.ai/cli/health)
+  - [CLI 命令：Status](https://docs.openclaw.ai/cli/status)
   - [架构设计 (Gateway Architecture)](https://docs.openclaw.ai/concepts/architecture)
   - [内置工具 (Tools)](https://docs.openclaw.ai/tools)
   - [模型供应商 (Model Providers)](https://docs.openclaw.ai/providers)
@@ -93,9 +93,9 @@
 
 ### G.8 [第十一章](../11_reliability_security/README.md)参考资料
 
-- 配置 models: https://docs.openclaw.ai/gateway/configuration-reference#models
-- Multi-agent sandbox tools: https://docs.openclaw.ai/tools/multi-agent-sandbox-tools
-- Models 命令: https://docs.openclaw.ai/cli/models
-- Model Failover: https://docs.openclaw.ai/concepts/model-failover
-- Security: https://docs.openclaw.ai/gateway/security
-- Tools: https://docs.openclaw.ai/tools
+- 配置 models：https://docs.openclaw.ai/gateway/configuration-reference#models
+- Multi-agent sandbox tools：https://docs.openclaw.ai/tools/multi-agent-sandbox-tools
+- Models 命令：https://docs.openclaw.ai/cli/models
+- Model Failover：https://docs.openclaw.ai/concepts/model-failover
+- Security：https://docs.openclaw.ai/gateway/security
+- Tools：https://docs.openclaw.ai/tools

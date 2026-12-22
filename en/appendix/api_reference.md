@@ -49,4 +49,4 @@ External applications connect through the Gateway protocol. For client packages 
 2. Wrap the calls in the application layer. Retain the request ID and the reconciliation fields listed in Section D.3.
 3. Finally, incorporate fallback, retry, timeout, and audit procedures into a single operations runbook.
 
-Verify configuration and sandbox behavior directly, even if you remember what the documentation says. Use `openclaw config schema` / `openclaw config validate` to check the schema and `openclaw sandbox explain --json` to confirm the effective sandbox and tool restrictions for the current agent or session. This helps you avoid mistaking configuration problems for defects in the application code.
+Check the actual configuration and sandbox behavior instead of relying on memory. Use `openclaw config schema` / `openclaw config validate` to check the schema and `openclaw sandbox explain --json` to confirm the effective sandbox and tool restrictions for the current agent or session. This helps you avoid mistaking configuration problems for defects in the application code.

@@ -13,4 +13,4 @@ The appendices provide practical references for day-to-day development and opera
 - **[Further Reading and References](reading_list.md)** recommends resources for deeper study.
 - **[Environment Check Tool](env_check.md)** quickly checks local runtime dependencies and basic network connectivity.
 - **[OpenClaw Naming History](naming_history.md)** explains when and why the project changed its name and where the old names still appear.
-- **[Verification Checklist for Frequently Changing Facts](volatile_facts.md)** lists where to verify details that change frequently, including models, Node versions, CLI behavior, pricing, and release workflows.
+- **[Verification Checklist for Rapidly Changing Facts](volatile_facts.md)** lists where to verify details that change frequently, including models, Node versions, CLI behavior, pricing, and release workflows.
