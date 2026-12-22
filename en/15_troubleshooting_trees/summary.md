@@ -1,17 +1,23 @@
 ## 15.3 Chapter Summary
 
-The decision trees cover six common sources of trouble in OpenClaw deployments, from startup and message delivery to model calls, tool execution, session memory, and degraded performance.
+**Find the layer where the failure occurs, gather evidence with commands, change one thing at a time, and verify the fix with a real request.**
 
 ### Key Points
 
-- **Branching diagnosis**: Each decision tree branches by symptom to narrow down the cause step by step. Key branches include commands for gathering evidence and lead to specific remedies.
-- **Start with `openclaw doctor`**: Use `doctor` to validate, migrate, and repair configurations. The `--deep` option primarily adds scans for additional Gateway installations and system services. It does not provide a one-click, in-depth diagnosis of every problem.
-- **High concurrency**: Concurrency limits, connection pool exhaustion, queue backlogs, and cascading failures require dedicated diagnostic paths. Pay particular attention to rate-limiting settings and circuit breakers.
-- **Prioritize prevention**: Run `openclaw doctor` and `openclaw status --all` weekly, monitor latency and error rates daily, and audit logs and permissions monthly. Use `doctor --deep` / `gateway status --deep` when you suspect duplicate services or leftover system-level components.
+- **Layered diagnosis** (15.1): Check startup, message intake, model calls, tool execution, sessions and memory, and performance in that order. Do not move on until the current layer passes. The symptom and its cause may be in different layers.
+- **Failures under high concurrency** (15.2): Start from the error code. For a 429, distinguish a rate limit from an exhausted balance. When a queue backs up, reduce the load first and do not extend timeouts. After the fix, check whether a backlog remains.
+
+### Self-Check Questions
+
+1. When a bot does not reply, which command tells you whether the message reached the Gateway?
+2. Why does a normal result from `openclaw models status` not prove that the model works? How can you test the credentials while the Gateway is running?
+3. If a tool does not appear in `/tools verbose`, which settings should you check?
+4. If two users’ conversations are getting mixed up, which session setting should you check?
+5. When a queue keeps growing, why should you not extend timeouts first?
 
 ### Next Steps
 
-[Chapter 16: Integrating with Major AI Ecosystems](../16_claude_ecosystem/README.md) covers how to connect Claude, OpenAI, and local models, as well as how to coordinate multiple agents. The appendices provide a command reference and a troubleshooting checklist.
+[Chapter 16](../16_claude_ecosystem/README.md) covers how to connect Claude, OpenAI, and local models, and how multiple agents work together.
 
 ---
 

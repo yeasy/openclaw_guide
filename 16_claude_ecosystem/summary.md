@@ -1,18 +1,18 @@
 ## 16.4 本章小结
 
-本章介绍了 OpenClaw 与主流 AI 生态的集成要点，涵盖 Claude 模型接入、MCP 工具扩展、多智能体协作编排，以及 OpenAI 与本地模型（Ollama）的接入实践。
+**接入不同生态时，模型引用的写法是统一的，凭据、计费、思考默认值、上下文设置和审批范围则因供应商与接入路径而异，应分别核对。**
 
-### 关键结论
-
-- **模型接入的落点在配置**：Claude 模型通过 `provider/model` 标识符接入，大多数场景下 `openclaw onboard` 完成认证后只需指定 `agents.defaults.model`，无需手动写 `models.providers`。
-- **MCP 是工具扩展的标准路径**：通过 stdio 或 Streamable HTTP 接入外部 MCP 服务器；SSE 主要用于旧远程 MCP 兼容。MCP 工具与 OpenClaw 内置工具并行存在，由模型推理阶段统一调度。
-- **多智能体协作有两种架构路径**：基于 `agentId`、`accountId`、`bindings` 的确定性路由适合业务域分工，基于 `sessions_spawn` 的任务委托适合专家协作；两者可组合使用。
-- **Agent SDK 与 OpenClaw 互补**：Agent SDK 侧重编排逻辑开发，OpenClaw 侧重运行平台管控（渠道接入、安全审批、会话管理），生产系统中可通过 MCP、已安装启用的 ACP/acpx backend 或受信插件接入 Agent SDK 应用；默认 Codex 路径仍是原生 Codex app-server `/codex`，OpenAI/Codex 认证路径统一使用 `openai/*` 模型标识。
-- **多生态混合是生产常态**：OpenAI 通过原生 OpenAI/Codex/Azure 路由接入，OpenAI-compatible 仅用于通用代理或本地兼容端点；Ollama 本地模型适合隐私优先或离线兜底场景；不同生态可按任务复杂度和成本要求灵活组合。
+- **Claude 接入**：API Key 按量计费，适合共享的生产自动化和面向客户的产品；Claude CLI 复用本机登录并计入订阅额度，Claude Code 自带的工具不经过 OpenClaw 的执行审批。
+- **思考强度**：OpenClaw 的默认值因型号而异，且与 API 默认值不完全相同；Opus 5.5 与 Fable 不能关闭思考。
+- **MCP 工具**：通过 stdio 或 Streamable HTTP 接入，与内置工具受同一套工具策略约束；沙箱会话须另行放行。
+- **多智能体协作**：`bindings` 负责消息分工，`sessions_spawn` 负责任务委托。跨智能体委托须配置 `allowAgents`，嵌套深度与超时应由配置限定。
+- **Agent SDK**：用于在应用中编排 Claude 智能体，可经 MCP、ACP 或受信插件接入 OpenClaw。
+- **OpenAI 与 Ollama**：OpenAI 模型统一使用 `openai/*`，Azure 聊天使用专门的供应商；Ollama 使用原生地址，并显式设置 `num_ctx`。
+- **混合部署**：敏感数据只能在本地处理时，不要配置云端回退。
 
 ### 下一步
 
-附录提供术语表、配置模板、故障排查检查单和命令速查手册，供日常开发与运维快速查阅。
+附录提供术语表、配置模板、故障排查检查单和命令速查手册。
 
 ---
 

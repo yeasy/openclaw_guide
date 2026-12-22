@@ -1,13 +1,11 @@
 # Chapter 15 Troubleshooting Decision Trees
 
-The decision trees in this chapter help operators trace common OpenClaw failures from symptoms to causes and choose the appropriate remedy.
+When a bot stops replying, a tool fails, or responses slow down, one symptom can have many causes. The decision trees in this chapter link symptoms to specific diagnostic commands and fixes, so you can narrow the search.
 
-> Quick reference: [Appendix C, Troubleshooting Checklist](../appendix/troubleshooting_checklist.md) provides a reference table organized by failure type. [Appendix E, Command Cheat Sheet](../appendix/command_cheatsheet.md) lists the full syntax for all diagnostic commands.
+> Quick reference: [Appendix C, Troubleshooting Checklist](../appendix/troubleshooting_checklist.md) lists checks by failure type, and [Appendix E, Command Quick Reference](../appendix/command_cheatsheet.md) lists the diagnostic commands.
 
 ## Chapter Overview
 
-This chapter includes the following sections:
-
-- **[15.1 Diagnosing Common Failures by Layer](15.1_diagnostic_decision_trees.md)** covers diagnostic paths through the system’s layers for six types of problems: startup failures, message reception, model calls, tool execution, session memory, and performance degradation.
-- **[15.2 Decision Trees and Optimization Guide for High-Concurrency Failures](15.2_high_concurrency_diagnosis.md)** addresses problems specific to high concurrency, including concurrency limits, connection pool exhaustion, queue backlogs, and cascading failures.
-- **[15.3 Chapter Summary](summary.md)** reviews diagnostic best practices and provides a self-assessment checklist.
+- **[15.1 Diagnosing Common Problems by Layer](15.1_diagnostic_decision_trees.md)**: Decision trees for six layers: startup, message intake, model calls, tool execution, sessions and memory, and performance.
+- **[15.2 Diagnostic Decision Tree and Optimization Guide for High Concurrency](15.2_high_concurrency_diagnosis.md)**: Paths for handling rate limits, authentication failures, exhausted budgets, queue backlogs, and resource bottlenecks.
+- **[15.3 Chapter Summary](summary.md)**: Conclusions from each section and self-check questions.

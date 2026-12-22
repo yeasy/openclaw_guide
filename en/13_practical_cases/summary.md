@@ -1,19 +1,16 @@
 ## 13.4 Chapter Summary
 
-The Feishu group assistant and customer support agent illustrate how to deploy OpenClaw in stages. The industry comparison highlights the additional constraints that apply as a basic workflow moves into production.
+**Get one agent, one entry point, and one tool working and verified first. Then add permissions, application tools, and automation one at a time. Change one thing per step so that you can locate and undo problems.**
 
 ### Key Takeaways
 
-Both case studies follow the same approach. First, define a minimal end-to-end workflow and establish what you can verify. Then add capabilities one layer at a time. The `openclaw.json` snippets are design outlines. Before deploying them, validate them against your actual plugins, channel accounts, and schema. Specifically:
-
-- **Incremental configuration**: Start with one agent and one channel. Address one concern at a time (permissions, tools, auditing, or fallback behavior) so you can verify and roll back each change independently.
-- **Tool policy safeguards**: Use `tools.deny`/`tools.allow` and `toolsBySender` for fine-grained access control. Deny write operations by default and enable them as needed (see [11.4 Guardrails](../11_reliability_security/11.4_guardrails.md)).
-- **Model tiers**: Balance cost and quality by using lightweight models for simple tasks (FAQs and data extraction) and high-capability models for complex tasks (complaint handling and diagnostic reasoning). See [Chapter 14](../14_performance_cost/README.md).
-- **Industry adaptation**: Four areas account for the main differences between general and industry-specific designs (compliance review, human review checkpoints, data isolation granularity, and domain knowledge bases). See [Section 13.3](13.3_vertical_industry_cases.md).
+- **Feishu group assistant (13.1)**: Use `tools.allow` to limit the available tools, `toolsBySender` to separate engineers from guests, and a cron job to deliver summaries on schedule.
+- **Customer support agent (13.2)**: Mask PII before the agent runs. Do not rely on the model alone for escalation. Application tools such as Zendesk require your own plugins.
+- **Industry applications (13.3)**: The main differences lie in compliance requirements, human review points, data isolation, and domain knowledge bases. Put mandatory checks where a failure blocks the action.
 
 ### Next Steps
 
-[Chapter 14](../14_performance_cost/README.md) covers performance and cost optimization strategies in depth. [Chapter 15](../15_troubleshooting_trees/README.md) provides troubleshooting decision trees. [Chapter 16](../16_claude_ecosystem/README.md) explores deeper integration with the Claude ecosystem.
+[Chapter 14](../14_performance_cost/README.md) covers performance and cost optimization.
 
 ---
 
