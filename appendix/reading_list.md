@@ -82,7 +82,7 @@
 - 工具结果裁剪配置：https://docs.openclaw.ai/gateway/config-agents/heartbeat-compaction-and-streaming
 - Session 裁剪概念：https://docs.openclaw.ai/concepts/session-pruning
 - 记忆机制：https://docs.openclaw.ai/concepts/memory
-- 压缩与记忆刷新：https://docs.openclaw.ai/concepts/compaction
+- 压缩与记忆刷写：https://docs.openclaw.ai/concepts/compaction
 - 记忆配置参考：https://docs.openclaw.ai/reference/memory-config
 
 ### G.7 [第九章](../09_gateway_protocol/README.md)参考资料
