@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 556" width="720" height="556" role="img" aria-labelledby="ch09-ws-handshake-t ch09-ws-handshake-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch09-ws-handshake-t">WebSocket 握手与 challenge-response 认证流程</title>
+<desc id="ch09-ws-handshake-d">客户端发起 WebSocket Upgrade，只建立传输层。随后认证：Gateway 发出带 nonce 与 ts 的 connect.challenge；客户端生成或读取设备身份，用私钥签名，再发送 connect 请求，内含协议版本、角色、凭据和设备签名；Gateway 依次校验协议版本、角色、来源、设备签名、连接凭据和配对状态。校验通过时返回 hello-ok，连接可用于业务请求；未通过时返回错误码，如 PROTOCOL_MISMATCH。</desc>
+<defs><marker id="ch09-ws-handshake-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch09-ws-handshake-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="556" fill="#FFFFFF"/>
+<path d="M258 50V546" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M584 50V546" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="163" y="10" width="190" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="258" y="35" font-size="13.5" font-weight="600" text-anchor="middle">Control UI / 原生客户端</text>
+<rect x="489" y="10" width="190" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="584" y="35" font-size="13.5" font-weight="600" text-anchor="middle">Gateway</text>
+<rect x="8" y="62" width="704" height="50" rx="8" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="22" y="92" font-size="13.5" font-weight="600">建立传输层</text>
+<rect x="8" y="120" width="704" height="238" rx="8" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="22" y="150" font-size="13.5" font-weight="600">认证</text>
+<text x="22" y="170" font-size="12.5" fill="#525252">握手默认限时 30 秒</text>
+<rect x="8" y="366" width="704" height="102" rx="8" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="22" y="396" font-size="13.5" font-weight="600">校验通过</text>
+<text x="22" y="416" font-size="12.5" fill="#525252">连接可用于业务请求</text>
+<rect x="8" y="476" width="704" height="68" rx="8" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="22" y="506" font-size="13.5" font-weight="600">校验未通过</text>
+<path d="M258 50V546" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M584 50V546" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M260 97L582 97" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch09-ws-handshake-a)"/>
+<text x="421" y="89" font-size="13" text-anchor="middle">WebSocket Upgrade</text>
+<path d="M582 154L260 154" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch09-ws-handshake-a)"/>
+<text x="421" y="146" font-size="13" text-anchor="middle">connect.challenge（nonce、ts）</text>
+<rect x="156" y="168" width="204" height="48" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="258" y="189" font-size="13" text-anchor="middle">生成或读取设备身份</text>
+<text x="258" y="207" font-size="13" text-anchor="middle">用私钥签名</text>
+<path d="M260 250L582 250" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch09-ws-handshake-a)"/>
+<text x="421" y="242" font-size="13" text-anchor="middle">connect（协议版本、角色、凭据、设备签名）</text>
+<rect x="474" y="264" width="220" height="66" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="584" y="285" font-size="13" text-anchor="middle">依次校验</text>
+<text x="584" y="303" font-size="13" text-anchor="middle">协议版本、角色、来源、</text>
+<text x="584" y="321" font-size="13" text-anchor="middle">设备签名、凭据、配对状态</text>
+<path d="M582 402L260 402" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch09-ws-handshake-a)"/>
+<text x="421" y="394" font-size="13" text-anchor="middle">hello-ok</text>
+<path d="M260 442L582 442" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch09-ws-handshake-a)"/>
+<text x="421" y="434" font-size="13" text-anchor="middle">业务请求，如 status、chat.send</text>
+<path d="M582 518L260 518" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch09-ws-handshake-r)"/>
+<text x="421" y="510" font-size="13" text-anchor="middle">错误码，如 PROTOCOL_MISMATCH</text>
+</svg>

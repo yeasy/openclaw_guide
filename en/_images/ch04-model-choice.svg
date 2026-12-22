@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-labelledby="ch04-model-choice-t ch04-model-choice-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch04-model-choice-t">Decision tree for choosing a model</title>
+<desc id="ch04-model-choice-d">Start with task complexity. For simple Q&amp;A or chat, use a low-latency model such as openai/gpt-6-luna. For moderate reasoning or tool calling, use openai/gpt-6.1-sol or anthropic/claude-sonnet-5-5. For complex reasoning or code generation, check whether cost matters. If it does, use anthropic/claude-sonnet-5-5 with a higher thinking level. If not, use openai/gpt-6-astra or anthropic/claude-opus-5-5. Test the choice against your own cases, then set it as the default primary model and configure a fallback chain.</desc>
+<defs><marker id="ch04-model-choice-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch04-model-choice-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="424" fill="#FFFFFF"/>
+<path d="M198 12H342L358 37L342 62H198L182 37Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="270" y="42" text-anchor="middle">Task complexity?</text>
+<path d="M476 134H604L620 159L604 184H476L460 159Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="540" y="164" text-anchor="middle">Cost-sensitive?</text>
+<path d="M182 37L98 37Q90 37 90 45L90 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M270 62L270 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M358 37L532 37Q540 37 540 45L540 133" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="34" y="87.5" width="112" height="21" fill="#FFFFFF"/>
+<text x="90" y="102.5" font-size="12.5" text-anchor="middle" fill="#393939">simple Q&amp;A, chat</text>
+<rect x="186.438" y="87.5" width="167.125" height="21" fill="#FFFFFF"/>
+<text x="270" y="102.5" font-size="12.5" text-anchor="middle" fill="#393939">moderate reasoning, tools</text>
+<rect x="462.562" y="87.5" width="154.875" height="21" fill="#FFFFFF"/>
+<text x="540" y="102.5" font-size="12.5" text-anchor="middle" fill="#393939">complex reasoning, code</text>
+<path d="M460 159L455 159Q450 159 450 167L450 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M620 159L625 159Q630 159 630 167L630 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="433.812" y="187.5" width="32.375" height="21" fill="#FFFFFF"/>
+<text x="450" y="202.5" font-size="12.5" text-anchor="middle" fill="#393939">yes</text>
+<rect x="616.875" y="187.5" width="26.25" height="21" fill="#FFFFFF"/>
+<text x="630" y="202.5" font-size="12.5" text-anchor="middle" fill="#393939">no</text>
+<rect x="4" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="90" y="254" font-size="12.5" text-anchor="middle">Low-latency model</text>
+<text x="90" y="274" font-size="12.5" text-anchor="middle">such as openai/gpt-6-luna</text>
+<rect x="184" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="270" y="254" font-size="12.5" text-anchor="middle">openai/gpt-6.1-sol</text>
+<text x="270" y="274" font-size="12.5" text-anchor="middle">anthropic/claude-sonnet-5-5</text>
+<rect x="364" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="450" y="254" font-size="12.5" text-anchor="middle">anthropic/claude-sonnet-5-5</text>
+<text x="450" y="274" font-size="12.5" text-anchor="middle">Higher thinking level</text>
+<rect x="544" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="630" y="254" font-size="12.5" text-anchor="middle">openai/gpt-6-astra</text>
+<text x="630" y="274" font-size="12.5" text-anchor="middle">anthropic/claude-opus-5-5</text>
+<path d="M90 288L90 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M270 288L270 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M450 288L450 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M630 288L630 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="4" y="318" width="712" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="343" text-anchor="middle">Test against your own cases</text>
+<path d="M360 358L360 377" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="150" y="378" width="420" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="403" text-anchor="middle">Set as default primary, then configure the fallback chain</text>
+</svg>

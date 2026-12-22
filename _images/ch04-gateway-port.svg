@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 132" width="720" height="132" role="img" aria-labelledby="ch04-gateway-port-t ch04-gateway-port-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch04-gateway-port-t">Gateway 端口的取值顺序</title>
+<desc id="ch04-gateway-port-d">从左到右依次查找，取第一个有值的来源：命令行参数 --port，未指定时看环境变量 OPENCLAW_GATEWAY_PORT，未设置时看配置文件的 gateway.port，仍未设置时用内置默认值 18789。</desc>
+<defs><marker id="ch04-gateway-port-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch04-gateway-port-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="132" fill="#FFFFFF"/>
+<text x="10" y="22" font-size="13" font-weight="600">优先级高</text>
+<text x="710" y="22" font-size="13" font-weight="600" text-anchor="end">优先级低</text>
+<path d="M84 18L652 18" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-gateway-port-a)"/>
+<rect x="265.5" y="7.5" width="189" height="21" fill="#FFFFFF"/>
+<text x="360" y="22.5" font-size="12.5" text-anchor="middle" fill="#393939">依次查找，取第一个有值的来源</text>
+<rect x="8" y="52" width="110" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="63" y="78.5" font-weight="600" text-anchor="middle">命令行参数</text>
+<text x="63" y="99.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle" fill="#525252">--port</text>
+<path d="M118 84L183 84" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-gateway-port-a)"/>
+<text x="148" y="76.5" font-size="12.5" text-anchor="middle" fill="#393939">未指定</text>
+<rect x="184" y="52" width="172" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="270" y="78.5" font-weight="600" text-anchor="middle">环境变量</text>
+<text x="270" y="99.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle" fill="#525252">OPENCLAW_GATEWAY_PORT</text>
+<path d="M356 84L419 84" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-gateway-port-a)"/>
+<text x="385" y="76.5" font-size="12.5" text-anchor="middle" fill="#393939">未设置</text>
+<rect x="420" y="52" width="118" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="479" y="78.5" font-weight="600" text-anchor="middle">配置文件</text>
+<text x="479" y="99.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle" fill="#525252">gateway.port</text>
+<path d="M538 84L601 84" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-gateway-port-a)"/>
+<text x="567" y="76.5" font-size="12.5" text-anchor="middle" fill="#393939">未设置</text>
+<rect x="602" y="52" width="108" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="656" y="78.5" font-weight="600" text-anchor="middle">内置默认值</text>
+<text x="656" y="99.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle" fill="#525252">18789</text>
+</svg>

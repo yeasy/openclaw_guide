@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272" role="img" aria-labelledby="ch12-plugin-lifecycle-t ch12-plugin-lifecycle-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch12-plugin-lifecycle-t">The plugin lifecycle from discovery to runtime dispatch</title>
+<desc id="ch12-plugin-lifecycle-d">The first two steps only read the manifest and run no plugin code. Discover: collect candidates from load.paths, the workspace, the global directory, and bundled plugins. Validate: check the configuration against the schema in the manifest; a broken manifest or schema fails. The last three steps run plugin code inside the Gateway process. Load: resolve the entry point, with local TypeScript going through Jiti; entry points outside the root or in world-writable directories are rejected. Register: call register(api) and write to the plugin registry; tools not declared in the manifest are rejected. Run: dispatch handlers at each hook point.</desc>
+<defs><marker id="ch12-plugin-lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch12-plugin-lifecycle-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="272" fill="#FFFFFF"/>
+<rect x="10" y="10" width="274" height="252" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="32" font-size="13" font-weight="600">Reads the manifest, runs no code</text>
+<rect x="296" y="10" width="414" height="252" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="310" y="32" font-size="13" font-weight="600">Runs plugin code in the Gateway process</text>
+<rect x="20" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="79" y="69.7" font-size="13.5" font-weight="600" text-anchor="middle">1 Discover</text>
+<text x="79" y="88.7" font-size="12" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">load.paths</tspan></text>
+<text x="79" y="107.7" font-size="12" text-anchor="middle">Workspace, global</text>
+<text x="79" y="126.7" font-size="12" text-anchor="middle">directory, bundled</text>
+<path d="M138 94L151 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="152" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="211" y="79.2" font-size="13.5" font-weight="600" text-anchor="middle">2 Validate</text>
+<text x="211" y="98.2" font-size="12" text-anchor="middle">Check the config</text>
+<text x="211" y="117.2" font-size="12" text-anchor="middle">against its schema</text>
+<path d="M270 94L305 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="152" y="184" width="118" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="211" y="207.9" font-size="12.5" text-anchor="middle">Broken manifest</text>
+<text x="211" y="224.9" font-size="12.5" text-anchor="middle">or schema: fails</text>
+<path d="M211 140L211 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-r)"/>
+<rect x="306" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="365" y="79.2" font-size="13.5" font-weight="600" text-anchor="middle">3 Load entry</text>
+<text x="365" y="98.2" font-size="12" text-anchor="middle">Local TypeScript</text>
+<text x="365" y="117.2" font-size="12" text-anchor="middle">goes through Jiti</text>
+<path d="M424 94L437 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="306" y="184" width="118" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="365" y="207.9" font-size="12.5" text-anchor="middle">Unsafe path or</text>
+<text x="365" y="224.9" font-size="12.5" text-anchor="middle">directory: rejected</text>
+<path d="M365 140L365 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-r)"/>
+<rect x="438" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="497" y="69.7" font-size="13.5" font-weight="600" text-anchor="middle">4 Register</text>
+<text x="497" y="88.7" font-size="12" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">register(api)</tspan></text>
+<text x="497" y="107.7" font-size="12" text-anchor="middle">Tools, hooks, and</text>
+<text x="497" y="126.7" font-size="12" text-anchor="middle">channels to registry</text>
+<path d="M556 94L569 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="438" y="184" width="118" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="497" y="207.9" font-size="12.5" text-anchor="middle">Tool not in the</text>
+<text x="497" y="224.9" font-size="12.5" text-anchor="middle">manifest: rejected</text>
+<path d="M497 140L497 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-r)"/>
+<rect x="570" y="48" width="130" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="635" y="79.2" font-size="13.5" font-weight="600" text-anchor="middle">5 Run</text>
+<text x="635" y="98.2" font-size="12" text-anchor="middle">Dispatch handlers</text>
+<text x="635" y="117.2" font-size="12" text-anchor="middle">at each hook point</text>
+</svg>

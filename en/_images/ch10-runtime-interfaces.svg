@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="ch10-runtime-interfaces-t ch10-runtime-interfaces-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch10-runtime-interfaces-t">How OpenClaw relates to the built-in runtime</title>
+<desc id="ch10-runtime-interfaces-d">Both parts run inside the Gateway process. On the left are the Gateway and runner, and on the right is the built-in runtime. When the session queue releases a run, createAgentSession() creates an AgentSession with the system prompt and the tools left after policy filtering. ModelRegistry gives model information to model calls, while the runner handles auth profile rotation and model fallback. The inference loop goes back and forth with the model and tools. subscribeEmbeddedAgentSession() passes events to the event bridge, which turns them into Gateway events and channel messages.</desc>
+<defs><marker id="ch10-runtime-interfaces-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch10-runtime-interfaces-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="372" fill="#FFFFFF"/>
+<rect x="10" y="10" width="254" height="352" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="32" font-size="13" font-weight="600">Gateway and runner</text>
+<rect x="470" y="10" width="240" height="352" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="484" y="32" font-size="13" font-weight="600">Built-in runtime</text>
+<rect x="24" y="44" width="226" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="137" y="62.9" font-size="13.5" font-weight="600" text-anchor="middle">Auth, routing, session queue</text>
+<text x="137" y="79.9" font-size="12.5" text-anchor="middle" fill="#525252">Serial within a session</text>
+<rect x="24" y="96" width="226" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="137" y="114.9" font-size="13.5" font-weight="600" text-anchor="middle">System prompt</text>
+<text x="137" y="131.9" font-size="12.5" text-anchor="middle" fill="#525252">Built at session start</text>
+<rect x="24" y="148" width="226" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="137" y="166.9" font-size="13.5" font-weight="600" text-anchor="middle">Tools</text>
+<text x="137" y="183.9" font-size="12.5" text-anchor="middle" fill="#525252">Filtered by policy</text>
+<rect x="24" y="216" width="226" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="137" y="234.9" font-size="13.5" font-weight="600" text-anchor="middle">Models and auth profiles</text>
+<text x="137" y="251.9" font-size="12.5" text-anchor="middle" fill="#525252">Rotation and fallback</text>
+<rect x="24" y="302" width="226" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="137" y="320.9" font-size="13.5" font-weight="600" text-anchor="middle">Event bridge</text>
+<text x="137" y="337.9" font-size="12.5" text-anchor="middle" fill="#525252">To Gateway events, messages</text>
+<rect x="484" y="44" width="212" height="150" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="590" y="123.5" font-size="13.5" font-weight="600" text-anchor="middle">AgentSession</text>
+<rect x="484" y="216" width="94" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="531" y="243.6" font-size="13" text-anchor="middle">Model calls</text>
+<rect x="602" y="216" width="94" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="649" y="243.6" font-size="13" text-anchor="middle">Tool runs</text>
+<rect x="484" y="302" width="212" height="46" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="590" y="329.6" font-size="13.5" font-weight="600" text-anchor="middle">Inference loop</text>
+<path d="M590 194L590 301" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)"/>
+<path d="M531 263L531 301" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)" marker-start="url(#ch10-runtime-interfaces-a)"/>
+<path d="M649 263L649 301" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)" marker-start="url(#ch10-runtime-interfaces-a)"/>
+<path d="M250 67L483 67" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)"/>
+<rect x="288.8" y="57.5" width="156.5" height="19" fill="#FFFFFF"/>
+<text x="367" y="71.4" font-size="12.5" text-anchor="middle" fill="#393939"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">createAgentSession()</tspan></text>
+<path d="M250 119L483 119" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)"/>
+<rect x="340.9" y="109.5" width="52.3" height="19" fill="#FFFFFF"/>
+<text x="367" y="123.4" font-size="12.5" text-anchor="middle" fill="#393939">Prompt</text>
+<path d="M250 171L483 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)"/>
+<rect x="331.1" y="161.5" width="71.8" height="19" fill="#FFFFFF"/>
+<text x="367" y="175.4" font-size="12.5" text-anchor="middle" fill="#393939">Inject tools</text>
+<path d="M250 239L483 239" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)"/>
+<rect x="314.0" y="229.5" width="105.9" height="19" fill="#FFFFFF"/>
+<text x="367" y="243.4" font-size="12.5" text-anchor="middle" fill="#393939"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ModelRegistry</tspan></text>
+<path d="M484 325L251 325" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-runtime-interfaces-a)"/>
+<rect x="299.6" y="307.5" width="134.8" height="35" fill="#FFFFFF"/>
+<text x="367" y="321.4" font-size="12.5" text-anchor="middle" fill="#393939"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">subscribeEmbedded</tspan></text>
+<text x="367" y="337.4" font-size="12.5" text-anchor="middle" fill="#393939"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">AgentSession()</tspan></text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" width="720" height="408" role="img" aria-labelledby="ch11-cooldown-states-t ch11-cooldown-states-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch11-cooldown-states-t">认证档案冷却与禁用的状态迁移</title>
+<desc id="ch11-cooldown-states-d">正常的 profile 请求失败后，按失败类型处理。限流：冷却到供应商给出的时间，没有给出则不冷却。认证失败、超时等：按窗口内失败次数，第 1 次冷却 30 秒，第 2 次 1 分钟，第 3 次及以上 5 分钟。计费与永久认证失败：禁用 10 分钟。过载、服务器错误和请求格式错误：不计入冷却。冷却或禁用期间，该 profile 在轮换时排到末尾。到期后由探针或后续请求再试：成功则恢复正常，失败则重新按类型处理。</desc>
+<defs><marker id="ch11-cooldown-states-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch11-cooldown-states-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="408" fill="#FFFFFF"/>
+<rect x="34" y="26" width="136" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="102" y="48.5" font-size="13" text-anchor="middle">正常的 profile</text>
+<rect x="230" y="26" width="120" height="36" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="290" y="48.5" font-size="13" text-anchor="middle">请求失败</text>
+<path d="M422.8 24H537.2L550 44L537.2 64H422.8L410 44Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="480" y="48.5" font-size="13" text-anchor="middle">失败类型？</text>
+<path d="M170 44L229 44" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<path d="M350 44L409 44" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<path d="M480 64L480 86" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M111 86L609 86" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M111 86L111 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<rect x="34" y="108" width="154" height="132" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="111" y="136.4" font-size="13.5" font-weight="600" text-anchor="middle">限流</text>
+<path d="M46 156H176" stroke="#DDE1E6"/>
+<text x="111" y="182.4" font-size="12.5" text-anchor="middle">冷却到供应商</text>
+<text x="111" y="202.4" font-size="12.5" text-anchor="middle">给出的时间</text>
+<text x="111" y="222.4" font-size="12.5" text-anchor="middle" fill="#525252">未给出则不冷却</text>
+<path d="M111 240L111 267" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<path d="M277 86L277 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<rect x="200" y="108" width="154" height="132" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="277" y="136.4" font-size="13.5" font-weight="600" text-anchor="middle">认证失败、超时等</text>
+<path d="M212 156H342" stroke="#DDE1E6"/>
+<text x="277" y="182.4" font-size="12.5" text-anchor="middle">第 1 次：30 秒</text>
+<text x="277" y="202.4" font-size="12.5" text-anchor="middle">第 2 次：1 分钟</text>
+<text x="277" y="222.4" font-size="12.5" text-anchor="middle">第 3 次起：5 分钟</text>
+<path d="M277 240L277 267" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<path d="M443 86L443 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<rect x="366" y="108" width="154" height="132" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="443" y="128.4" font-size="13.5" font-weight="600" text-anchor="middle">计费失败</text>
+<text x="443" y="144.4" font-size="13.5" font-weight="600" text-anchor="middle">永久认证失败</text>
+<path d="M378 156H508" stroke="#DDE1E6"/>
+<text x="443" y="202.4" font-size="12.5" text-anchor="middle">禁用 10 分钟</text>
+<path d="M443 240L443 267" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<path d="M609 86L609 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<rect x="532" y="108" width="154" height="132" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="609" y="128.4" font-size="13.5" font-weight="600" text-anchor="middle">过载、服务器错误</text>
+<text x="609" y="144.4" font-size="13.5" font-weight="600" text-anchor="middle">请求格式错误</text>
+<path d="M544 156H674" stroke="#DDE1E6"/>
+<text x="609" y="202.4" font-size="12.5" text-anchor="middle">不计入冷却</text>
+<rect x="34" y="268" width="486" height="40" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="277" y="292.6" font-size="13" text-anchor="middle">冷却或禁用期间：轮换时排到末尾，先试其他 profile 或备用模型</text>
+<path d="M186 342H368L382 366L368 390H186L172 366Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="277" y="362.4" font-size="12.5" text-anchor="middle">到期后再试一次</text>
+<text x="277" y="378.4" font-size="12.5" text-anchor="middle">成功？</text>
+<path d="M277 308L277 341" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<path d="M172 366L21 366Q14 366 14 359L14 51Q14 44 21 44L33 44" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-a)"/>
+<rect x="87.8" y="356.5" width="24.5" height="19" fill="#FFFFFF"/>
+<text x="100" y="370.4" font-size="12.5" text-anchor="middle" fill="#393939">是</text>
+<path d="M382 366L699 366Q706 366 706 359L706 17Q706 10 699 10L297 10Q290 10 290 17L290 25" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch11-cooldown-states-r)"/>
+<rect x="447.8" y="356.5" width="24.5" height="19" fill="#FFFFFF"/>
+<text x="460" y="370.4" font-size="12.5" text-anchor="middle" fill="#393939">否</text>
+</svg>

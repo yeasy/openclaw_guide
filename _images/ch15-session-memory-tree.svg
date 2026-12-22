@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 682" width="720" height="682" role="img" aria-labelledby="ch15-session-memory-tree-t ch15-session-memory-tree-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch15-session-memory-tree-t">会话异常与进程内存诊断决策树</title>
+<desc id="ch15-session-memory-tree-d">会话异常或进程内存过高 → 先确认是哪一类症状。进程内存，过高：查看内存压力事件 openclaw gateway stability --json → 峰值后回落：属于正常波动，继续观察；持续增长 → 下一项；升级到最新补丁版本并逐个停用插件对比仍持续增长？ → 否：保留有效的改动；是：导出诊断包并提交 Issue openclaw gateway diagnostics export。上下文，丢失：新消息接不上旧对话 openclaw sessions --json dmScope、reset 符合预期？ → 否：调整会话作用域或重置策略；是：检查是否执行过 /new 或 /reset；长对话中逐渐丢失 /context detail、/status 查看上下文占用与压缩次数 → 上限过低：在模型支持的范围内调高模型条目的 contextTokens；丢近期细节：调大 compaction.keepRecentTokens；丢关键事实：把关键事实写入记忆或文件。回答串话，或重复：不同用户之间 session.dmScope 默认值 main 使私聊共用主会话 → 多人使用时改为 per-channel-peer；同一会话内，用 /new 开启新会话后对比 → 判断是否由旧摘要引起。复测：用相同操作复测，故障消失？ → 是：故障排除；否：导出诊断包并提交 Issue openclaw gateway diagnostics export。</desc>
+<defs><marker id="ch15-session-memory-tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch15-session-memory-tree-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="682" fill="#FFFFFF"/>
+<rect x="12" y="12" width="170" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="97" y="33.4" font-size="12.5" text-anchor="middle">会话异常或进程内存过高</text>
+<path d="M182 29L207 29" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="208" y="12" width="160" height="34" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="288" y="33.4" font-size="12.5" text-anchor="middle">先确认是哪一类症状</text>
+<text x="66" y="82" font-size="12" text-anchor="middle" fill="#525252">现象</text>
+<text x="234" y="82" font-size="12" text-anchor="middle" fill="#525252">检查</text>
+<text x="570" y="82" font-size="12" text-anchor="middle" fill="#525252">处理</text>
+<rect x="22" y="91" width="88" height="157.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="165.8" font-size="13.5" font-weight="600" text-anchor="middle">进程内存</text>
+<text x="66" y="182.8" font-size="13.5" font-weight="600" text-anchor="middle">过高</text>
+<rect x="134" y="91" width="200" height="60.5" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="109.1" font-size="13.5" font-weight="600" text-anchor="middle">查看内存压力事件</text>
+<text x="234" y="125.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway</tspan></text>
+<text x="234" y="142.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">  stability --json</tspan></text>
+<path d="M110 121.25L133 121.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M234 151.5L234 176.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<text x="242" y="167.8" font-size="12" fill="#393939">持续增长</text>
+<rect x="432" y="106.75" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="125.6" font-size="12.5">属于正常波动，继续观察</text>
+<path d="M334 121.25L350 121.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="125.5" font-size="12" fill="#393939">峰值后回落</text>
+<path d="M418 121.25L431 121.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M148 177.75H320L334 210L320 242.25H148L134 210Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="197.9" font-size="12.5" text-anchor="middle">升级到最新补丁版本</text>
+<text x="234" y="214.4" font-size="12.5" text-anchor="middle">并逐个停用插件对比</text>
+<text x="234" y="230.9" font-size="12.5" text-anchor="middle">仍持续增长？</text>
+<rect x="432" y="171.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="190.4" font-size="12.5">保留有效的改动</text>
+<rect x="432" y="205.5" width="276" height="43" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="444" y="223.4" font-size="12.5">导出诊断包并提交 Issue</text>
+<text x="444" y="239.4" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway diagnostics export</tspan></text>
+<path d="M334 210L345 210" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 186L345 227" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 186L350 186" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="190.2" font-size="12" fill="#393939">否</text>
+<path d="M370 186L431 186" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 227L350 227" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="231.2" font-size="12" fill="#393939">是</text>
+<path d="M370 227L431 227" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-r)"/>
+<rect x="22" y="257.5" width="88" height="181.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="344.3" font-size="13.5" font-weight="600" text-anchor="middle">上下文</text>
+<text x="66" y="361.3" font-size="13.5" font-weight="600" text-anchor="middle">丢失</text>
+<path d="M148 257.5H320L334 289.75L320 322H148L134 289.75Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="277.6" font-size="13.5" font-weight="600" text-anchor="middle">新消息接不上旧对话</text>
+<text x="234" y="294.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw sessions --json</tspan></text>
+<text x="234" y="310.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">dmScope</tspan>、<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">reset</tspan> 符合预期？</text>
+<rect x="432" y="258.25" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="277.1" font-size="12.5">调整会话作用域或重置策略</text>
+<rect x="432" y="292.25" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="311.1" font-size="12.5">检查是否执行过 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/new</tspan> 或 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/reset</tspan></text>
+<path d="M334 289.75L345 289.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 272.75L345 306.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 272.75L350 272.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="276.9" font-size="12" fill="#393939">否</text>
+<path d="M370 272.75L431 272.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 306.75L350 306.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="310.9" font-size="12" fill="#393939">是</text>
+<path d="M370 306.75L431 306.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="134" y="353.25" width="200" height="60.5" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="371.4" font-size="13.5" font-weight="600" text-anchor="middle">长对话中逐渐丢失</text>
+<text x="234" y="387.9" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/context detail</tspan>、<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/status</tspan></text>
+<text x="234" y="404.4" font-size="12.5" text-anchor="middle">查看上下文占用与压缩次数</text>
+<rect x="432" y="328" width="276" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="345.9" font-size="12.5">在模型支持的范围内调高模型条目</text>
+<text x="444" y="361.9" font-size="12.5">的 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">contextTokens</tspan></text>
+<rect x="432" y="376" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="394.9" font-size="12.5">调大 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">compaction.keepRecentTokens</tspan></text>
+<rect x="432" y="410" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="428.9" font-size="12.5">把关键事实写入记忆或文件</text>
+<path d="M334 383.5L345 383.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 349.5L345 424.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 349.5L350 349.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="353.7" font-size="12" fill="#393939">上限过低</text>
+<path d="M406 349.5L431 349.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 390.5L350 390.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="394.7" font-size="12" fill="#393939">丢近期细节</text>
+<path d="M418 390.5L431 390.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 424.5L350 424.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="428.7" font-size="12" fill="#393939">丢关键事实</text>
+<path d="M418 424.5L431 424.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M110 348.25L118 348.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 289.75L118 383.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 289.75L133 289.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M118 383.5L133 383.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="22" y="448" width="88" height="110.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="499.3" font-size="13.5" font-weight="600" text-anchor="middle">回答串话</text>
+<text x="66" y="516.3" font-size="13.5" font-weight="600" text-anchor="middle">或重复</text>
+<rect x="134" y="448" width="200" height="60.5" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="466.1" font-size="13.5" font-weight="600" text-anchor="middle">不同用户之间</text>
+<text x="234" y="482.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">session.dmScope</tspan></text>
+<text x="234" y="499.1" font-size="12.5" text-anchor="middle">默认值 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">main</tspan> 使私聊共用主会话</text>
+<rect x="432" y="463.75" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="482.6" font-size="12.5">多人使用时改为 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">per-channel-peer</tspan></text>
+<path d="M334 478.25L431 478.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="134" y="514.5" width="200" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="532.6" font-size="13.5" font-weight="600" text-anchor="middle">同一会话内</text>
+<text x="234" y="549.1" font-size="12.5" text-anchor="middle">用 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/new</tspan> 开启新会话后对比</text>
+<rect x="432" y="522" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="540.9" font-size="12.5">判断是否由旧摘要引起</text>
+<path d="M334 536.5L431 536.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M110 503.25L118 503.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 478.25L118 536.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 478.25L133 478.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M118 536.5L133 536.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M288 46L288 55Q288 62 281 62L16 62Q9 62 9 69L9 503.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M9 169.75L21 169.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M9 348.25L21 348.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M9 503.25L21 503.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M22.5 562.5V568.5H707.5V562.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M234 568.5L234 606" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<text x="242" y="582.7" font-size="12" fill="#393939">上下文或串话问题处理后</text>
+<rect x="22" y="592.5" width="88" height="77" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="635.5" font-size="13.5" font-weight="600" text-anchor="middle">复测</text>
+<path d="M148 607H320L334 631L320 655H148L134 631Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="627.1" font-size="12.5" text-anchor="middle">用相同操作复测</text>
+<text x="234" y="643.6" font-size="12.5" text-anchor="middle">故障消失？</text>
+<rect x="432" y="592.5" width="150" height="29" rx="14.5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="507" y="611.4" font-size="12.5" text-anchor="middle">故障排除</text>
+<rect x="432" y="626.5" width="276" height="43" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="444" y="644.4" font-size="12.5">导出诊断包并提交 Issue</text>
+<text x="444" y="660.4" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway diagnostics export</tspan></text>
+<path d="M334 631L345 631" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 607L345 648" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 607L350 607" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="611.2" font-size="12" fill="#393939">是</text>
+<path d="M370 607L431 607" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 648L350 648" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="652.2" font-size="12" fill="#393939">否</text>
+<path d="M370 648L431 648" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-r)"/>
+</svg>

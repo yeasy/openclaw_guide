@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" width="720" height="214" role="img" aria-labelledby="ch16-parallel-delegation-t ch16-parallel-delegation-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch16-parallel-delegation-t">并联协作模式：扇出后汇总</title>
+<desc id="ch16-parallel-delegation-d">协调智能体把用户请求分解为互不依赖的子任务，同时派生智能体 A 做市场分析、智能体 B 做技术评估、智能体 C 做成本测算。三份结果推送回协调智能体，由它汇总成综合报告。</desc>
+<defs><marker id="ch16-parallel-delegation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch16-parallel-delegation-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="214" fill="#FFFFFF"/>
+<rect x="10" y="90" width="78" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="49" y="111.5" font-size="13" text-anchor="middle">用户请求</text>
+<rect x="632" y="90" width="78" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="671" y="111.5" font-size="13" text-anchor="middle">综合报告</text>
+<rect x="114" y="78" width="116" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="172" y="102.5" font-size="13.5" font-weight="600" text-anchor="middle">协调智能体</text>
+<text x="172" y="120.5" font-size="13" text-anchor="middle" fill="#525252">分解任务</text>
+<rect x="490" y="78" width="116" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="548" y="102.5" font-size="13.5" font-weight="600" text-anchor="middle">协调智能体</text>
+<text x="548" y="120.5" font-size="13" text-anchor="middle" fill="#525252">汇总结论</text>
+<path d="M88 107L113 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch16-parallel-delegation-a)"/>
+<path d="M606 107L631 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch16-parallel-delegation-a)"/>
+<path d="M230 107L252 107" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M468 37L468 177" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M252 37L252 177" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M468 107L489 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch16-parallel-delegation-a)"/>
+<rect x="284" y="10" width="152" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="32.5" font-size="13.5" font-weight="600" text-anchor="middle">智能体 A</text>
+<text x="360" y="50.5" font-size="13" text-anchor="middle" fill="#525252">市场分析</text>
+<path d="M252 37L283 37" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch16-parallel-delegation-a)"/>
+<path d="M436 37L468 37" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<rect x="284" y="80" width="152" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="102.5" font-size="13.5" font-weight="600" text-anchor="middle">智能体 B</text>
+<text x="360" y="120.5" font-size="13" text-anchor="middle" fill="#525252">技术评估</text>
+<path d="M252 107L283 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch16-parallel-delegation-a)"/>
+<path d="M436 107L468 107" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<rect x="284" y="150" width="152" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="172.6" font-size="13.5" font-weight="600" text-anchor="middle">智能体 C</text>
+<text x="360" y="190.6" font-size="13" text-anchor="middle" fill="#525252">成本测算</text>
+<path d="M252 177L283 177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch16-parallel-delegation-a)"/>
+<path d="M436 177L468 177" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="172" y="62.4" font-size="12.5" text-anchor="middle" fill="#393939">同时派生</text>
+<text x="548" y="62.4" font-size="12.5" text-anchor="middle" fill="#393939">等三份结果</text>
+</svg>

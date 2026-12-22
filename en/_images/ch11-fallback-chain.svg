@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="ch11-fallback-chain-t ch11-fallback-chain-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch11-fallback-chain-t">Decision logic for the model fallback chain</title>
+<desc id="ch11-fallback-chain-d">The primary model openai/gpt-6.1-sol handles the request first. On a rate limit or failure, the request goes to fallback 1, anthropic/claude-sonnet-5-5, a comparable model from another provider. If that also fails, it goes to fallback 2, openai/gpt-6-luna, a lightweight model from the main provider. Success at any point returns a normal response. If all fail, the failure is reported with a summary of each attempt.</desc>
+<defs><marker id="ch11-fallback-chain-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch11-fallback-chain-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="346" fill="#FFFFFF"/>
+<rect x="10" y="28" width="110" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="65" y="50.5" font-size="13" text-anchor="middle">Model request</text>
+<path d="M120 46L169 46" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-fallback-chain-a)"/>
+<rect x="170" y="10" width="290" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="315" y="40.9" font-size="13.5" font-weight="600" text-anchor="middle">Primary model</text>
+<text x="315" y="59.9" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openai/gpt-6.1-sol</tspan></text>
+<path d="M460 46L579 46" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-fallback-chain-a)"/>
+<rect x="490.4" y="36.5" width="59.2" height="19" fill="#FFFFFF"/>
+<text x="520" y="50.4" font-size="12.5" text-anchor="middle" fill="#393939">Success</text>
+<path d="M315 82L315 111" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-fallback-chain-a)"/>
+<text x="323" y="100.4" font-size="12.5" fill="#393939">Rate limit or failure</text>
+<rect x="170" y="112" width="290" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="315" y="133.4" font-size="13.5" font-weight="600" text-anchor="middle">Fallback 1</text>
+<text x="315" y="152.4" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">anthropic/claude-sonnet-5-5</tspan></text>
+<text x="315" y="171.4" font-size="12.5" text-anchor="middle" fill="#525252">Comparable model, another provider</text>
+<path d="M460 148L579 148" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-fallback-chain-a)"/>
+<rect x="490.4" y="138.5" width="59.2" height="19" fill="#FFFFFF"/>
+<text x="520" y="152.4" font-size="12.5" text-anchor="middle" fill="#393939">Success</text>
+<path d="M315 184L315 213" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-fallback-chain-a)"/>
+<text x="323" y="202.4" font-size="12.5" fill="#393939">Failure</text>
+<rect x="170" y="214" width="290" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="315" y="235.4" font-size="13.5" font-weight="600" text-anchor="middle">Fallback 2</text>
+<text x="315" y="254.4" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openai/gpt-6-luna</tspan></text>
+<text x="315" y="273.4" font-size="12.5" text-anchor="middle" fill="#525252">Lightweight model, main provider</text>
+<path d="M460 250L579 250" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-fallback-chain-a)"/>
+<rect x="490.4" y="240.5" width="59.2" height="19" fill="#FFFFFF"/>
+<text x="520" y="254.4" font-size="12.5" text-anchor="middle" fill="#393939">Success</text>
+<path d="M315 286L315 311" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch11-fallback-chain-r)"/>
+<text x="323" y="304.4" font-size="12.5" fill="#393939">All failed</text>
+<rect x="580" y="10" width="130" height="276" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="645" y="152.6" font-size="13.5" font-weight="600" text-anchor="middle">Normal response</text>
+<rect x="170" y="312" width="290" height="28" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="315" y="330.4" font-size="12.5" text-anchor="middle">Report the failure and each attempt</text>
+</svg>

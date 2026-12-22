@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 532" width="720" height="532" role="img" aria-labelledby="ch15-layered-framework-t ch15-layered-framework-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch15-layered-framework-t">分层诊断框架</title>
+<desc id="ch15-layered-framework-d">用户观察到故障。启动层：openclaw gateway status 进程、配置与依赖正常？ → 异常：图 15-2：启动失败 15.1.3 节；通过 → 下一项。消息，入口层：openclaw channels status --probe 消息进入了 Gateway？ → 异常：图 15-3：消息无法接收 15.1.4 节；通过 → 下一项。模型，调用层：openclaw models status 凭据、配额与供应商正常？ → 异常：图 15-4：模型调用异常 15.1.5 节；通过 → 下一项。工具，执行层：/tools verbose 工具权限、参数与依赖正常？ → 异常：图 15-5：工具执行失败 15.1.6 节；通过 → 下一项。会话与，记忆层：/context detail 上下文、会话与记忆稳定？ → 异常：图 15-6：会话异常与内存 15.1.7 节；通过 → 下一项。性能层：延迟、资源、队列指标，与平时的基线一致？ → 异常：图 15-7：性能退化 15.1.8 节，并发较高时见图 15-8；通过 → 下一项。</desc>
+<defs><marker id="ch15-layered-framework-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch15-layered-framework-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="532" fill="#FFFFFF"/>
+<rect x="12" y="12" width="130" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="77" y="33.4" font-size="12.5" text-anchor="middle">用户观察到故障</text>
+<rect x="12" y="64" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="92.5" font-size="13.5" font-weight="600" text-anchor="middle">启动层</text>
+<path d="M142 64H374L388 88L374 112H142L128 88Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="84.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway status</tspan></text>
+<text x="258" y="100.6" font-size="12.5" text-anchor="middle">进程、配置与依赖正常？</text>
+<rect x="450" y="66.5" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="84.4" font-size="13.5" font-weight="600">图 15-2：启动失败</text>
+<text x="462" y="100.4" font-size="12.5">15.1.3 节</text>
+<path d="M388 88L404 88" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="92.2" font-size="12" fill="#393939">异常</text>
+<path d="M436 88L449 88" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 88L127 88" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="134" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="154.1" font-size="13.5" font-weight="600" text-anchor="middle">消息</text>
+<text x="58" y="171.1" font-size="13.5" font-weight="600" text-anchor="middle">入口层</text>
+<path d="M142 134H374L388 158L374 182H142L128 158Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="154.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw channels status --probe</tspan></text>
+<text x="258" y="170.6" font-size="12.5" text-anchor="middle">消息进入了 Gateway？</text>
+<rect x="450" y="136.5" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="154.4" font-size="13.5" font-weight="600">图 15-3：消息无法接收</text>
+<text x="462" y="170.4" font-size="12.5">15.1.4 节</text>
+<path d="M388 158L404 158" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="162.2" font-size="12" fill="#393939">异常</text>
+<path d="M436 158L449 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 158L127 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="204" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="224.1" font-size="13.5" font-weight="600" text-anchor="middle">模型</text>
+<text x="58" y="241.1" font-size="13.5" font-weight="600" text-anchor="middle">调用层</text>
+<path d="M142 204H374L388 228L374 252H142L128 228Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="224.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw models status</tspan></text>
+<text x="258" y="240.6" font-size="12.5" text-anchor="middle">凭据、配额与供应商正常？</text>
+<rect x="450" y="206.5" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="224.4" font-size="13.5" font-weight="600">图 15-4：模型调用异常</text>
+<text x="462" y="240.4" font-size="12.5">15.1.5 节</text>
+<path d="M388 228L404 228" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="232.2" font-size="12" fill="#393939">异常</text>
+<path d="M436 228L449 228" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 228L127 228" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="274" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="294.1" font-size="13.5" font-weight="600" text-anchor="middle">工具</text>
+<text x="58" y="311.1" font-size="13.5" font-weight="600" text-anchor="middle">执行层</text>
+<path d="M142 274H374L388 298L374 322H142L128 298Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="294.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/tools verbose</tspan></text>
+<text x="258" y="310.6" font-size="12.5" text-anchor="middle">工具权限、参数与依赖正常？</text>
+<rect x="450" y="276.5" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="294.4" font-size="13.5" font-weight="600">图 15-5：工具执行失败</text>
+<text x="462" y="310.4" font-size="12.5">15.1.6 节</text>
+<path d="M388 298L404 298" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="302.2" font-size="12" fill="#393939">异常</text>
+<path d="M436 298L449 298" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 298L127 298" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="344" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="364.1" font-size="13.5" font-weight="600" text-anchor="middle">会话与</text>
+<text x="58" y="381.1" font-size="13.5" font-weight="600" text-anchor="middle">记忆层</text>
+<path d="M142 344H374L388 368L374 392H142L128 368Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="364.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/context detail</tspan></text>
+<text x="258" y="380.6" font-size="12.5" text-anchor="middle">上下文、会话与记忆稳定？</text>
+<rect x="450" y="346.5" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="364.4" font-size="13.5" font-weight="600">图 15-6：会话异常与内存</text>
+<text x="462" y="380.4" font-size="12.5">15.1.7 节</text>
+<path d="M388 368L404 368" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="372.2" font-size="12" fill="#393939">异常</text>
+<path d="M436 368L449 368" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 368L127 368" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="414" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="442.6" font-size="13.5" font-weight="600" text-anchor="middle">性能层</text>
+<path d="M142 414H374L388 438L374 462H142L128 438Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="434.1" font-size="12.5" text-anchor="middle">延迟、资源、队列指标</text>
+<text x="258" y="450.6" font-size="12.5" text-anchor="middle">与平时的基线一致？</text>
+<rect x="450" y="416.5" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="434.4" font-size="13.5" font-weight="600">图 15-7：性能退化</text>
+<text x="462" y="450.4" font-size="12.5">15.1.8 节，并发较高时见图 15-8</text>
+<path d="M388 438L404 438" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="442.2" font-size="12" fill="#393939">异常</text>
+<path d="M436 438L449 438" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 438L127 438" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M58 46L58 63" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M58 112L58 133" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="126.2" font-size="12" fill="#393939">通过</text>
+<path d="M58 182L58 203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="196.2" font-size="12" fill="#393939">通过</text>
+<path d="M58 252L58 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="266.2" font-size="12" fill="#393939">通过</text>
+<path d="M58 322L58 343" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="336.2" font-size="12" fill="#393939">通过</text>
+<path d="M58 392L58 413" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="406.2" font-size="12" fill="#393939">通过</text>
+<path d="M58 462L58 487" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="478.2" font-size="12" fill="#393939">通过</text>
+<rect x="12" y="488" width="300" height="32" rx="16" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="162" y="508.4" font-size="12.5" text-anchor="middle">回到总框架，重新判断故障层级（15.1.9）</text>
+</svg>

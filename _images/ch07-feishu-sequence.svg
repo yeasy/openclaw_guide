@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 736" width="720" height="736" role="img" aria-labelledby="ch07-feishu-sequence-t ch07-feishu-sequence-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch07-feishu-sequence-t">飞书接入的端到端交互流程</title>
+<desc id="ch07-feishu-sequence-d">接入配置分五步。第一步，在飞书侧创建应用、配置权限并启用机器人；第二步，在 OpenClaw 侧运行渠道向导，填写 App ID 与 App Secret；第三步，Gateway 与飞书建立长连接；第四步，在飞书侧选择长连接并添加消息事件，长连接在线时才能保存；第五步，创建版本并发布应用。首次私聊时，用户的消息经飞书推送给 Gateway。发送者需要配对时，Gateway 返回配对码，管理员批准后用户再次发送消息。最后，回复经飞书显示给用户。</desc>
+<defs><marker id="ch07-feishu-sequence-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch07-feishu-sequence-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="736" fill="#FFFFFF"/>
+
+<path d="M104 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M360 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M612 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="22" y="10" width="164" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="104" y="35" font-size="13.5" font-weight="600" text-anchor="middle">用户（飞书客户端）</text>
+<rect x="278" y="10" width="164" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="360" y="35" font-size="13.5" font-weight="600" text-anchor="middle">飞书开放平台</text>
+<rect x="530" y="10" width="164" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="612" y="35" font-size="13.5" font-weight="600" text-anchor="middle">OpenClaw Gateway</text>
+<rect x="8" y="62" width="704" height="284" rx="8" fill="#F7F8FA" fill-opacity="0.75" stroke="#DDE1E6"/>
+<text x="118" y="84" font-size="13.5" font-weight="600">接入配置（对应上文五步）</text>
+<rect x="8" y="354" width="704" height="372" rx="8" fill="#F7F8FA" fill-opacity="0.75" stroke="#DDE1E6"/>
+<text x="118" y="376" font-size="13.5" font-weight="600">首次私聊</text>
+<rect x="16" y="450" width="688" height="190" rx="6" fill="none" stroke="#A8A8A8" stroke-dasharray="4 3"/>
+<text x="118" y="470" font-size="13" font-weight="600" fill="#525252">发送者需要配对时</text>
+<path d="M104 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M360 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M612 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="262" y="96" width="196" height="48" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="117" font-size="13" text-anchor="middle">1. 创建应用、配置权限</text>
+<text x="360" y="135" font-size="13" text-anchor="middle">启用机器人</text>
+<rect x="520" y="150" width="184" height="48" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="612" y="171" font-size="13" text-anchor="middle">2. 运行渠道向导，填写</text>
+<text x="612" y="189" font-size="13" text-anchor="middle">App ID 与 App Secret</text>
+<path d="M610 222L362 222" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="214" font-size="13" text-anchor="middle">3. 建立长连接</text>
+<rect x="262" y="232" width="196" height="66" rx="4" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="360" y="253" font-size="13" text-anchor="middle">4. 选择长连接</text>
+<text x="360" y="271" font-size="13" text-anchor="middle">添加消息事件</text>
+<text x="360" y="289" font-size="13" text-anchor="middle">长连接在线时才能保存</text>
+<rect x="262" y="306" width="196" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="327" font-size="13" text-anchor="middle">5. 创建版本并发布</text>
+<path d="M106 406L358 406" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="398" font-size="13" text-anchor="middle">发送私聊消息</text>
+<path d="M362 438L610 438" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="430" font-size="13" text-anchor="middle">推送 im.message.receive_v1</text>
+<path d="M610 502L362 502" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="494" font-size="13" text-anchor="middle">返回配对码</text>
+<path d="M358 534L106 534" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="526" font-size="13" text-anchor="middle">显示配对码</text>
+<rect x="530" y="546" width="164" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="612" y="567" font-size="13" text-anchor="middle">管理员批准配对</text>
+<path d="M106 600L358 600" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="592" font-size="13" text-anchor="middle">再次发送消息</text>
+<path d="M362 630L610 630" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="622" font-size="13" text-anchor="middle">推送消息</text>
+<path d="M610 670L362 670" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="662" font-size="13" text-anchor="middle">发送回复</text>
+<path d="M358 706L106 706" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="698" font-size="13" text-anchor="middle">显示回复</text>
+</svg>

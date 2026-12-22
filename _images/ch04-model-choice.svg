@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-labelledby="ch04-model-choice-t ch04-model-choice-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch04-model-choice-t">模型选择决策树</title>
+<desc id="ch04-model-choice-d">先看任务复杂度。简单问答或闲聊用低延迟模型，如 openai/gpt-6-luna。中等推理或工具调用用 openai/gpt-6.1-sol 或 anthropic/claude-sonnet-5-5。复杂推理或代码生成再看是否成本敏感：敏感时用 anthropic/claude-sonnet-5-5 并提高思考强度，不敏感时用 openai/gpt-6-astra 或 anthropic/claude-opus-5-5。选出的模型先用自己的用例验证，再设为默认主模型并配置回退链路。</desc>
+<defs><marker id="ch04-model-choice-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch04-model-choice-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="424" fill="#FFFFFF"/>
+<path d="M198 12H342L358 37L342 62H198L182 37Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="270" y="42" text-anchor="middle">任务复杂度？</text>
+<path d="M476 134H604L620 159L604 184H476L460 159Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="540" y="164" text-anchor="middle">成本敏感？</text>
+<path d="M182 37L98 37Q90 37 90 45L90 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M270 62L270 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M358 37L532 37Q540 37 540 45L540 133" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="39.25" y="87.5" width="101.5" height="21" fill="#FFFFFF"/>
+<text x="90" y="102.5" font-size="12.5" text-anchor="middle" fill="#393939">简单问答、闲聊</text>
+<rect x="206.75" y="87.5" width="126.5" height="21" fill="#FFFFFF"/>
+<text x="270" y="102.5" font-size="12.5" text-anchor="middle" fill="#393939">中等推理、工具调用</text>
+<rect x="476.75" y="87.5" width="126.5" height="21" fill="#FFFFFF"/>
+<text x="540" y="102.5" font-size="12.5" text-anchor="middle" fill="#393939">复杂推理、代码生成</text>
+<path d="M460 159L455 159Q450 159 450 167L450 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M620 159L625 159Q630 159 630 167L630 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="436.75" y="187.5" width="26.5" height="21" fill="#FFFFFF"/>
+<text x="450" y="202.5" font-size="12.5" text-anchor="middle" fill="#393939">是</text>
+<rect x="616.75" y="187.5" width="26.5" height="21" fill="#FFFFFF"/>
+<text x="630" y="202.5" font-size="12.5" text-anchor="middle" fill="#393939">否</text>
+<rect x="4" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="90" y="254" font-size="12.5" text-anchor="middle">低延迟模型</text>
+<text x="90" y="274" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle">如 openai/gpt-6-luna</text>
+<rect x="184" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="270" y="254" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle">openai/gpt-6.1-sol</text>
+<text x="270" y="274" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle">anthropic/claude-sonnet-5-5</text>
+<rect x="364" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="450" y="254" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle">anthropic/claude-sonnet-5-5</text>
+<text x="450" y="274" font-size="12.5" text-anchor="middle">提高思考强度</text>
+<rect x="544" y="228" width="172" height="60" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="630" y="254" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle">openai/gpt-6-astra</text>
+<text x="630" y="274" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle">anthropic/claude-opus-5-5</text>
+<path d="M90 288L90 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M270 288L270 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M450 288L450 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<path d="M630 288L630 317" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="4" y="318" width="712" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="343" text-anchor="middle">用自己的用例验证</text>
+<path d="M360 358L360 377" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch04-model-choice-a)"/>
+<rect x="150" y="378" width="420" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="403" text-anchor="middle">设为默认主模型，再配置回退链路</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 654" width="720" height="654" role="img" aria-labelledby="ch15-performance-tree-t ch15-performance-tree-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch15-performance-tree-t">性能退化诊断决策树</title>
+<desc id="ch15-performance-tree-d">响应时间变慢 → 收集延迟、资源和队列指标，与平时的基线对比。最近的，变更：有变更 → 回滚变更后对比；没有变更 → 下一项。主机资源：CPU 超过 80% → 排查 CPU 热点，或降低并发；内存超过 85% → 按 15.1.7 检查内存趋势；磁盘利用率超过 90% → 排查磁盘 IO 与剩余空间；都正常 → 下一项。最慢的，环节：排队 → 按 15.2 的路径 4 处理；模型调用 → 缩小上下文，或换用更快的模型，有报错时转到 15.1.5；工具调用 → 并行化、缓存或调整超时，有报错时转到 15.1.6；返回答案 → 启用渠道的流式输出，并检查网络。复测：指标恢复到基线？ → 是：性能恢复；否 → 下一项；还有没查过的分支？ → 有：继续查其余分支；没有：按 15.1.9 重新判断故障层级仍无法定位时导出诊断包并提交 Issue openclaw gateway diagnostics export。</desc>
+<defs><marker id="ch15-performance-tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch15-performance-tree-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="654" fill="#FFFFFF"/>
+<rect x="12" y="18" width="120" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="72" y="39.4" font-size="12.5" text-anchor="middle">响应时间变慢</text>
+<path d="M132 35L157 35" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="158" y="11" width="200" height="48" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="258" y="30.9" font-size="12.5" text-anchor="middle">收集延迟、资源和队列指标</text>
+<text x="258" y="47.9" font-size="12.5" text-anchor="middle">与平时的基线对比</text>
+<text x="66" y="94" font-size="12" text-anchor="middle" fill="#525252">依次排查</text>
+<text x="234" y="94" font-size="12" text-anchor="middle" fill="#525252">检查</text>
+<text x="570" y="94" font-size="12" text-anchor="middle" fill="#525252">处理</text>
+<rect x="22" y="103" width="88" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="123" font-size="13.5" font-weight="600" text-anchor="middle">最近的</text>
+<text x="66" y="140.1" font-size="13.5" font-weight="600" text-anchor="middle">变更</text>
+<rect x="134" y="112" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="131.4" font-size="13.5" font-weight="600" text-anchor="middle">有变更</text>
+<rect x="432" y="112.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="131.4" font-size="12.5">回滚变更后对比</text>
+<path d="M334 127L431 127" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M110 127L133 127" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="22" y="173" width="88" height="102" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="228.6" font-size="13.5" font-weight="600" text-anchor="middle">主机资源</text>
+<rect x="134" y="173" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="192.4" font-size="13.5" font-weight="600" text-anchor="middle">CPU 超过 80%</text>
+<rect x="432" y="173.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="192.4" font-size="12.5">排查 CPU 热点，或降低并发</text>
+<path d="M334 188L431 188" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="134" y="209" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="228.4" font-size="13.5" font-weight="600" text-anchor="middle">内存超过 85%</text>
+<rect x="432" y="209.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="228.4" font-size="12.5">按 15.1.7 检查内存趋势</text>
+<path d="M334 224L431 224" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="134" y="245" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="264.4" font-size="13.5" font-weight="600" text-anchor="middle">磁盘利用率超过 90%</text>
+<rect x="432" y="245.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="264.4" font-size="12.5">排查磁盘 IO 与剩余空间</text>
+<path d="M334 260L431 260" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M110 224L118 224" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 188L118 260" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 188L133 188" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M118 224L133 224" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M118 260L133 260" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="22" y="297" width="88" height="164" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="375.1" font-size="13.5" font-weight="600" text-anchor="middle">最慢的</text>
+<text x="66" y="392.1" font-size="13.5" font-weight="600" text-anchor="middle">环节</text>
+<rect x="134" y="297" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="316.4" font-size="13.5" font-weight="600" text-anchor="middle">排队</text>
+<rect x="432" y="297.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="316.4" font-size="12.5">按 15.2 的路径 4 处理</text>
+<path d="M334 312L431 312" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="134" y="339.5" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="358.9" font-size="13.5" font-weight="600" text-anchor="middle">模型调用</text>
+<rect x="432" y="333" width="276" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="350.9" font-size="12.5">缩小上下文，或换用更快的模型</text>
+<text x="444" y="366.9" font-size="12.5">有报错时转到 15.1.5</text>
+<path d="M334 354.5L431 354.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="134" y="388.5" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="407.9" font-size="13.5" font-weight="600" text-anchor="middle">工具调用</text>
+<rect x="432" y="382" width="276" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="399.9" font-size="12.5">并行化、缓存或调整超时</text>
+<text x="444" y="415.9" font-size="12.5">有报错时转到 15.1.6</text>
+<path d="M334 403.5L431 403.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<rect x="134" y="431" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="450.4" font-size="13.5" font-weight="600" text-anchor="middle">返回答案</text>
+<rect x="432" y="431.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="450.4" font-size="12.5">启用渠道的流式输出，并检查网络</text>
+<path d="M334 446L431 446" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M110 379L118 379" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 312L118 446" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 312L133 312" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M118 354.5L133 354.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M118 403.5L133 403.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M118 446L133 446" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M258 59L258 67Q258 74 251 74L16 74Q9 74 9 81L9 120Q9 127 15 127L21 127" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M66 151L66 172" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<text x="74" y="165.2" font-size="12" fill="#393939">没有变更</text>
+<path d="M66 275L66 296" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<text x="74" y="289.2" font-size="12" fill="#393939">都正常</text>
+<path d="M22.5 465V471H707.5V465" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M234 471L234 494" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<text x="242" y="485.2" font-size="12" fill="#393939">处理后</text>
+<rect x="22" y="495" width="88" height="146.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="572.8" font-size="13.5" font-weight="600" text-anchor="middle">复测</text>
+<path d="M144.72 495H323.28L334 511.75L323.28 528.5H144.72L134 511.75Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="516.1" font-size="12.5" text-anchor="middle">指标恢复到基线？</text>
+<path d="M234 528.5L234 577.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<text x="242" y="556.6" font-size="12" fill="#393939">否</text>
+<rect x="432" y="497.25" width="150" height="29" rx="14.5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="507" y="516.1" font-size="12.5" text-anchor="middle">性能恢复</text>
+<path d="M334 511.75L350 511.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="516" font-size="12" fill="#393939">是</text>
+<path d="M370 511.75L431 511.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M144.72 578.25H323.28L334 595L323.28 611.75H144.72L134 595Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="599.4" font-size="12.5" text-anchor="middle">还有没查过的分支？</text>
+<rect x="432" y="548.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="444" y="567.4" font-size="12.5">继续查其余分支</text>
+<rect x="432" y="582.5" width="276" height="59" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="444" y="600.4" font-size="12.5">按 15.1.9 重新判断故障层级</text>
+<text x="444" y="616.4" font-size="12.5">仍无法定位时导出诊断包并提交 Issue</text>
+<text x="444" y="632.4" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway diagnostics export</tspan></text>
+<path d="M334 595L345 595" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 563L345 612" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 563L350 563" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="567.2" font-size="12" fill="#393939">有</text>
+<path d="M370 563L431 563" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-performance-tree-a)"/>
+<path d="M345 612L350 612" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="616.2" font-size="12" fill="#393939">没有</text>
+<path d="M382 612L431 612" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch15-performance-tree-r)"/>
+</svg>

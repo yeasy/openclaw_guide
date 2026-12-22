@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-labelledby="ch10-tool-call-lifecycle-t ch10-tool-call-lifecycle-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch10-tool-call-lifecycle-t">The full lifecycle of a tool call</title>
+<desc id="ch10-tool-call-lifecycle-d">Stage 1: before the model is called, tools are filtered by profile, allow, and deny, and only allowed tools are offered. Stage 2: the model chooses a tool and generates the arguments. Stage 3: group and sender rules, arguments, and before_tool_call hooks are checked, and a blocked call does not run. If the call is allowed, the runtime checks whether approval is needed. If not, or once approved, the tool runs on the host, in the sandbox, or on a node. If approval is denied or times out, it does not run. Stage 4: the result is capped in length and written to the session. The reason a call did not run is written as well. Both return to the model, which continues.</desc>
+<defs><marker id="ch10-tool-call-lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch10-tool-call-lifecycle-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="424" fill="#FFFFFF"/>
+<rect x="10" y="10" width="700" height="62" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="46" font-size="13" font-weight="600">1 Filter</text>
+<rect x="10" y="80" width="700" height="62" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="116" font-size="13" font-weight="600">2 Propose</text>
+<rect x="10" y="150" width="700" height="186" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="248" font-size="13" font-weight="600">3 Check, run</text>
+<rect x="10" y="344" width="700" height="70" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="384" font-size="13" font-weight="600">4 Return</text>
+<rect x="172" y="18" width="300" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="322" y="36.5" font-size="13" text-anchor="middle">Filter by <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">profile</tspan>, <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">allow</tspan>, <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">deny</tspan></text>
+<text x="322" y="54.5" font-size="13" text-anchor="middle" fill="#525252">Only allowed tools reach the model</text>
+<rect x="172" y="88" width="300" height="46" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="322" y="106.5" font-size="13.5" font-weight="600" text-anchor="middle">Model inference</text>
+<text x="322" y="124.5" font-size="13" text-anchor="middle" fill="#525252">Choose a tool, generate arguments</text>
+<path d="M322 64L322 87" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+<rect x="172" y="164" width="170" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="257" y="186.4" font-size="12.5" text-anchor="middle">Group and sender rules</text>
+<text x="257" y="204.4" font-size="12.5" text-anchor="middle">Argument validation</text>
+<text x="257" y="222.4" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">before_tool_call</tspan> hooks</text>
+<path d="M257 134L257 163" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+<path d="M408 170H506L520 200L506 230H408L394 200Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="457" y="196.1" font-size="13" text-anchor="middle">Approval</text>
+<text x="457" y="213.1" font-size="13" text-anchor="middle">needed?</text>
+<path d="M342 200L393 200" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+<text x="367" y="194.2" font-size="12" text-anchor="middle" fill="#393939">Allow</text>
+<rect x="590" y="164" width="108" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="644" y="186.4" font-size="13.5" font-weight="600" text-anchor="middle">Run the tool</text>
+<text x="644" y="204.4" font-size="12.5" text-anchor="middle" fill="#525252">Host, sandbox,</text>
+<text x="644" y="222.4" font-size="12.5" text-anchor="middle" fill="#525252">or node</text>
+<path d="M520 200L589 200" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+<text x="554" y="181.7" font-size="12" text-anchor="middle" fill="#393939">No, or</text>
+<text x="554" y="194.7" font-size="12" text-anchor="middle" fill="#393939">approved</text>
+<rect x="280" y="282" width="204" height="42" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="382" y="299.4" font-size="12.5" text-anchor="middle">Not run. The model</text>
+<text x="382" y="315.4" font-size="12.5" text-anchor="middle">receives the reason</text>
+<path d="M300 236L300 281" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-r)"/>
+<text x="292" y="263.2" font-size="12" text-anchor="end" fill="#393939">Blocked</text>
+<path d="M457 230L457 281" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-r)"/>
+<text x="465" y="263.2" font-size="12" fill="#393939">Denied or timed out</text>
+<rect x="560" y="356" width="138" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="629" y="375.4" font-size="12.5" text-anchor="middle">Limit the</text>
+<text x="629" y="391.4" font-size="12.5" text-anchor="middle">result length</text>
+<path d="M644 236L644 355" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+<rect x="172" y="356" width="312" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="328" y="375.1" font-size="13" text-anchor="middle">Write to the session,</text>
+<text x="328" y="392.1" font-size="13" text-anchor="middle">return to the model</text>
+<path d="M560 379L485 379" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+<path d="M382 324L382 355" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+<path d="M172 379L153 379Q146 379 146 372L146 118Q146 111 153 111L171 111" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch10-tool-call-lifecycle-a)"/>
+</svg>

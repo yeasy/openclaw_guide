@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272" role="img" aria-labelledby="ch12-plugin-lifecycle-t ch12-plugin-lifecycle-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch12-plugin-lifecycle-t">插件从发现到运行期调度的生命周期</title>
+<desc id="ch12-plugin-lifecycle-d">前两步只读清单，不执行插件代码：发现，从 load.paths、工作区、全局目录和内置插件收集候选；校验，按清单中的 Schema 校验配置，清单或 Schema 损坏则校验失败。后三步在 Gateway 进程内执行插件代码：加载入口，本地 TypeScript 经 Jiti 转译，入口越界或目录全局可写则拒绝；注册，调用 register(api) 写入插件注册表，未在清单中声明的工具被拒绝；运行，在每个 Hook 点调度处理器。</desc>
+<defs><marker id="ch12-plugin-lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch12-plugin-lifecycle-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="272" fill="#FFFFFF"/>
+<rect x="10" y="10" width="274" height="252" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="32" font-size="13" font-weight="600">只读清单，不执行插件代码</text>
+<rect x="296" y="10" width="414" height="252" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="310" y="32" font-size="13" font-weight="600">在 Gateway 进程内执行插件代码</text>
+<rect x="20" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="79" y="69.7" font-size="13.5" font-weight="600" text-anchor="middle">1 发现</text>
+<text x="79" y="88.7" font-size="12" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">load.paths</tspan></text>
+<text x="79" y="107.7" font-size="12" text-anchor="middle">工作区、全局目录</text>
+<text x="79" y="126.7" font-size="12" text-anchor="middle">内置插件</text>
+<path d="M138 94L151 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="152" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="211" y="79.2" font-size="13.5" font-weight="600" text-anchor="middle">2 校验</text>
+<text x="211" y="98.2" font-size="12" text-anchor="middle">按清单中的</text>
+<text x="211" y="117.2" font-size="12" text-anchor="middle">Schema 校验配置</text>
+<path d="M270 94L305 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="152" y="184" width="118" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="211" y="207.9" font-size="12.5" text-anchor="middle">清单或 Schema</text>
+<text x="211" y="224.9" font-size="12.5" text-anchor="middle">损坏：校验失败</text>
+<path d="M211 140L211 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-r)"/>
+<rect x="306" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="365" y="79.2" font-size="13.5" font-weight="600" text-anchor="middle">3 加载入口</text>
+<text x="365" y="98.2" font-size="12" text-anchor="middle">本地 TypeScript</text>
+<text x="365" y="117.2" font-size="12" text-anchor="middle">经 Jiti 转译</text>
+<path d="M424 94L437 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="306" y="184" width="118" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="365" y="207.9" font-size="12.5" text-anchor="middle">路径越界或目录</text>
+<text x="365" y="224.9" font-size="12.5" text-anchor="middle">全局可写：拒绝</text>
+<path d="M365 140L365 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-r)"/>
+<rect x="438" y="48" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="497" y="69.7" font-size="13.5" font-weight="600" text-anchor="middle">4 注册</text>
+<text x="497" y="88.7" font-size="12" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">register(api)</tspan></text>
+<text x="497" y="107.7" font-size="12" text-anchor="middle">工具、Hook、渠道</text>
+<text x="497" y="126.7" font-size="12" text-anchor="middle">写入插件注册表</text>
+<path d="M556 94L569 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-a)"/>
+<rect x="438" y="184" width="118" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="497" y="207.9" font-size="12.5" text-anchor="middle">工具未在清单中</text>
+<text x="497" y="224.9" font-size="12.5" text-anchor="middle">声明：拒绝注册</text>
+<path d="M497 140L497 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch12-plugin-lifecycle-r)"/>
+<rect x="570" y="48" width="130" height="92" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="635" y="79.2" font-size="13.5" font-weight="600" text-anchor="middle">5 运行</text>
+<text x="635" y="98.2" font-size="12" text-anchor="middle">在每个 Hook 点</text>
+<text x="635" y="117.2" font-size="12" text-anchor="middle">调度处理器</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="ch11-key-rotation-t ch11-key-rotation-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch11-key-rotation-t">Four stages of key rotation</title>
+<desc id="ch11-key-rotation-d">Add: generate a new key, save it under a new profile id, and append it to auth.order if that is set. Verify: test only the new profile with models.probe, which should return ok. If it fails, do not switch, and keep using the old key. Switch: try it in one session or agent, then move it to the front of auth.order and watch the logs and health status. Revoke: revoke the old key at the provider, delete the old profile, and record the change. The old key stays valid through the first three stages, so you can go back at any time. After revocation you cannot.</desc>
+<defs><marker id="ch11-key-rotation-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch11-key-rotation-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="372" fill="#FFFFFF"/>
+<rect x="10" y="10" width="166" height="142" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="93" y="34" font-weight="600" text-anchor="middle">1 Add</text>
+<path d="M24 46H162" stroke="#DDE1E6"/>
+<text x="93" y="66.4" font-size="12.5" text-anchor="middle">Generate a new key</text>
+<text x="93" y="84.4" font-size="12.5" text-anchor="middle">Save it under a new</text>
+<text x="93" y="102.4" font-size="12.5" text-anchor="middle">profile id</text>
+<text x="93" y="120.4" font-size="12.5" text-anchor="middle">If <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">auth.order</tspan> is set,</text>
+<text x="93" y="138.4" font-size="12.5" text-anchor="middle">add it at the end</text>
+<path d="M176 81L187 81" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-key-rotation-a)"/>
+<rect x="188" y="10" width="166" height="142" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="271" y="34" font-weight="600" text-anchor="middle">2 Verify</text>
+<path d="M202 46H340" stroke="#DDE1E6"/>
+<text x="271" y="84.4" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">models.probe</tspan></text>
+<text x="271" y="102.4" font-size="12.5" text-anchor="middle">Test only the new profile</text>
+<text x="271" y="120.4" font-size="12.5" text-anchor="middle">Expect <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ok</tspan></text>
+<path d="M354 81L365 81" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-key-rotation-a)"/>
+<rect x="366" y="10" width="166" height="142" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="449" y="34" font-weight="600" text-anchor="middle">3 Switch</text>
+<path d="M380 46H518" stroke="#DDE1E6"/>
+<text x="449" y="75.4" font-size="12.5" text-anchor="middle">Try one session or agent</text>
+<text x="449" y="93.4" font-size="12.5" text-anchor="middle">Move it to the front of</text>
+<text x="449" y="111.4" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">auth.order</tspan></text>
+<text x="449" y="129.4" font-size="12.5" text-anchor="middle">Watch logs and health</text>
+<path d="M532 81L543 81" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch11-key-rotation-a)"/>
+<rect x="544" y="10" width="166" height="142" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="627" y="34" font-weight="600" text-anchor="middle">4 Revoke</text>
+<path d="M558 46H696" stroke="#DDE1E6"/>
+<text x="627" y="75.4" font-size="12.5" text-anchor="middle">Revoke the old key</text>
+<text x="627" y="93.4" font-size="12.5" text-anchor="middle">at the provider</text>
+<text x="627" y="111.4" font-size="12.5" text-anchor="middle">Delete the old profile</text>
+<text x="627" y="129.4" font-size="12.5" text-anchor="middle">Record the change</text>
+<rect x="188" y="184" width="166" height="46" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="271" y="203.4" font-size="12.5" text-anchor="middle">Do not switch;</text>
+<text x="271" y="219.4" font-size="12.5" text-anchor="middle">keep the old key</text>
+<path d="M271 152L271 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch11-key-rotation-r)"/>
+<text x="279" y="172.2" font-size="12" fill="#393939">Fails</text>
+<text x="10" y="262" font-size="13" font-weight="600">New key</text>
+<text x="10" y="318" font-size="13" font-weight="600">Old key</text>
+<rect x="70" y="242" width="106" height="32" rx="6" fill="#FFFFFF" stroke="#78A9FF"/>
+<text x="123" y="262.5" font-size="12.5" text-anchor="middle">Saved, not in use</text>
+<rect x="188" y="242" width="166" height="32" rx="6" fill="#F5F9FF" stroke="#78A9FF"/>
+<text x="271" y="262.5" font-size="12.5" text-anchor="middle">Test only</text>
+<rect x="366" y="242" width="166" height="32" rx="6" fill="#EDF5FF" stroke="#78A9FF"/>
+<text x="449" y="262.5" font-size="12.5" text-anchor="middle">Takes some requests</text>
+<rect x="544" y="242" width="166" height="32" rx="6" fill="#D0E2FF" stroke="#78A9FF"/>
+<text x="627" y="262.5" font-size="12.5" text-anchor="middle">Takes all requests</text>
+<rect x="70" y="298" width="462" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="301" y="318.5" font-size="12.5" text-anchor="middle">Still valid, so you can go back at any time</text>
+<rect x="544" y="298" width="166" height="32" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="627" y="318.4" font-size="12.5" text-anchor="middle">Invalid, no way back</text>
+<text x="360" y="356.4" font-size="12.5" text-anchor="middle" fill="#525252">If the old key goes first and the new one fails, there is nothing to go back to</text>
+</svg>

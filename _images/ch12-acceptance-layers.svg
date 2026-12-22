@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" width="720" height="338" role="img" aria-labelledby="ch12-acceptance-layers-t ch12-acceptance-layers-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch12-acceptance-layers-t">扩展变更后的分层验收路径</title>
+<desc id="ch12-acceptance-layers-d">扩展变更后，依次验收三层。插件层：运行 openclaw plugins doctor 和 openclaw plugins inspect &lt;id&gt; --runtime，确认插件已加载、配置与允许列表生效；未通过则修复插件配置或允许列表。策略层：运行 openclaw config get tools 并查看日志，确认允许与拒绝符合预期；未通过则修复 allow、deny 规则。入口层：运行 openclaw channels status --probe，确认渠道在线、门控与绑定生效；未通过则修复渠道、门控或绑定。每层修复后重跑本层检查，三层都通过后做端到端交互验证。</desc>
+<defs><marker id="ch12-acceptance-layers-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch12-acceptance-layers-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="338" fill="#FFFFFF"/>
+<rect x="12" y="12" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="62" y="33.4" font-size="12.5" text-anchor="middle">扩展变更</text>
+<rect x="12" y="64" width="92" height="64.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="100.8" font-size="13.5" font-weight="600" text-anchor="middle">插件层</text>
+<path d="M142 64H380L394 96.25L380 128.5H142L128 96.25Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="261" y="84.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw plugins doctor</tspan></text>
+<text x="261" y="100.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">plugins inspect &lt;id&gt; --runtime</tspan></text>
+<text x="261" y="117.1" font-size="12.5" text-anchor="middle">已加载，配置与允许列表生效？</text>
+<rect x="466" y="74.75" width="242" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="478" y="92.6" font-size="12.5">修复插件配置或允许列表</text>
+<text x="478" y="108.6" font-size="12.5">再重跑本层检查</text>
+<path d="M394 96.25L410 96.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="414" y="100.5" font-size="12" fill="#393939">未通过</text>
+<path d="M454 96.25L465 96.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<path d="M104 96.25L127 96.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<rect x="12" y="150.5" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="179.1" font-size="13.5" font-weight="600" text-anchor="middle">策略层</text>
+<path d="M142 150.5H380L394 174.5L380 198.5H142L128 174.5Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="261" y="170.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw config get tools</tspan></text>
+<text x="261" y="187.1" font-size="12.5" text-anchor="middle">查看日志，允许与拒绝符合预期？</text>
+<rect x="466" y="153" width="242" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="478" y="170.9" font-size="12.5">修复工具的 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">allow</tspan>、<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">deny</tspan> 规则</text>
+<text x="478" y="186.9" font-size="12.5">再重跑本层检查</text>
+<path d="M394 174.5L410 174.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="414" y="178.7" font-size="12" fill="#393939">未通过</text>
+<path d="M454 174.5L465 174.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<path d="M104 174.5L127 174.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<rect x="12" y="220.5" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="249.1" font-size="13.5" font-weight="600" text-anchor="middle">入口层</text>
+<path d="M142 220.5H380L394 244.5L380 268.5H142L128 244.5Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="261" y="240.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw channels status --probe</tspan></text>
+<text x="261" y="257.1" font-size="12.5" text-anchor="middle">渠道在线，门控与绑定生效？</text>
+<rect x="466" y="223" width="242" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="478" y="240.9" font-size="12.5">修复渠道、门控或绑定</text>
+<text x="478" y="256.9" font-size="12.5">再重跑本层检查</text>
+<path d="M394 244.5L410 244.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="414" y="248.7" font-size="12" fill="#393939">未通过</text>
+<path d="M454 244.5L465 244.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<path d="M104 244.5L127 244.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<path d="M58 46L58 63" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<path d="M58 128.5L58 149.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<text x="66" y="142.7" font-size="12" fill="#393939">通过</text>
+<path d="M58 198.5L58 219.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<text x="66" y="212.7" font-size="12" fill="#393939">通过</text>
+<path d="M58 268.5L58 293.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch12-acceptance-layers-a)"/>
+<text x="66" y="284.7" font-size="12" fill="#393939">通过</text>
+<rect x="12" y="294.5" width="140" height="32" rx="16" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="82" y="314.9" font-size="12.5" text-anchor="middle">端到端交互验证</text>
+</svg>

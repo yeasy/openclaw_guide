@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 696" width="720" height="696" role="img" aria-labelledby="ch15-session-memory-tree-t ch15-session-memory-tree-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch15-session-memory-tree-t">Decision tree for diagnosing session problems and high process memory</title>
+<desc id="ch15-session-memory-tree-d">Session problem or high RAM use → Identify the symptom first. High process memory: Check pressure events openclaw gateway stability --json → Falls after a peak: Normal variation. Keep watching; Keeps growing → next check; Upgrade to latest patch, disable plugins one by one Still growing? → No: Keep the change that worked; Yes: Export a diagnostic bundle, file an issue openclaw gateway diagnostics export. Lost context: New message starts afresh openclaw sessions --json dmScope, reset as expected? → No: Adjust the session scope or reset policy; Yes: Check whether /new or /reset was run; Fades in a long conversation /context detail, /status Check usage, compaction count → Limit too low: Raise contextTokens in the model entry within what the model supports; Recent details lost: Raise compaction.keepRecentTokens; Key facts lost: Save key facts to memory or a file. Mixed-up or repeated answers: Between different users session.dmScope Default main: shared by all DMs → With multiple users, change it to per-channel-peer; Within one session Start with /new and compare → See whether an old summary is the cause. Retest: Repeat the same action Is the problem gone? → Yes: Problem resolved; No: Export a diagnostic bundle, file an issue openclaw gateway diagnostics export.</desc>
+<defs><marker id="ch15-session-memory-tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch15-session-memory-tree-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="696" fill="#FFFFFF"/>
+<rect x="12" y="12" width="210" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="117" y="33.4" font-size="12.5" text-anchor="middle">Session problem or high RAM use</text>
+<path d="M222 29L247 29" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="248" y="12" width="180" height="34" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="338" y="33.4" font-size="12.5" text-anchor="middle">Identify the symptom first</text>
+<text x="66" y="82" font-size="12" text-anchor="middle" fill="#525252">Symptom</text>
+<text x="234" y="82" font-size="12" text-anchor="middle" fill="#525252">Check</text>
+<text x="570" y="82" font-size="12" text-anchor="middle" fill="#525252">Action</text>
+<rect x="22" y="91" width="88" height="157.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="157.3" font-size="13.5" font-weight="600" text-anchor="middle">High</text>
+<text x="66" y="174.3" font-size="13.5" font-weight="600" text-anchor="middle">process</text>
+<text x="66" y="191.3" font-size="13.5" font-weight="600" text-anchor="middle">memory</text>
+<rect x="134" y="91" width="200" height="60.5" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="109.1" font-size="13.5" font-weight="600" text-anchor="middle">Check pressure events</text>
+<text x="234" y="125.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway</tspan></text>
+<text x="234" y="142.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">  stability --json</tspan></text>
+<path d="M110 121.25L133 121.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M234 151.5L234 176.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<text x="242" y="167.8" font-size="12" fill="#393939">Keeps growing</text>
+<rect x="432" y="103.25" width="276" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="125.6" font-size="12.5">Normal variation. Keep watching</text>
+<path d="M334 121.25L350 121.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="118" font-size="12" fill="#393939">Falls after</text>
+<text x="354" y="132.9" font-size="12" fill="#393939">a peak</text>
+<path d="M410.682 121.25L431 121.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M148 177.75H320L334 210L320 242.25H148L134 210Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="197.9" font-size="12.5" text-anchor="middle">Upgrade to latest patch,</text>
+<text x="234" y="214.4" font-size="12.5" text-anchor="middle">disable plugins one by one</text>
+<text x="234" y="230.9" font-size="12.5" text-anchor="middle">Still growing?</text>
+<rect x="432" y="171.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="190.4" font-size="12.5">Keep the change that worked</text>
+<rect x="432" y="205.5" width="276" height="43" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="444" y="223.4" font-size="12.5">Export a diagnostic bundle, file an issue</text>
+<text x="444" y="239.4" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway diagnostics export</tspan></text>
+<path d="M334 210L345 210" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 186L345 227" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 186L350 186" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="190.2" font-size="12" fill="#393939">No</text>
+<path d="M373.34 186L431 186" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 227L350 227" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="231.2" font-size="12" fill="#393939">Yes</text>
+<path d="M378.678 227L431 227" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-r)"/>
+<rect x="22" y="257.5" width="88" height="195.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="351.3" font-size="13.5" font-weight="600" text-anchor="middle">Lost</text>
+<text x="66" y="368.3" font-size="13.5" font-weight="600" text-anchor="middle">context</text>
+<path d="M148 257.5H320L334 289.75L320 322H148L134 289.75Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="277.6" font-size="13.5" font-weight="600" text-anchor="middle">New message starts afresh</text>
+<text x="234" y="294.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw sessions --json</tspan></text>
+<text x="234" y="310.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">dmScope</tspan>, <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">reset</tspan> as expected?</text>
+<rect x="432" y="258.25" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="277.1" font-size="12.5">Adjust the session scope or reset policy</text>
+<rect x="432" y="292.25" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="311.1" font-size="12.5">Check whether <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/new</tspan> or <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/reset</tspan> was run</text>
+<path d="M334 289.75L345 289.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 272.75L345 306.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 272.75L350 272.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="276.9" font-size="12" fill="#393939">No</text>
+<path d="M373.34 272.75L431 272.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 306.75L350 306.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="310.9" font-size="12" fill="#393939">Yes</text>
+<path d="M378.678 306.75L431 306.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="134" y="360.25" width="200" height="60.5" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="378.4" font-size="13.5" font-weight="600" text-anchor="middle">Fades in a long conversation</text>
+<text x="234" y="394.9" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/context detail</tspan>, <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/status</tspan></text>
+<text x="234" y="411.4" font-size="12.5" text-anchor="middle">Check usage, compaction count</text>
+<rect x="432" y="328" width="276" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="345.9" font-size="12.5">Raise <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">contextTokens</tspan> in the model entry</text>
+<text x="444" y="361.9" font-size="12.5">within what the model supports</text>
+<rect x="432" y="376" width="276" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="398.4" font-size="12.5">Raise <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">compaction.keepRecentTokens</tspan></text>
+<rect x="432" y="417" width="276" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="439.4" font-size="12.5">Save key facts to memory or a file</text>
+<path d="M334 390.5L345 390.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 349.5L345 435" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 349.5L350 349.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="346.2" font-size="12" fill="#393939">Limit</text>
+<text x="354" y="361.2" font-size="12" fill="#393939">too low</text>
+<path d="M396.021 349.5L431 349.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 394L350 394" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="390.7" font-size="12" fill="#393939">Recent</text>
+<text x="354" y="405.7" font-size="12" fill="#393939">details lost</text>
+<path d="M414.695 394L431 394" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 435L350 435" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="431.7" font-size="12" fill="#393939">Key facts</text>
+<text x="354" y="446.7" font-size="12" fill="#393939">lost</text>
+<path d="M407.354 435L431 435" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M110 355.25L118 355.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 289.75L118 390.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 289.75L133 289.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M118 390.5L133 390.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="22" y="462" width="88" height="110.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="504.8" font-size="13.5" font-weight="600" text-anchor="middle">Mixed-up</text>
+<text x="66" y="521.8" font-size="13.5" font-weight="600" text-anchor="middle">or repeated</text>
+<text x="66" y="538.8" font-size="13.5" font-weight="600" text-anchor="middle">answers</text>
+<rect x="134" y="462" width="200" height="60.5" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="480.1" font-size="13.5" font-weight="600" text-anchor="middle">Between different users</text>
+<text x="234" y="496.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">session.dmScope</tspan></text>
+<text x="234" y="513.1" font-size="12.5" text-anchor="middle">Default <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">main</tspan>: shared by all DMs</text>
+<rect x="432" y="470.75" width="276" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="488.6" font-size="12.5">With multiple users, change it to</text>
+<text x="444" y="504.6" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">per-channel-peer</tspan></text>
+<path d="M334 492.25L431 492.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<rect x="134" y="528.5" width="200" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="546.6" font-size="13.5" font-weight="600" text-anchor="middle">Within one session</text>
+<text x="234" y="563.1" font-size="12.5" text-anchor="middle">Start with <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/new</tspan> and compare</text>
+<rect x="432" y="536" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="554.9" font-size="12.5">See whether an old summary is the cause</text>
+<path d="M334 550.5L431 550.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M110 517.25L118 517.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 492.25L118 550.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 492.25L133 492.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M118 550.5L133 550.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M338 46L338 55Q338 62 331 62L16 62Q9 62 9 69L9 517.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M9 169.75L21 169.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M9 355.25L21 355.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M9 517.25L21 517.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M22.5 576.5V582.5H707.5V576.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M234 582.5L234 620" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<text x="242" y="596.7" font-size="12" fill="#393939">After fixing a context or mixed-up session problem</text>
+<rect x="22" y="606.5" width="88" height="77" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="649.5" font-size="13.5" font-weight="600" text-anchor="middle">Retest</text>
+<path d="M148 621H320L334 645L320 669H148L134 645Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="641.1" font-size="12.5" text-anchor="middle">Repeat the same action</text>
+<text x="234" y="657.6" font-size="12.5" text-anchor="middle">Is the problem gone?</text>
+<rect x="432" y="606.5" width="150" height="29" rx="14.5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="507" y="625.4" font-size="12.5" text-anchor="middle">Problem resolved</text>
+<rect x="432" y="640.5" width="276" height="43" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="444" y="658.4" font-size="12.5">Export a diagnostic bundle, file an issue</text>
+<text x="444" y="674.4" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway diagnostics export</tspan></text>
+<path d="M334 645L345 645" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 621L345 662" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 621L350 621" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="625.2" font-size="12" fill="#393939">Yes</text>
+<path d="M378.678 621L431 621" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-a)"/>
+<path d="M345 662L350 662" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="666.2" font-size="12" fill="#393939">No</text>
+<path d="M373.34 662L431 662" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch15-session-memory-tree-r)"/>
+</svg>

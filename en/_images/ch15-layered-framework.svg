@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 598" width="720" height="598" role="img" aria-labelledby="ch15-layered-framework-t ch15-layered-framework-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch15-layered-framework-t">Layered diagnostic framework</title>
+<desc id="ch15-layered-framework-d">User observes a problem. Startup: openclaw gateway status Process, config, and dependencies in order? → Fails: Figure 15-2: Startup failures Section 15.1.3; Passes → next. Message intake: openclaw channels status --probe Did the message reach the Gateway? → Fails: Figure 15-3: Missing messages Section 15.1.4; Passes → next. Model calls: openclaw models status Credentials, quota, and provider in order? → Fails: Figure 15-4: Model call problems Section 15.1.5; Passes → next. Tool execution: /tools verbose Tool permissions, arguments, and dependencies in order? → Fails: Figure 15-5: Tool failures Section 15.1.6; Passes → next. Sessions, memory: /context detail Context, sessions, and memory stable? → Fails: Figure 15-6: Sessions and RAM Section 15.1.7; Passes → next. Performance: Latency, resource, queue metrics in line with your baseline? → Fails: Figure 15-7: Slow responses 15.1.8, or Figure 15-8 under high load; Passes → next.</desc>
+<defs><marker id="ch15-layered-framework-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch15-layered-framework-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="598" fill="#FFFFFF"/>
+<rect x="12" y="12" width="180" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="102" y="33.4" font-size="12.5" text-anchor="middle">User observes a problem</text>
+<rect x="12" y="64" width="92" height="64.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="100.8" font-size="13.5" font-weight="600" text-anchor="middle">Startup</text>
+<path d="M142 64H374L388 96.25L374 128.5H142L128 96.25Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="84.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway status</tspan></text>
+<text x="258" y="100.6" font-size="12.5" text-anchor="middle">Process, config, and</text>
+<text x="258" y="117.1" font-size="12.5" text-anchor="middle">dependencies in order?</text>
+<rect x="450" y="74.75" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="92.6" font-size="13.5" font-weight="600">Figure 15-2: Startup failures</text>
+<text x="462" y="108.6" font-size="12.5">Section 15.1.3</text>
+<path d="M388 96.25L404 96.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="100.5" font-size="12" fill="#393939">Fails</text>
+<path d="M437.336 96.25L449 96.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 96.25L127 96.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="150.5" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="170.6" font-size="13.5" font-weight="600" text-anchor="middle">Message</text>
+<text x="58" y="187.6" font-size="13.5" font-weight="600" text-anchor="middle">intake</text>
+<path d="M142 150.5H374L388 174.5L374 198.5H142L128 174.5Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="170.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw channels status --probe</tspan></text>
+<text x="258" y="187.1" font-size="12.5" text-anchor="middle">Did the message reach the Gateway?</text>
+<rect x="450" y="153" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="170.9" font-size="13.5" font-weight="600">Figure 15-3: Missing messages</text>
+<text x="462" y="186.9" font-size="12.5">Section 15.1.4</text>
+<path d="M388 174.5L404 174.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="178.7" font-size="12" fill="#393939">Fails</text>
+<path d="M437.336 174.5L449 174.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 174.5L127 174.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="220.5" width="92" height="64.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="248.8" font-size="13.5" font-weight="600" text-anchor="middle">Model</text>
+<text x="58" y="265.8" font-size="13.5" font-weight="600" text-anchor="middle">calls</text>
+<path d="M142 220.5H374L388 252.75L374 285H142L128 252.75Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="240.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw models status</tspan></text>
+<text x="258" y="257.1" font-size="12.5" text-anchor="middle">Credentials, quota, and</text>
+<text x="258" y="273.6" font-size="12.5" text-anchor="middle">provider in order?</text>
+<rect x="450" y="231.25" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="249.1" font-size="13.5" font-weight="600">Figure 15-4: Model call problems</text>
+<text x="462" y="265.1" font-size="12.5">Section 15.1.5</text>
+<path d="M388 252.75L404 252.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="256.9" font-size="12" fill="#393939">Fails</text>
+<path d="M437.336 252.75L449 252.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 252.75L127 252.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="307" width="92" height="64.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="335.3" font-size="13.5" font-weight="600" text-anchor="middle">Tool</text>
+<text x="58" y="352.3" font-size="13.5" font-weight="600" text-anchor="middle">execution</text>
+<path d="M142 307H374L388 339.25L374 371.5H142L128 339.25Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="327.1" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/tools verbose</tspan></text>
+<text x="258" y="343.6" font-size="12.5" text-anchor="middle">Tool permissions, arguments,</text>
+<text x="258" y="360.1" font-size="12.5" text-anchor="middle">and dependencies in order?</text>
+<rect x="450" y="317.75" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="335.6" font-size="13.5" font-weight="600">Figure 15-5: Tool failures</text>
+<text x="462" y="351.6" font-size="12.5">Section 15.1.6</text>
+<path d="M388 339.25L404 339.25" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="343.4" font-size="12" fill="#393939">Fails</text>
+<path d="M437.336 339.25L449 339.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 339.25L127 339.25" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="393.5" width="92" height="64.5" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="421.8" font-size="13.5" font-weight="600" text-anchor="middle">Sessions,</text>
+<text x="58" y="438.8" font-size="13.5" font-weight="600" text-anchor="middle">memory</text>
+<path d="M142 393.5H374L388 425.75L374 458H142L128 425.75Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="413.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/context detail</tspan></text>
+<text x="258" y="430.1" font-size="12.5" text-anchor="middle">Context, sessions, and</text>
+<text x="258" y="446.6" font-size="12.5" text-anchor="middle">memory stable?</text>
+<rect x="450" y="404.25" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="422.1" font-size="13.5" font-weight="600">Figure 15-6: Sessions and RAM</text>
+<text x="462" y="438.1" font-size="12.5">Section 15.1.7</text>
+<path d="M388 425.75L404 425.75" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="429.9" font-size="12" fill="#393939">Fails</text>
+<path d="M437.336 425.75L449 425.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 425.75L127 425.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<rect x="12" y="480" width="92" height="48" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="58" y="508.6" font-size="13.5" font-weight="600" text-anchor="middle">Performance</text>
+<path d="M142 480H374L388 504L374 528H142L128 504Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="258" y="500.1" font-size="12.5" text-anchor="middle">Latency, resource, queue metrics</text>
+<text x="258" y="516.6" font-size="12.5" text-anchor="middle">in line with your baseline?</text>
+<rect x="450" y="482.5" width="258" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="462" y="500.4" font-size="13.5" font-weight="600">Figure 15-7: Slow responses</text>
+<text x="462" y="516.4" font-size="12.5">15.1.8, or Figure 15-8 under high load</text>
+<path d="M388 504L404 504" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="408" y="508.2" font-size="12" fill="#393939">Fails</text>
+<path d="M437.336 504L449 504" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M104 504L127 504" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M58 46L58 63" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<path d="M58 128.5L58 149.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="142.7" font-size="12" fill="#393939">Passes</text>
+<path d="M58 198.5L58 219.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="212.7" font-size="12" fill="#393939">Passes</text>
+<path d="M58 285L58 306" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="299.2" font-size="12" fill="#393939">Passes</text>
+<path d="M58 371.5L58 392.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="385.7" font-size="12" fill="#393939">Passes</text>
+<path d="M58 458L58 479" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="472.2" font-size="12" fill="#393939">Passes</text>
+<path d="M58 528L58 553" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-layered-framework-a)"/>
+<text x="66" y="544.2" font-size="12" fill="#393939">Passes</text>
+<rect x="12" y="554" width="370" height="32" rx="16" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="197" y="574.4" font-size="12.5" text-anchor="middle">Return to the framework and reassess the layer (15.1.9)</text>
+</svg>

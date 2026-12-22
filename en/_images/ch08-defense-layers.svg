@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" width="720" height="428" role="img" aria-labelledby="ch08-defense-layers-t ch08-defense-layers-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch08-defense-layers-t">Four defense layers, their controls, and how to verify them</title>
+<desc id="ch08-defense-layers-d">A request passes through four layers of defense. The entry layer decides who can trigger an agent, with device and direct message pairing, allowlists, and group mention rules. The routing layer decides which agent handles the request, with bindings and the dmScope session setting. The tool layer decides which tools can be used, with allow and deny rules, sandboxing and workspaceAccess, and controls on elevated host execution. The runtime and data layer decides who can read secrets and data, with SecretRef injection, access permissions on the state directory and logs, and retention limits. Verify every layer with openclaw doctor, status --deep, secrets audit --check, and security audit.</desc>
+<defs><marker id="ch08-defense-layers-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch08-defense-layers-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="428" fill="#FFFFFF"/>
+<rect x="24" y="10" width="100" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="74" y="33" text-anchor="middle">Request</text>
+<rect x="8" y="72" width="500" height="72" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<path d="M74 46L74 71" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch08-defense-layers-a)"/>
+<text x="20" y="104" font-weight="600">Entry</text>
+<text x="20" y="124" font-size="12.5" fill="#525252">Who can trigger</text>
+<rect x="144" y="82" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="200.35" y="104.5" font-size="12" text-anchor="middle">Device and</text>
+<text x="200.35" y="121.5" font-size="12" text-anchor="middle">DM pairing</text>
+<rect x="264.7" y="82" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="321.05" y="113" font-size="12" text-anchor="middle">Allowlists</text>
+<rect x="385.3" y="82" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="441.65" y="104.5" font-size="12" text-anchor="middle">Group</text>
+<text x="441.65" y="121.5" font-size="12" text-anchor="middle">mention rules</text>
+<path d="M551 108L509 108" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch08-defense-layers-a)"/>
+<rect x="8" y="162" width="500" height="72" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<path d="M74 144L74 161" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch08-defense-layers-a)"/>
+<text x="20" y="194" font-weight="600">Routing</text>
+<text x="20" y="214" font-size="12.5" fill="#525252">Which agent</text>
+<rect x="144" y="172" width="173" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="230.5" y="194.5" font-size="12" text-anchor="middle">bindings</text>
+<text x="230.5" y="211.5" font-size="12" text-anchor="middle">pin the agent</text>
+<rect x="325" y="172" width="173" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="411.5" y="194.5" font-size="12" text-anchor="middle">dmScope</text>
+<text x="411.5" y="211.5" font-size="12" text-anchor="middle">isolates DM sessions</text>
+<path d="M551 198L509 198" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch08-defense-layers-a)"/>
+<rect x="8" y="252" width="500" height="72" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<path d="M74 234L74 251" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch08-defense-layers-a)"/>
+<text x="20" y="284" font-weight="600">Tools</text>
+<text x="20" y="304" font-size="12.5" fill="#525252">Which tools</text>
+<rect x="144" y="262" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="200.35" y="284.5" font-size="12" text-anchor="middle">Allow and</text>
+<text x="200.35" y="301.5" font-size="12" text-anchor="middle">deny rules</text>
+<rect x="264.7" y="262" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="321.05" y="284.5" font-size="12" text-anchor="middle">Sandbox</text>
+<text x="321.05" y="301.5" font-size="12" text-anchor="middle">workspaceAccess</text>
+<rect x="385.3" y="262" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="441.65" y="284.5" font-size="12" text-anchor="middle">Elevated</text>
+<text x="441.65" y="301.5" font-size="12" text-anchor="middle">host execution</text>
+<path d="M551 288L509 288" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch08-defense-layers-a)"/>
+<rect x="8" y="342" width="500" height="72" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<path d="M74 324L74 341" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch08-defense-layers-a)"/>
+<text x="20" y="374" font-weight="600">Runtime, data</text>
+<text x="20" y="394" font-size="12.5" fill="#525252">Who can read</text>
+<rect x="144" y="352" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="200.35" y="374.5" font-size="12" text-anchor="middle">SecretRef</text>
+<text x="200.35" y="391.5" font-size="12" text-anchor="middle">injects secrets</text>
+<rect x="264.7" y="352" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="321.05" y="374.5" font-size="12" text-anchor="middle">State, logs</text>
+<text x="321.05" y="391.5" font-size="12" text-anchor="middle">permissions</text>
+<rect x="385.3" y="352" width="112.7" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="441.65" y="374.5" font-size="12" text-anchor="middle">Logs, diagnostics</text>
+<text x="441.65" y="391.5" font-size="12" text-anchor="middle">retention</text>
+<path d="M551 378L509 378" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ch08-defense-layers-a)"/>
+<rect x="552" y="72" width="160" height="342" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="632" y="112" font-weight="600" text-anchor="middle">Verify every layer</text>
+<text x="632" y="134" font-size="12.5" text-anchor="middle" fill="#525252">Run again after releases</text>
+<text x="632" y="152" font-size="12.5" text-anchor="middle" fill="#525252">and config changes</text>
+<text x="632" y="198" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">openclaw doctor</text>
+<text x="632" y="244" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">openclaw status</text>
+<text x="632" y="261" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">--deep</text>
+<text x="632" y="302" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">openclaw secrets</text>
+<text x="632" y="319" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">audit --check</text>
+<text x="632" y="360" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">openclaw security</text>
+<text x="632" y="377" font-family="SF Mono, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">audit</text>
+</svg>

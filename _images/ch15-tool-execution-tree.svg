@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 872" width="720" height="872" role="img" aria-labelledby="ch15-tool-execution-tree-t ch15-tool-execution-tree-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="ch15-tool-execution-tree-t">工具执行失败诊断决策树</title>
+<desc id="ch15-tool-execution-tree-d">工具没有给出预期结果 → 先确认失败发生在哪一步。未执行：/tools verbose 能看到该工具？ → 否，被策略排除：按最小权限调整 tools.profile、allow、deny 或渠道策略；否，未被排除：openclaw plugins list 确认插件已启用；是 → 下一项；正在等待执行审批？ → 是：由审批人核对命令后处理；否：按工具 Schema 核对参数。执行时，报错：无法连接，服务状态页正常？例：githubstatus.com → 否：等待恢复；是：curl -I https://api.github.com 从执行环境测试，检查代理和防火墙 Docker 沙箱默认不能访问网络；认证失败 → 更新过期的令牌；权限不足 → 只补充该操作所需的权限范围；超时 → 拆小任务，或调整该工具的 timeout；资源不存在 → 核对传入的 ID，如 PR 编号。返回，空结果：条件过严 → 放宽日期范围或过滤条件；数据源为空 → 直接在数据源中查询，确认有数据；命中旧缓存 → 检查该工具的缓存有效期；输出格式不符 → 核对工具的输出 Schema。复测：重新执行，结果符合预期？ → 是：故障排除；否 → 下一项；收集结构化日志 openclaw logs --limit 500 --max-bytes 500000 --json → 还有未查的分支：继续查其余分支；都已查过：按 15.1.9 重新判断故障层级仍无法定位时导出诊断包并提交 Issue openclaw gateway diagnostics export。</desc>
+<defs><marker id="ch15-tool-execution-tree-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch15-tool-execution-tree-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="872" fill="#FFFFFF"/>
+<rect x="12" y="12" width="160" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="92" y="33.4" font-size="12.5" text-anchor="middle">工具没有给出预期结果</text>
+<path d="M172 29L197 29" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="198" y="12" width="190" height="34" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="293" y="33.4" font-size="12.5" text-anchor="middle">先确认失败发生在哪一步</text>
+<text x="66" y="82" font-size="12" text-anchor="middle" fill="#525252">现象</text>
+<text x="234" y="82" font-size="12" text-anchor="middle" fill="#525252">检查</text>
+<text x="570" y="82" font-size="12" text-anchor="middle" fill="#525252">处理</text>
+<rect x="22" y="91" width="88" height="174" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="182.6" font-size="13.5" font-weight="600" text-anchor="middle">未执行</text>
+<path d="M148 112.5H320L334 136.5L320 160.5H148L134 136.5Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="132.6" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">/tools verbose</tspan></text>
+<text x="234" y="149.1" font-size="12.5" text-anchor="middle">能看到该工具？</text>
+<path d="M110 136.5L133 136.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M234 160.5L234 215.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<text x="242" y="191.8" font-size="12" fill="#393939">是</text>
+<rect x="432" y="91" width="276" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="108.9" font-size="12.5">按最小权限调整 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">tools.profile</tspan>、</text>
+<text x="444" y="124.9" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">allow</tspan>、<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">deny</tspan> 或渠道策略</text>
+<rect x="432" y="139" width="276" height="43" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="156.9" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw plugins list</tspan></text>
+<text x="444" y="172.9" font-size="12.5">确认插件已启用</text>
+<path d="M334 136.5L345 136.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 112.5L345 160.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 112.5L350 112.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="109.2" font-size="12" fill="#393939">否</text>
+<text x="354" y="124.2" font-size="12" fill="#393939">被策略排除</text>
+<path d="M418 112.5L431 112.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M345 160.5L350 160.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="157.2" font-size="12" fill="#393939">否</text>
+<text x="354" y="172.2" font-size="12" fill="#393939">未被排除</text>
+<path d="M406 160.5L431 160.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M144.72 216.75H323.28L334 233.5L323.28 250.25H144.72L134 233.5Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="237.9" font-size="12.5" text-anchor="middle">正在等待执行审批？</text>
+<rect x="432" y="202" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="220.9" font-size="12.5">由审批人核对命令后处理</text>
+<rect x="432" y="236" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="254.9" font-size="12.5">按工具 Schema 核对参数</text>
+<path d="M334 233.5L345 233.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 216.5L345 250.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 216.5L350 216.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="220.7" font-size="12" fill="#393939">是</text>
+<path d="M370 216.5L431 216.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M345 250.5L350 250.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="254.7" font-size="12" fill="#393939">否</text>
+<path d="M370 250.5L431 250.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="22" y="274" width="88" height="237" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="388.6" font-size="13.5" font-weight="600" text-anchor="middle">执行时</text>
+<text x="66" y="405.6" font-size="13.5" font-weight="600" text-anchor="middle">报错</text>
+<path d="M148 288.25H320L334 320.5L320 352.75H148L134 320.5Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="308.4" font-size="13.5" font-weight="600" text-anchor="middle">无法连接</text>
+<text x="234" y="324.9" font-size="12.5" text-anchor="middle">服务状态页正常？</text>
+<text x="234" y="341.4" font-size="12.5" text-anchor="middle">例：githubstatus.com</text>
+<rect x="432" y="274" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="292.9" font-size="12.5">等待恢复</text>
+<rect x="432" y="308" width="276" height="59" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="325.9" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">curl -I https://api.github.com</tspan></text>
+<text x="444" y="341.9" font-size="12.5">从执行环境测试，检查代理和防火墙</text>
+<text x="444" y="357.9" font-size="12.5">Docker 沙箱默认不能访问网络</text>
+<path d="M334 320.5L345 320.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 288.5L345 337.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 288.5L350 288.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="292.7" font-size="12" fill="#393939">否</text>
+<path d="M370 288.5L431 288.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M345 337.5L350 337.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="341.7" font-size="12" fill="#393939">是</text>
+<path d="M370 337.5L431 337.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="373" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="392.4" font-size="13.5" font-weight="600" text-anchor="middle">认证失败</text>
+<rect x="432" y="373.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="392.4" font-size="12.5">更新过期的令牌</text>
+<path d="M334 388L431 388" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="409" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="428.4" font-size="13.5" font-weight="600" text-anchor="middle">权限不足</text>
+<rect x="432" y="409.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="428.4" font-size="12.5">只补充该操作所需的权限范围</text>
+<path d="M334 424L431 424" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="445" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="464.4" font-size="13.5" font-weight="600" text-anchor="middle">超时</text>
+<rect x="432" y="445.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="464.4" font-size="12.5">拆小任务，或调整该工具的 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">timeout</tspan></text>
+<path d="M334 460L431 460" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="481" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="500.4" font-size="13.5" font-weight="600" text-anchor="middle">资源不存在</text>
+<rect x="432" y="481.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="500.4" font-size="12.5">核对传入的 ID，如 PR 编号</text>
+<path d="M334 496L431 496" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M110 392.5L118 392.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 320.5L118 496" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 320.5L133 320.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M118 388L133 388" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M118 424L133 424" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M118 460L133 460" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M118 496L133 496" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="22" y="520" width="88" height="138" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="585" font-size="13.5" font-weight="600" text-anchor="middle">返回</text>
+<text x="66" y="602" font-size="13.5" font-weight="600" text-anchor="middle">空结果</text>
+<rect x="134" y="520" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="539.4" font-size="13.5" font-weight="600" text-anchor="middle">条件过严</text>
+<rect x="432" y="520.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="539.4" font-size="12.5">放宽日期范围或过滤条件</text>
+<path d="M334 535L431 535" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="556" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="575.4" font-size="13.5" font-weight="600" text-anchor="middle">数据源为空</text>
+<rect x="432" y="556.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="575.4" font-size="12.5">直接在数据源中查询，确认有数据</text>
+<path d="M334 571L431 571" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="592" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="611.4" font-size="13.5" font-weight="600" text-anchor="middle">命中旧缓存</text>
+<rect x="432" y="592.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="611.4" font-size="12.5">检查该工具的缓存有效期</text>
+<path d="M334 607L431 607" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="628" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="647.4" font-size="13.5" font-weight="600" text-anchor="middle">输出格式不符</text>
+<rect x="432" y="628.5" width="276" height="29" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="647.4" font-size="12.5">核对工具的输出 Schema</text>
+<path d="M334 643L431 643" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M110 589L118 589" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 535L118 643" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M118 535L133 535" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M118 571L133 571" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M118 607L133 607" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M118 643L133 643" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M293 46L293 55Q293 62 286 62L16 62Q9 62 9 69L9 589" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M9 178L21 178" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M9 392.5L21 392.5" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M9 589L21 589" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M22.5 662V668H707.5V662" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M234 668L234 691" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<text x="242" y="682.2" font-size="12" fill="#393939">处理后</text>
+<rect x="22" y="692" width="88" height="168" rx="6" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="66" y="780.5" font-size="13.5" font-weight="600" text-anchor="middle">复测</text>
+<path d="M148 692H320L334 716L320 740H148L134 716Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="712.1" font-size="12.5" text-anchor="middle">重新执行</text>
+<text x="234" y="728.6" font-size="12.5" text-anchor="middle">结果符合预期？</text>
+<path d="M234 740L234 778.75" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<text x="242" y="763.1" font-size="12" fill="#393939">否</text>
+<rect x="432" y="701.5" width="150" height="29" rx="14.5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="507" y="720.4" font-size="12.5" text-anchor="middle">故障排除</text>
+<path d="M334 716L350 716" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="720.2" font-size="12" fill="#393939">是</text>
+<path d="M370 716L431 716" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<rect x="134" y="779.75" width="200" height="60.5" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="234" y="797.9" font-size="13.5" font-weight="600" text-anchor="middle">收集结构化日志</text>
+<text x="234" y="814.4" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw logs --limit 500</tspan></text>
+<text x="234" y="830.9" font-size="12.5" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">  --max-bytes 500000 --json</tspan></text>
+<rect x="432" y="760" width="276" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="444" y="782.4" font-size="12.5">继续查其余分支</text>
+<rect x="432" y="801" width="276" height="59" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="444" y="818.9" font-size="12.5">按 15.1.9 重新判断故障层级</text>
+<text x="444" y="834.9" font-size="12.5">仍无法定位时导出诊断包并提交 Issue</text>
+<text x="444" y="850.9" font-size="12.5"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">openclaw gateway diagnostics export</tspan></text>
+<path d="M334 810L345 810" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 778L345 830.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M345 778L350 778" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="774.7" font-size="12" fill="#393939">还有未查</text>
+<text x="354" y="789.7" font-size="12" fill="#393939">的分支</text>
+<path d="M406 778L431 778" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-a)"/>
+<path d="M345 830.5L350 830.5" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="354" y="834.7" font-size="12" fill="#393939">都已查过</text>
+<path d="M406 830.5L431 830.5" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#ch15-tool-execution-tree-r)"/>
+</svg>

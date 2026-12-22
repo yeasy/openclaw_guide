@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 736" width="720" height="736" role="img" aria-labelledby="ch07-feishu-sequence-t ch07-feishu-sequence-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="ch07-feishu-sequence-t">End-to-end interactions during Feishu setup</title>
+<desc id="ch07-feishu-sequence-d">Setup has five steps. First, create the app in Feishu, configure permissions, and enable the bot. Second, run the channel wizard in OpenClaw and enter the App ID and App Secret. Third, the Gateway establishes a persistent connection to Feishu. Fourth, choose the persistent connection in Feishu and add the message event, which can be saved only while the connection is up. Fifth, create a version and publish the app. In the first DM, Feishu pushes the user’s message to the Gateway. If the sender requires pairing, the Gateway returns a pairing code, an administrator approves it, and the user sends another message. The reply is then shown to the user through Feishu.</desc>
+<defs><marker id="ch07-feishu-sequence-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="ch07-feishu-sequence-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="736" fill="#FFFFFF"/>
+
+<path d="M104 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M360 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M612 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="22" y="10" width="164" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="104" y="35" font-size="13.5" font-weight="600" text-anchor="middle">User (Feishu client)</text>
+<rect x="278" y="10" width="164" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="360" y="35" font-size="13.5" font-weight="600" text-anchor="middle">Feishu Open Platform</text>
+<rect x="530" y="10" width="164" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="612" y="35" font-size="13.5" font-weight="600" text-anchor="middle">OpenClaw Gateway</text>
+<rect x="8" y="62" width="704" height="284" rx="8" fill="#F7F8FA" fill-opacity="0.75" stroke="#DDE1E6"/>
+<text x="118" y="84" font-size="13.5" font-weight="600">Setup (the five steps above)</text>
+<rect x="8" y="354" width="704" height="372" rx="8" fill="#F7F8FA" fill-opacity="0.75" stroke="#DDE1E6"/>
+<text x="118" y="376" font-size="13.5" font-weight="600">First DM</text>
+<rect x="16" y="450" width="688" height="190" rx="6" fill="none" stroke="#A8A8A8" stroke-dasharray="4 3"/>
+<text x="118" y="470" font-size="13" font-weight="600" fill="#525252">If the sender requires pairing</text>
+<path d="M104 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M360 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M612 50V726" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="262" y="96" width="196" height="48" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="117" font-size="13" text-anchor="middle">1. Create the app, set</text>
+<text x="360" y="135" font-size="13" text-anchor="middle">permissions, enable the bot</text>
+<rect x="520" y="150" width="184" height="48" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="612" y="171" font-size="13" text-anchor="middle">2. Run the channel wizard,</text>
+<text x="612" y="189" font-size="13" text-anchor="middle">enter App ID and App Secret</text>
+<path d="M610 222L362 222" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="214" font-size="13" text-anchor="middle">3. Open persistent connection</text>
+<rect x="262" y="232" width="196" height="66" rx="4" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="360" y="253" font-size="13" text-anchor="middle">4. Choose the connection,</text>
+<text x="360" y="271" font-size="13" text-anchor="middle">add the message event</text>
+<text x="360" y="289" font-size="13" text-anchor="middle">Saved only while connected</text>
+<rect x="262" y="306" width="196" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="327" font-size="13" text-anchor="middle">5. Create a version, publish</text>
+<path d="M106 406L358 406" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="398" font-size="13" text-anchor="middle">Send a DM</text>
+<path d="M362 438L610 438" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="430" font-size="13" text-anchor="middle">Push im.message.receive_v1</text>
+<path d="M610 502L362 502" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="494" font-size="13" text-anchor="middle">Return a pairing code</text>
+<path d="M358 534L106 534" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="526" font-size="13" text-anchor="middle">Show the pairing code</text>
+<rect x="530" y="546" width="164" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="612" y="567" font-size="13" text-anchor="middle">Administrator approves</text>
+<path d="M106 600L358 600" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="592" font-size="13" text-anchor="middle">Send another message</text>
+<path d="M362 630L610 630" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="622" font-size="13" text-anchor="middle">Push the message</text>
+<path d="M610 670L362 670" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="486" y="662" font-size="13" text-anchor="middle">Send the reply</text>
+<path d="M358 706L106 706" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#ch07-feishu-sequence-a)"/>
+<text x="232" y="698" font-size="13" text-anchor="middle">Show the reply</text>
+</svg>
