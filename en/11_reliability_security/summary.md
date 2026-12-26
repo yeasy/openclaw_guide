@@ -6,7 +6,7 @@
 
 - To rotate a key, add, verify, switch, then revoke. A saved profile takes precedence over an environment variable.
 - Cooldowns depend on the failure type. Rate limits follow the time the provider specifies, billing and permanent authentication failures disable a profile for 10 minutes, and failures such as authentication errors and timeouts cool down for 30 seconds to 5 minutes.
-- Model fallback has a limited scope. Models that a user selects manually, and agent primary models without `fallbacks`, do not fall back after a failure.
+- From v2026.12.18, an API model selected in chat can use configured fallbacks. A directly selected CLI client and an agent primary with no `fallbacks` have no backup.
 - Tool policies determine whether a tool can be called, sandboxes determine where it runs, approvals determine whether it needs human confirmation first, and auditing records what was called. No single layer guarantees security.
 
 ### 11.5.2 Self-Check

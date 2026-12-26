@@ -48,7 +48,7 @@ New to OpenClaw? Follow these three steps:
 2. **Initialize** (2 min): `openclaw onboard --install-daemon` → follow the wizard to configure your model API key and install the background service
 3. **Chat** (2 min): Run `openclaw dashboard`, send a message in the console, and confirm that you receive a reply
 
-See [Chapter 2: Setup](en/02_setup/README.md) and [Chapter 3: First Conversation](en/03_minimal_loop/README.md).
+See [Chapter 2: Setup](https://baohua.ai/books/openclaw_guide/en/02_setup/index.html) and [Chapter 3: First Conversation](https://baohua.ai/books/openclaw_guide/en/03_minimal_loop/index.html).
 
 ## Learning Paths
 
