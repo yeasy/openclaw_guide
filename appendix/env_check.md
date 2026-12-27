@@ -45,9 +45,9 @@ echo "测试运行期网络（模型供应商 API，以 OpenAI 为例，可替�
 if [ -n "${OPENAI_API_KEY:-}" ]; then
   # 从标准输入传入请求头，避免密钥出现在进程列表中
   printf 'Authorization: Bearer %s\n' "$OPENAI_API_KEY" |
-    curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" -H @- https://api.openai.com/v1/models
+    curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" -H @- https://api.openai.com/v1/models || failed=1
 else
-  curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models
+  curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models || failed=1
 fi
 echo "提示: 200 表示鉴权通过。401 表示认证失败，403 表示访问被拒。"
 echo "如果启用了 OpenClaw 托管代理，shell curl 不会验证运行时代理路径；请检查 proxy.enabled / proxy.proxyUrl 或 OPENCLAW_PROXY_URL，并运行 openclaw proxy validate。"
@@ -57,6 +57,8 @@ if [ "$failed" -ne 0 ]; then
 fi
 echo "自检完成"
 ```
+
+模型接口只检查连通性。连接失败或超时，脚本以状态码 1 退出。收到 HTTP 401 或 403，说明服务端已响应，但未授权访问。
 
 **正常环境下的预期输出**：
 

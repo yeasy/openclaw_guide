@@ -71,6 +71,15 @@ class Walkthroughs(unittest.TestCase):
         for page in pages("14.4"):
             self.assertIn("Latest run", page)
 
+    def test_per_request_cost_amortizes_shared_monthly_costs(self):
+        for page in pages("14.2"):
+            model = page.split("### 14.2.3 ")[1].split("### 14.2.4 ")[0]
+            self.assertRegex(model, r"÷ (?:月请求数|monthly requests)")
+            example = page.split("### 14.2.4 ")[1].split("### 14.2.5 ")[0].replace(",", "")
+            total, = re.findall(r"\| \*\*\$(\d+\.\d+)\*\* \|", example)
+            average, = re.findall(r"≈ (0\.\d+)", example)
+            self.assertEqual(Decimal(average), round(Decimal(total) / 150_000, 5))
+
     def test_arrivals_count_intervals_after_first_token(self):
         for page in pages("14.2"):
             formula, = re.findall(r"^\$\$T_\{llm\} = (.+?)\$\$$", page, re.M)

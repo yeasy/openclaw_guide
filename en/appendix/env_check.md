@@ -45,9 +45,9 @@ echo "Testing runtime connectivity (model provider API, using OpenAI as an examp
 if [ -n "${OPENAI_API_KEY:-}" ]; then
   # Pass the header through stdin to keep the key out of the process list
   printf 'Authorization: Bearer %s\n' "$OPENAI_API_KEY" |
-    curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" -H @- https://api.openai.com/v1/models
+    curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" -H @- https://api.openai.com/v1/models || failed=1
 else
-  curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models
+  curl -sS -m 10 -o /dev/null -w "llm provider: %{http_code}\n" https://api.openai.com/v1/models || failed=1
 fi
 echo "Note: 200 means authentication succeeded. 401 means authentication failed. 403 means access was denied."
 echo "If the OpenClaw-managed proxy is enabled, running curl from the shell does not verify the runtime proxy route. Check proxy.enabled / proxy.proxyUrl or OPENCLAW_PROXY_URL and run openclaw proxy validate."
@@ -57,6 +57,8 @@ if [ "$failed" -ne 0 ]; then
 fi
 echo "Environment check complete"
 ```
+
+The provider check tests connectivity. A timeout or connection failure makes the script exit with code 1. HTTP 401 or 403 shows that the server responded, even though it denied access.
 
 **Expected output in a working environment**:
 

@@ -97,6 +97,25 @@ class ShellExampleTests(unittest.TestCase):
                     result = self.run_shell(script, str(old), str(new))
                     self.assertEqual(result.returncode, code, result.stdout + result.stderr)
 
+    def test_environment_check_catches_provider_timeouts_with_or_without_auth(self):
+        self.stub("node", "echo 26.15.1")
+        self.stub("npm", "echo 11")
+        self.stub("docker", "echo docker")
+        self.stub("curl", """
+case "$*" in
+    *install.sh*) echo "install script: 200" ;;
+    *) echo "llm provider: $PROVIDER_STATUS"
+       if [ "$PROVIDER_STATUS" = 000 ]; then exit 28; fi ;;
+esac
+""")
+        for edition in EDITIONS:
+            script = shell_block(edition, "appendix/env_check.md", "command -v node")
+            for key in ("", "placeholder-key"):
+                for status in ("000", "401", "200"):
+                    with self.subTest(edition=edition.name, auth=bool(key), status=status):
+                        result = self.run_shell(script, OPENAI_API_KEY=key, PROVIDER_STATUS=status)
+                        self.assertEqual(result.returncode, int(status == "000"))
+
     def test_environment_check_reports_node_lines_and_hides_the_key(self):
         self.stub("node", 'echo "$STUB_NODE"')
         self.stub("npm", "echo 11")

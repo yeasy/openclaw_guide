@@ -1,6 +1,6 @@
 # Chapter 5 The Tool System, Skills, and Plugins
 
-The model only proposes an action. Tools are what query databases, send email, work with Git repositories, or control smart home devices. Once a tool runs, it affects an external system, so this chapter asks not only whether an agent can call a tool but also within what limits, and how to investigate when something goes wrong. If someone on Feishu tells a customer support bot to “delete the entire database,” do not count on the model to refuse. Make sure that entry point has no tool that can do it.
+The model requests an action. A tool carries it out. If a Feishu support bot only needs to look up orders, give it only an order lookup tool. Then it cannot delete the database even if a user asks it to.
 
 This chapter relies on configuration precedence and validation. If they are new to you, read [Chapter 4](../04_config_models/README.md) first. After this chapter, you should be able to do three things:
 
