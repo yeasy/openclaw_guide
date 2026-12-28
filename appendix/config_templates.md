@@ -1,6 +1,6 @@
 ## 附录 B：配置模板与样例
 
-本附录提供与官方配置结构对齐的 JSON5 示例，用于快速搭建最小可用系统，并给出可逐步演进到生产的配置组织方式。字段可能随版本变化，变更后应运行 `openclaw config validate`。
+本附录的 JSON5 示例与官方配置结构一致，可用来快速搭建最小可用系统，再逐步扩展为生产配置。字段可能随版本变化，变更后应运行 `openclaw config validate`。
 
 ### B.1 配置文件位置与格式
 
@@ -13,10 +13,10 @@ OpenClaw Gateway 的主配置文件默认路径为 `~/.openclaw/openclaw.json`�
 
 ### B.2 最小可用配置（本地模式 + Web 验证）
 
-该示例用于本地起步：启用本地模式，日志与智能体工作区沿用默认位置。启动后用 `health/status` 验证，再用 Dashboard 进入 Control UI Chat 做最小交互。
+该示例用于本地起步：启用本地模式，日志与智能体工作区沿用默认位置。启动后用 `health/status` 验证，再从 Dashboard 进入 Control UI Chat，发一条测试消息。
 
 > [!WARNING]
-> OpenClaw 对配置会有严格的 Schema 校验。配置未知键会导致 Gateway 拒绝启动。
+> OpenClaw 按 Schema 严格校验配置，含有未知键时 Gateway 会拒绝启动。
 
 ```jsonc
 {
@@ -147,7 +147,7 @@ Telegram 渠道参考：[Telegram](https://docs.openclaw.ai/channels/telegram)�
 
 持久化与记忆通常分为两部分：会话状态与长期记忆。存储布局、索引方式与裁剪策略见官方文档：[会话](https://docs.openclaw.ai/concepts/session)、[记忆](https://docs.openclaw.ai/concepts/memory)、[上下文裁剪](https://docs.openclaw.ai/concepts/session-pruning)、[压缩](https://docs.openclaw.ai/concepts/compaction)。
 
-下面示例展示了常见的“会话与压缩”配置骨架。示例明确写出会话行为与压缩策略，便于验收与排障。它不是可直接粘贴运行的完整配置：保留空对象或占位注释前，应先用 `openclaw config schema` 确认目标版本支持的字段，再用 `openclaw config validate` 验证。
+下面是会话与压缩配置的常见骨架，不能直接当作完整配置使用。先用 `openclaw config schema` 确认目标版本支持的字段，按需补全空对象和占位注释处的内容，再用 `openclaw config validate` 验证。
 
 ```jsonc
 {
@@ -182,7 +182,7 @@ openclaw logs --limit 500 --json
 
 ### B.7 技能文件模板
 
-技能体系用于固化流程方法。工作区技能通常放在 `<workspace>/skills/<skill-name>/SKILL.md`；若通过 `openclaw skills install` 安装，默认也会写入当前工作区的 `skills/` 目录。技能的格式与加载方式见官方说明：[技能机制](https://docs.openclaw.ai/tools/skills)、[技能命令](https://docs.openclaw.ai/cli/skills)。
+技能把常用的步骤和方法写成文件，供智能体反复使用。工作区技能通常放在 `<workspace>/skills/<skill-name>/SKILL.md`；若通过 `openclaw skills install` 安装，默认也会写入当前工作区的 `skills/` 目录。技能的格式与加载方式见官方说明：[技能机制](https://docs.openclaw.ai/tools/skills)、[技能命令](https://docs.openclaw.ai/cli/skills)。
 
 下面给出一个可直接复用的 `SKILL.md` 模板。
 
@@ -213,7 +213,7 @@ description: 渠道不回消息、配对失败、群聊不触发时的排障流�
 
 ### B.8 使用说明与验收建议
 
-配置与扩展的验收建议遵循“先自检、再探针、最后做真实交互”的顺序：
+配置与扩展按以下顺序验收：
 
 - 自检：先确保依赖与配置结构无误。
 - 探针：再确认模型与渠道可用。

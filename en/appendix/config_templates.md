@@ -147,7 +147,7 @@ Telegram channel reference: [Telegram](https://docs.openclaw.ai/channels/telegra
 
 Persistence and memory generally cover two areas: session state and long-term memory. For storage layouts, indexing methods, and pruning policies, see the official documentation: [Sessions](https://docs.openclaw.ai/concepts/session), [Memory](https://docs.openclaw.ai/concepts/memory), [Context Pruning](https://docs.openclaw.ai/concepts/session-pruning), and [Compaction](https://docs.openclaw.ai/concepts/compaction).
 
-The following example outlines a typical session and compaction configuration. It makes session behavior and compaction policies explicit to simplify acceptance testing and troubleshooting. This is an incomplete configuration that you cannot run as written. Before leaving empty objects or placeholder comments in place, use `openclaw config schema` to confirm which fields the target version supports. Then run `openclaw config validate`.
+The following is a typical skeleton for session and compaction settings, not a complete configuration. Use `openclaw config schema` to confirm which fields the target version supports, fill in the empty objects and placeholder comments as needed, then run `openclaw config validate`.
 
 ```jsonc
 {

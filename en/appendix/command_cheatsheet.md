@@ -213,7 +213,7 @@ The registered command is `openclaw cron`. Its alias, `openclaw automations`, is
 | `openclaw cron show <jobId>` | Show details for one job | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron run <jobId>` | By default, force the job into the queue and return immediately. Add `--due` to run it only when due | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron enable <jobId>` / `openclaw cron disable <jobId>` | Enable or disable the specified job | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
-| `openclaw cron edit <jobId> --no-deliver` | Change the job’s delivery behavior. Isolated jobs use `announce` as the default delivery fallback | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
+| `openclaw cron edit <jobId> --no-deliver` | Stop sending the job’s results out. Isolated jobs use `announce` delivery by default | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron runs <jobId>` | Show run history. A return from `cron run` confirms only that the job was queued. Check the history to verify that it ran | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron remove <jobId>` | Remove the specified job (aliases: `rm`, `delete`) | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 

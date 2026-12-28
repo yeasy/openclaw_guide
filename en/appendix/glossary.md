@@ -5,7 +5,7 @@ This glossary groups terms into three categories for quick reference while readi
 ### A.1 Core Terms
 
 - **Agent** is the model-driven component that carries out tasks. It has its own workspace, sessions, and authentication store. It calls the model, decides which tool to use, and turns the results into a reply.
-- **Agent Loop** is the complete decision cycle from task input to the final result. It includes interpreting intent, planning tool use, executing the plan, verifying results, and incorporating feedback.
+- **Agent Loop** is the cycle an agent runs to handle one task. It calls the model, runs the tool calls the model proposes, and returns the results to the model until there is a final answer.
 - **Agent Runtime** is the core execution engine. It receives normalized tasks, assembles prompts, calls models, and intercepts and dispatches tool calls.
 - **Auth Profile** is a set of credentials and metadata for a model provider. It typically combines `auth.profiles` metadata with credentials stored either in the shared `state/openclaw.sqlite` or in the agent’s own `openclaw-agent.sqlite`. The `openclaw doctor --fix` command imports legacy `auth-profiles.json` files. Profiles support API key and OAuth authentication, rotation, cooldowns, and failover.
 - **CalVer** numbers releases by year and month. OpenClaw uses the format `vYYYY.M.PATCH`. For example, `v2026.11.6` is patch number 6 for November 2026. The final component is a sequence number, not a day of the month.
@@ -32,7 +32,7 @@ This glossary groups terms into three categories for quick reference while readi
 - **Hook** is an extension point that lets developers inject custom logic at different stages of an agent invocation, such as before prompt assembly or after tool execution.
 - **Cron** is the scheduled task system managed by the OpenClaw Gateway. It wakes agents to run self-checks, perform routine inspections, generate summaries, or clean up. The shared SQLite state database stores job definitions, run status, and history.
 - **Rate Limit** caps traffic to external APIs, model calls, or resource access to prevent overload and quota overruns.
-- **Cooldown** is the minimum time the system requires before retrying or triggering an operation again.
+- **Cooldown** is the period after a request fails on an auth profile. During it, the profile moves to the end of the rotation, and the system tries other profiles or a fallback model first.
 - **Circuit Breaker** is a safeguard that disconnects from a dependent service and fails fast when consecutive failures or the error rate exceed a threshold.
 - **Runbook** is a standard document that details procedures for handling system failures, performing emergency rollbacks, and troubleshooting routine problems.
 - **Guardrail** is a protection mechanism built from measures such as permission boundaries, sandbox isolation, content checks, and auditing.
@@ -41,7 +41,7 @@ This glossary groups terms into three categories for quick reference while readi
 
 - **MCP (Model Context Protocol)** is an open standard that lets large language model clients communicate with context servers to exchange structured data and tool definitions across applications.
 - **Plugin** is a modular component that extends OpenClaw. Plugins can load dynamically to expand the tool library, connect data sources, or add custom processing logic.
-- **Extension** is a deeper customization or enhancement of the OpenClaw core or plugin system. It typically involves writing code and changing configuration.
+- **Extension** refers broadly to enhancing OpenClaw by writing code or changing configuration. The `extensions/` directory in the source code and release artifacts contains plugins.
 - **Sandbox** is an isolated environment that limits the files, processes, and network resources tools can access. Backends include Docker, Podman, and SSH. It reduces the impact of mistakes and malicious input but is not a perfect security boundary.
 - **Exec Approval** is a local approval gate for running `exec` or shell commands on the host. It applies in addition to tool policies and the elevated gate. It does not serve as a general file permission policy.
 - **Trust Chain** is the series of checks from the data source to final execution. It helps determine whether intermediate outputs are trustworthy or have been tampered with.

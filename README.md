@@ -77,7 +77,7 @@ graph LR
 
 ## 推荐阅读
 
-本书是 AI 技术丛书的一部分。以下书籍与本书形成互补：
+本书是 AI 技术丛书的一部分。以下几本可与本书配合阅读：
 
 | 书名 | 与本书的关系 |
 |------|------------|
@@ -91,7 +91,7 @@ graph LR
 
 ## 贡献与反馈
 
-欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)，尤其欢迎：错别字修正、失效链接修复、实践案例补充与可复用模板。
+欢迎提交 [Issue](https://github.com/yeasy/openclaw_guide/issues) 或 [PR](https://github.com/yeasy/openclaw_guide/pulls)，尤其欢迎修正错别字、修复失效链接、补充实践案例和可复用模板。
 
 <details>
 

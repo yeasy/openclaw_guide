@@ -4,7 +4,7 @@
 
 ### G.1 官方核心资料
 
-本指南的内容基准主要参考官方文档与版本发布说明：
+本书主要参考以下官方文档与版本发布说明：
 
 - [OpenClaw 官方网站](https://openclaw.ai/)
 - [OpenClaw 官方代码仓库](https://github.com/openclaw/openclaw)

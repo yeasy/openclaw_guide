@@ -4,7 +4,7 @@
 
 ## 本附录内容导读
 
-- **[术语表](glossary.md)**：全书涉及的核心术语与概念的统一解释。
+- **[术语表](glossary.md)**：统一解释全书的核心术语与概念。
 - **[配置模板与样例](config_templates.md)**：不同场景下的 openclaw.json 配置模板。
 - **[故障排查检查单](troubleshooting_checklist.md)**：遇到问题时的系统化检查流程。
 - **[API 与 SDK 参考](api_reference.md)**：API 接口与 SDK 的入口参考。

@@ -12,6 +12,6 @@ This chapter relies on configuration precedence and validation. If they are new 
 
 - **[5.1 Tool Inventory and Invocation Patterns](5.1_tool_inventory.md)**: Where tools come from, how risky they are, and what to specify about their inputs, outputs, failures, and side effects.
 - **[5.2 Tool Policies: Allow Rules, Deny Rules, and Policy Layers](5.2_tool_policy.md)**: How `tools.profile`, `tools.allow`, `tools.deny`, and the group, sender, and subagent layers combine.
-- **[5.3 How Skills Work: Making Instructions Reusable with the Built-in Library](5.3_skills_plugins.md)**: Plugins add capabilities and skills capture methods. Covers installation and the supply chain risks of sources such as ClawHub.
+- **[5.3 Skills and Plugins: Reusable Methods and Added Capabilities](5.3_skills_plugins.md)**: Plugins add capabilities and skills capture methods. Covers installation and the supply chain risks of sources such as ClawHub.
 - **[5.4 Browser Tools and Web Automation](5.4_browser_nodes.md)**: Browser security boundaries, four levels of capability, common commands, and the order in which to troubleshoot.
 - **[5.5 Chapter Summary](summary.md)**: Key takeaways and self-check questions.

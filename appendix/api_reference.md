@@ -1,6 +1,6 @@
 ## 附录 D：API 与 SDK 参考
 
-本附录提供“快速定位入口”的参考，不替代 API 文档。字段与接口会随版本变化；若与本书不同，以 CLI 的 `--help`、`openclaw config schema` 与对应版本的官方文档为准。
+本附录汇总接口文档的入口，便于快速查找，不替代 API 文档。字段与接口会随版本变化；若与本书不同，以 CLI 的 `--help`、`openclaw config schema` 与对应版本的官方文档为准。
 
 ### D.1 控制面入口（官方文档）
 
@@ -35,7 +35,7 @@ openclaw logs --limit 200 --json
 - Gap recovery 与运维 Runbook：<https://docs.openclaw.ai/gateway#gap-recovery>
 - 设备配对与信任管理：<https://docs.openclaw.ai/cli/devices>
 
-接口实现建议遵循三条原则：
+实现接口时，建议遵循三条原则：
 
 1. 连接层可恢复（心跳、重连）。事件不会重放，`seq` 出现缺口时须先重新拉取 `health` 与 `system-presence`。
 2. 事件层可对账（`seq`、`stateVersion`、幂等键与错误分类；日志或 payload 提供 `traceId` 时一并保留）。

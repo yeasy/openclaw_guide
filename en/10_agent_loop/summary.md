@@ -8,7 +8,7 @@
 - Turns within a session run one at a time. Different sessions are limited by the concurrency of their lanes. By default, a message that arrives during a run is sent into that run (`steer`).
 - The system prompt is normally fixed when a session starts, and later changes arrive as appended messages. Neither instructions in the prompt nor markers around external content can replace tool policy, approvals, and sandboxing.
 - When a tool result is too long, the model sees only its beginning and end, and the full content is saved to a file. Twenty identical calls in a row end the turn.
-- A model request is first retried a limited number of times on the same model. OpenClaw then rotates auth profiles and finally falls back to another model. A model you explicitly choose does not fall back automatically.
+- A model request is first retried a limited number of times on the same model. OpenClaw then rotates auth profiles and finally falls back to another model. In v2026.12.18 and later, an API model chosen in the session can still use the configured fallback chain. Choosing a CLI client directly disables fallback.
 
 ### 10.7.2 Self-Check
 

@@ -202,7 +202,7 @@
 
 **定时作业（Cron）**
 
-命令注册为 `openclaw cron`，`openclaw automations` 是别名（官方文档按后者编排），下表每条命令两种拼法等价。作业创建需要先区分 payload 类型：主会话任务用 `--system-event`（通常配合 `--session main`），隔离任务用 `--message`（通常配合 `--session isolated`）。不带时区的 `--at` 按 UTC 解释，要按本地墙上时间应显式传 `--tz <IANA 时区>`。
+命令注册为 `openclaw cron`，`openclaw automations` 是别名（官方文档按后者编排），下表每条命令两种拼法等价。作业创建需要先区分 payload 类型：主会话任务用 `--system-event`（通常配合 `--session main`），隔离任务用 `--message`（通常配合 `--session isolated`）。不带时区的 `--at` 按 UTC 解释，要按本地时间解释，应加上 `--tz <IANA 时区>`。
 
 | 命令 | 说明 | 关联章节 |
 |---|---|---|
@@ -213,7 +213,7 @@
 | `openclaw cron show <jobId>` | 查看单个作业详情 | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron run <jobId>` | 默认强制排队执行并立即返回；加 `--due` 才保持“到期才执行” | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron enable <jobId>` / `openclaw cron disable <jobId>` | 启用 / 禁用指定作业 | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
-| `openclaw cron edit <jobId> --no-deliver` | 改写作业投递行为（隔离作业默认 `announce` 回退投递） | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
+| `openclaw cron edit <jobId> --no-deliver` | 改为不外发结果（隔离作业默认以 `announce` 方式投递） | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron runs <jobId>` | 查看执行历史；`cron run` 返回只代表已入队，是否真的运行要用它对账 | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 | `openclaw cron remove <jobId>` | 移除指定作业（别名 `rm`、`delete`） | [8.2](../08_automation_ops/8.2_cron_jobs.md) |
 

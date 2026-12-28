@@ -21,7 +21,7 @@ OpenClaw 采用**日历版本号（CalVer）**。稳定版标签为 `vYYYY.M.PAT
 2026.1.9  →  2026.2.14  →  2026.5.12  →  2026.9.7  →  2026.12.17
 ```
 
-CalVer 的价值在于版本号本身带有发布年月。做迁移判断时，先确认你当前运行的具体版本，再去看对应文档与 schema 输出。
+版本号本身带有发布年月。迁移前，先确认当前运行的具体版本，再查看对应的文档与 schema 输出。
 
 ### F.2 当前版本的主要配置字段
 
@@ -33,27 +33,27 @@ CalVer 的价值在于版本号本身带有发布年月。做迁移判断时，�
 | Agent | `agents.defaults` + `agents.entries.*` | “全局默认 + 按 agent 覆盖”是当前更常见的组织方式 |
 | 模型 | `agents.defaults.model`（字符串或 `{ primary, fallbacks }`） | 当前 schema 以 `agents.defaults.model` 为主入口；对象形态可显式表达主模型与回退链 |
 | 渠道 | `channels.<channel>.dmPolicy` / `groupPolicy` | 私聊与群聊分开治理是当前入口控制的核心 |
-| Gateway | `gateway.port` / `gateway.auth.mode` / `gateway.controlUi.allowedOrigins` | 控制面鉴权与来源校验已经是显式结构 |
+| Gateway | `gateway.port` / `gateway.auth.mode` / `gateway.controlUi.allowedOrigins` | Gateway 的认证方式与来源校验各有专门字段 |
 | Hook | `hooks.internal.entries.*` | 控制内部 Hook 的启用与参数；自定义 Hook 仍是含 `HOOK.md` 的目录 |
-| 插件 | `plugins.entries.*` | 用户配置面仍以 `plugins.entries` 为核心；兼容 bundle 只是分发/发现层，不应混同为另一套配置语法 |
+| 插件 | `plugins.entries.*` | 插件仍主要在 `plugins.entries` 中配置；兼容 bundle 只涉及分发与发现，没有另一套配置语法 |
 
 先认准这些字段，迁移时就不会被旧字段名误导。
 
 ### F.3 从旧结构到当前结构的迁移思路
 
-下表给出的是当前更安全的迁移方向，并非一一精确映射。
+下表只给出较稳妥的迁移方向，各行不是一一对应的精确映射。
 
-| 历史写法 | 当前更应迁移到 | 迁移原则 |
+| 历史写法 | 迁移到 | 迁移原则 |
 |---------|---------------|---------|
 | 单体 agent 配置 | `agents.defaults` + `agents.entries.*` | 先抽公共默认，再做特定 agent 覆盖 |
 | 数组式名册 `agents.list[]`（条目里写 `id`） | 映射式 `agents.entries.<id>`（agent id 就是键） | 官方已把 `agents.list` 归为 legacy 名册，由 `openclaw doctor --fix` 迁移；`workspace`、`model`、`tools`、`sandbox` 等字段随条目移入对象；`default` 标记停用，doctor 改为写入显式的归属配置，完成前不要手工删除该标记；`heartbeat` 转成普通巡检作业 |
 | `agents.defaults.heartbeat`、`agents.entries.*.heartbeat`、渠道 `heartbeatVisibility` | 普通自动化作业（`openclaw automations`） | 由 `openclaw doctor --fix` 转成巡检作业后移除旧配置，`HEARTBEAT.md` 内容导入作业的 scratch，其中的结构化任务块转为独立作业；之后直接编辑作业，见 [8.3 节](../08_automation_ops/8.3_heartbeat.md) |
 | `tools.exec.security` + `tools.exec.ask` | `tools.exec.mode`（`deny`/`allowlist`/`ask`/`auto`/`full`） | 有精确对应值的组合由 doctor 迁移；`ask: 'always'` 或 `full` + `on-miss` 没有对应值，只能保留两个旧字段，且不能与 `mode` 同时出现 |
-| `agents.*.model` 单字符串 | `agents.defaults.model.primary` + `agents.defaults.model.fallbacks` | 把模型选择与回退链显式化；如仅需单模型，也可继续使用字符串形态 |
+| `agents.*.model` 单字符串 | `agents.defaults.model.primary` + `agents.defaults.model.fallbacks` | 分别写明主模型与回退链；只用一个模型时，也可继续使用字符串形态 |
 | 渠道单层门控开关 | `dmPolicy` / `groupPolicy` / `groups.*` | 先分清私聊与群聊，再处理提及门控和允许列表 |
 | 顶层零散安全字段 | `gateway.auth`、`gateway.controlUi.allowedOrigins`、`tools` 策略 | 把控制面鉴权、来源校验、执行策略分层 |
 | `hooks.internal.handlers` 注册项 | 含 `HOOK.md` 的 Hook 目录 + `hooks.internal.entries.*` | 先手工把各模块改写为 Hook 目录，再运行 `openclaw doctor --fix`；doctor 只删除旧注册，不生成文件 |
-| 明文 key/file key | `auth.profiles` + `${ENV}` / SecretRef | 优先迁向当前 secrets/环境变量体系 |
+| 明文 key/file key | `auth.profiles` + `${ENV}` / SecretRef | 优先改用 SecretRef 或环境变量 |
 
 ### F.4 常见的过时用法
 
@@ -73,7 +73,7 @@ CalVer 的价值在于版本号本身带有发布年月。做迁移判断时，�
 
 #### `openclaw doctor`
 
-`doctor` 负责诊断配置和运行时健康状态，同时会处理当前官方支持的 legacy migration。
+`doctor` 负责诊断配置和运行时健康状态，也处理官方支持的旧版配置和状态迁移。
 
 ```bash
 # 只读检查
@@ -102,7 +102,7 @@ openclaw config unset legacy.oldField
 
 #### `openclaw secrets`
 
-如果迁移涉及凭据存储（而非普通字段层级调整），更稳妥的入口是当前官方提供的 `secrets audit / configure / apply / reload` 流程，不要假定存在某个单独的 `migrate` 子命令：
+迁移凭据存储时，使用官方的 `secrets audit / configure / apply / reload` 流程，不要假定有单独的 `migrate` 子命令：
 
 ```bash
 openclaw secrets audit --check
@@ -155,7 +155,7 @@ openclaw status --deep
 
 若不兼容，按[官方恢复说明](https://docs.openclaw.ai/cli/backup)将已校验的升级前备份恢复到独立的状态目录，保留当前状态。停掉 Gateway 后，切换到恢复的目录和备份时的版本。运行 `openclaw doctor`，再按下节逐项复验。不要手动降低数据库版本号。
 
-### F.7 升级时最值得优先复验的项
+### F.7 升级后优先复验的项目
 
 升级后不要只看“配置校验通过”，还应至少复验以下内容：
 
